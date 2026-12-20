@@ -18,7 +18,7 @@ const load = (): Item[] => {
   }
 };
 
-/** Le carnet de voyage : une liste que l'invité coche, gardée dans son navigateur. */
+/** Liste de préparation au voyage avec barre de progression animée. */
 export function TravelChecklist() {
   const t = useTranslations("voyage");
   const [done, setDone] = useState<Item[]>([]);
@@ -42,11 +42,22 @@ export function TravelChecklist() {
   const progress = Math.round((done.length / checklistItems.length) * 100);
 
   return (
-    <section className="reveal flex flex-col gap-5 rounded-[28px] border-2 border-ink bg-ink p-6 text-paper sm:p-8">
-      <div className="flex items-center justify-between gap-4">
-        <h2 className="title-display text-3xl">{t("checklistTitle")}</h2>
-        <span className="rounded-full bg-sky px-3 py-1 font-mono text-xs text-ink">{progress}%</span>
+    <section className="soft-shadow flex flex-col gap-5 rounded-3xl bg-ndop p-6 text-white sm:p-8">
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center justify-between">
+          <h2 className="title-display text-2xl text-white sm:text-3xl">{t("checklistTitle")}</h2>
+          <span className="rounded-full bg-white/15 px-3 py-1 font-mono text-xs tabular-nums text-champagne">
+            {progress}%
+          </span>
+        </div>
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/15">
+          <div
+            className="h-full rounded-full bg-gold transition-all duration-500 ease-soft"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
       </div>
+
       <ol className="flex flex-col gap-2">
         {checklistItems.map((item, index) => {
           const checked = done.includes(item);
@@ -57,19 +68,19 @@ export function TravelChecklist() {
                 aria-pressed={checked}
                 onClick={() => toggle(item)}
                 className={cn(
-                  "flex w-full items-center gap-4 rounded-2xl border-2 px-4 py-3 text-left transition duration-200 ease-studio",
-                  checked ? "border-sky bg-sky text-ink" : "border-paper/20 hover:border-paper/60",
+                  "flex min-h-12 w-full items-center gap-3.5 rounded-2xl px-4 py-3 text-left text-sm transition-all active:scale-[0.99]",
+                  checked ? "bg-white/12 text-white/55" : "bg-white/6 text-white hover:bg-white/12",
                 )}
               >
                 <span
                   className={cn(
-                    "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 font-mono text-[11px]",
-                    checked ? "border-ink bg-paper" : "border-paper/40",
+                    "flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[10px] transition-colors",
+                    checked ? "bg-gold text-ndop" : "ring-1 ring-white/35 text-champagne",
                   )}
                 >
                   {checked ? "✓" : String(index + 1).padStart(2, "0")}
                 </span>
-                <span className={cn(checked && "line-through decoration-2")}>{t(`checklist.${item}`)}</span>
+                <span className={cn("leading-snug", checked && "line-through")}>{t(`checklist.${item}`)}</span>
               </button>
             </li>
           );

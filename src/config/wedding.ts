@@ -5,10 +5,9 @@
 import type { WeddingDay } from "@/features/wedding/domain/wedding-day";
 
 export const couple = {
-  // TODO(envoi 1) : prénoms et initiales définitifs
-  first: "Prénom",
-  second: "Prénom",
-  initials: "A·B",
+  first: "Peter",
+  second: "Cindy",
+  initials: "P·C",
 } as const;
 
 export const city = "Douala";

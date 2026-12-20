@@ -10,8 +10,8 @@ interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
 export function TextField({ name, label, error, className, ...rest }: TextFieldProps) {
   const errorId = `${name}-error`;
   return (
-    <div className={cn("flex flex-col gap-2", className)}>
-      <label htmlFor={name} className="text-sm font-semibold text-ink">
+    <div className={cn("flex flex-col gap-1.5", className)}>
+      <label htmlFor={name} className="text-xs font-medium text-ink">
         {label}
       </label>
       <input
@@ -20,13 +20,13 @@ export function TextField({ name, label, error, className, ...rest }: TextFieldP
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         className={cn(
-          "min-h-12 rounded-2xl border-2 bg-paper px-4 text-base text-ink outline-none transition-colors focus:border-ink focus:bg-white",
-          error ? "border-terre" : "border-line",
+          "min-h-10 rounded-md border bg-paper px-3.5 text-sm text-ink outline-none transition-colors focus:border-ink",
+          error ? "border-terre" : "border-line hover:border-ink/35",
         )}
         {...rest}
       />
       {error ? (
-        <p id={errorId} className="text-sm font-medium text-terre">
+        <p id={errorId} className="text-xs font-medium text-terre">
           {error}
         </p>
       ) : null}

@@ -6,6 +6,8 @@ export interface Remaining {
   readonly started: boolean;
 }
 
+const MS_PER_DAY = 86_400_000;
+
 /** Temps restant avant une date, découpé en unités. Pur et testable. */
 export const remainingUntil = (targetIso: string, now: number): Remaining => {
   const diff = Math.max(0, Date.parse(targetIso) - now);
@@ -17,4 +19,13 @@ export const remainingUntil = (targetIso: string, now: number): Remaining => {
     seconds: totalSeconds % 60,
     started: diff === 0,
   };
+};
+
+/** Progression vers le jour J (0 → 1) sur une fenêtre de référence (365 jours par défaut). */
+export const timelineProgress = (targetIso: string, now: number, spanDays = 365): number => {
+  const target = Date.parse(targetIso);
+  const start = target - spanDays * MS_PER_DAY;
+  if (now <= start) return 0;
+  if (now >= target) return 1;
+  return (now - start) / (target - start);
 };

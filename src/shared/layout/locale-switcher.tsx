@@ -18,7 +18,7 @@ export function LocaleSwitcher({ tone = "ink" }: LocaleSwitcherProps) {
     <nav aria-label={t("language")} className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.12em]">
       {routing.locales.map((item, index) => (
         <span key={item} className="flex items-center gap-3">
-          {index > 0 ? <span className="text-muted">|</span> : null}
+          {index > 0 ? <span className={tone === "snow" ? "text-snow/30" : "text-line"}>/</span> : null}
           <Link
             href={pathname}
             locale={item}

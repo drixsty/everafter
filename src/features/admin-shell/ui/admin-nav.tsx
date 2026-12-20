@@ -8,6 +8,7 @@ const links = [
   { key: "rsvp", href: "/admin/reponses" },
   { key: "seating", href: "/admin/places" },
   { key: "invitations", href: "/admin/invitations" },
+  { key: "album", href: "/admin/album" },
   { key: "scan", href: "/scan" },
 ] as const;
 

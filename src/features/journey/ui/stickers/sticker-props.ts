@@ -2,10 +2,11 @@ export interface StickerProps {
   readonly className?: string;
 }
 
-/** Trait commun à tous les stickers : encre épaisse, extrémités arrondies. */
+/** Trait géométrique sobre partagé par l'ensemble des icônes de chapitre. */
 export const stroke = {
-  stroke: "var(--color-ink)",
-  strokeWidth: 3,
-  strokeLinecap: "round",
-  strokeLinejoin: "round",
-} as const;
+  stroke: "currentColor",
+  strokeWidth: 1.25,
+  strokeLinecap: "square" as const,
+  strokeLinejoin: "miter" as const,
+  fill: "none",
+};

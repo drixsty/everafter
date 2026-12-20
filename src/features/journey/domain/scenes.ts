@@ -1,13 +1,12 @@
 /**
- * Le site est un film : chaque page est une scène, numérotée et colorée.
- * Ce registre est la seule source de vérité pour le menu, la bande de film,
- * la barre de lecture et l'enchaînement « scène suivante ».
+ * Architecture du site : 6 chapitres essentiels et équilibrés.
+ * Voyage et Traditions sont regroupés proprement à l'intérieur d'Infos.
  */
-export const sceneKeys = ["programme", "voyage", "traditions", "jeux", "infos", "rsvp"] as const;
+export const sceneKeys = ["histoire", "programme", "album", "infos", "jeux", "rsvp"] as const;
 export type SceneKey = (typeof sceneKeys)[number];
 
-export type SceneColor = "coral" | "sky" | "sun" | "bubble" | "lilac" | "leaf";
-export type StickerName = "clap" | "plane" | "diamond" | "dice" | "gift" | "envelope";
+export type SceneColor = "gold" | "ndop" | "cobalt" | "slate" | "stone" | "sage";
+export type StickerName = "diamond" | "clap" | "plane" | "gift" | "dice" | "envelope";
 
 export interface Scene {
   readonly key: SceneKey;
@@ -15,17 +14,17 @@ export interface Scene {
   readonly href: `/${SceneKey}`;
   readonly color: SceneColor;
   readonly sticker: StickerName;
-  /** Durée « à l'écran », pour le timecode de la barre de lecture (secondes). */
+  /** Durée de lecture estimée, pour le timecode de la barre de lecture (secondes). */
   readonly runtime: number;
 }
 
 export const scenes: readonly Scene[] = [
-  { key: "programme", number: 1, href: "/programme", color: "coral", sticker: "clap", runtime: 150 },
-  { key: "voyage", number: 2, href: "/voyage", color: "sky", sticker: "plane", runtime: 180 },
-  { key: "traditions", number: 3, href: "/traditions", color: "sun", sticker: "diamond", runtime: 160 },
-  { key: "jeux", number: 4, href: "/jeux", color: "bubble", sticker: "dice", runtime: 240 },
-  { key: "infos", number: 5, href: "/infos", color: "lilac", sticker: "gift", runtime: 90 },
-  { key: "rsvp", number: 6, href: "/rsvp", color: "leaf", sticker: "envelope", runtime: 120 },
+  { key: "histoire", number: 1, href: "/histoire", color: "gold", sticker: "diamond", runtime: 180 },
+  { key: "programme", number: 2, href: "/programme", color: "ndop", sticker: "clap", runtime: 150 },
+  { key: "album", number: 3, href: "/album", color: "cobalt", sticker: "plane", runtime: 120 },
+  { key: "infos", number: 4, href: "/infos", color: "slate", sticker: "gift", runtime: 210 },
+  { key: "jeux", number: 5, href: "/jeux", color: "stone", sticker: "dice", runtime: 240 },
+  { key: "rsvp", number: 6, href: "/rsvp", color: "sage", sticker: "envelope", runtime: 120 },
 ];
 
 export const sceneOf = (key: SceneKey): Scene => {
@@ -34,5 +33,5 @@ export const sceneOf = (key: SceneKey): Scene => {
   return scene;
 };
 
-/** Nom partagé entre la carte d'accueil et l'en-tête de scène (morph). */
+/** Nom partagé entre la carte d'accueil et l'en-tête de chapitre (morph). */
 export const morphName = (key: SceneKey): string => `scene-card-${key}`;

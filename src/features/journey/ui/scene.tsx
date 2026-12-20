@@ -1,8 +1,8 @@
 import { ViewTransition, type ReactNode } from "react";
+import { Credits } from "@/features/studio/ui/credits";
 import { Container } from "@/shared/ui/container";
 import type { SceneKey } from "../domain/scenes";
 import { NextScene } from "./next-scene";
-import { PlayerBar } from "./player-bar";
 
 interface SceneProps {
   readonly sceneKey: SceneKey;
@@ -17,18 +17,20 @@ const direction = {
 } as const;
 
 /**
- * Gabarit de toutes les pages enfants : ouverture, plans, scène suivante, barre de lecture.
- * La transition est posée ici (et non dans le layout) : seule une page entre et sort.
+ * Gabarit unifié pleine largeur, compact et sans colonne latérale :
+ * en-tête centré → espace interactif → suite du parcours → générique.
  */
 export function Scene({ sceneKey, hero, children }: SceneProps) {
   return (
     <ViewTransition enter={direction} exit={direction} default="none">
-      <Container className="flex flex-col gap-8 pb-32 pt-8 sm:gap-10">
-        {hero}
-        {children}
-        <NextScene current={sceneKey} />
-      </Container>
-      <PlayerBar sceneKey={sceneKey} />
+      <div className="flex flex-1 flex-col bg-cream">
+        <Container className="flex max-w-5xl flex-1 flex-col gap-6 pb-4 pt-[68px] sm:gap-7 sm:pt-14">
+          {hero}
+          {children}
+          <NextScene current={sceneKey} />
+        </Container>
+        <Credits />
+      </div>
     </ViewTransition>
   );
 }

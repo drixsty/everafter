@@ -1,20 +1,30 @@
-import type { SceneColor } from "../domain/scenes";
+import type { SceneColor, SceneKey } from "../domain/scenes";
 
 /** Classes Tailwind écrites en entier pour qu'elles soient détectées au build. */
 export const sceneBg: Record<SceneColor, string> = {
-  coral: "bg-coral",
-  sky: "bg-sky",
-  sun: "bg-sun",
-  bubble: "bg-bubble",
-  lilac: "bg-lilac",
-  leaf: "bg-leaf",
+  gold: "bg-gold",
+  ndop: "bg-ndop",
+  cobalt: "bg-cobalt",
+  slate: "bg-slate-accent",
+  stone: "bg-stone",
+  sage: "bg-sage",
 };
 
 export const sceneText: Record<SceneColor, string> = {
-  coral: "text-coral",
-  sky: "text-sky",
-  sun: "text-sun",
-  bubble: "text-bubble",
-  lilac: "text-lilac",
-  leaf: "text-leaf",
+  gold: "text-bronze",
+  ndop: "text-ndop",
+  cobalt: "text-cobalt",
+  slate: "text-slate-accent",
+  stone: "text-stone",
+  sage: "text-sage",
+};
+
+/** Photographies de bannière (placeholders éditoriaux à remplacer par les photos du couple). */
+export const sceneImage: Record<SceneKey, string | null> = {
+  histoire: "/media/cards/traditions.jpg",
+  programme: "/media/cards/programme.jpg",
+  album: "/media/cards/voyage.jpg",
+  infos: "/media/cards/infos.jpg",
+  jeux: null,
+  rsvp: "/media/cards/rsvp.jpg",
 };

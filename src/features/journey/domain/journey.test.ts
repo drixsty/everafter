@@ -15,10 +15,10 @@ describe("parcours", () => {
     expect(new Set(scenes.map((scene) => morphName(scene.key))).size).toBe(scenes.length);
   });
 
-  it("propose la scène suivante du profil, puis la fin du film", () => {
-    expect(nextScene("voyage", "loin")).toBe("programme");
-    expect(nextScene("infos", "loin")).toBeNull();
-    expect(nextScene("programme", null)).toBe("voyage");
+  it("propose la scène suivante du profil, puis la fin du parcours", () => {
+    expect(nextScene("histoire", "story")).toBe("programme");
+    expect(nextScene("rsvp", "story")).toBeNull();
+    expect(nextScene("histoire", null)).toBe("programme");
   });
 });
 

@@ -1,15 +1,12 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { cn } from "@/shared/lib/cn";
 import { nextScene } from "../domain/roles";
-import { sceneOf, type SceneKey } from "../domain/scenes";
+import { sceneOf, scenes, type SceneKey } from "../domain/scenes";
 import { useJourney } from "./journey-provider";
-import { sceneBg } from "./scene-color";
 import { SceneLink } from "./scene-link";
-import { Sticker } from "./stickers/sticker";
 
-/** Fin de scène : comme un épisode, on propose la suite du parcours de l'invité. */
+/** Barre de transition simple, lisible et ergonomique vers le chapitre suivant (sans effet au survol). */
 export function NextScene({ current }: { readonly current: SceneKey }) {
   const t = useTranslations("journey");
   const tNav = useTranslations("nav");
@@ -18,37 +15,52 @@ export function NextScene({ current }: { readonly current: SceneKey }) {
 
   if (!nextKey) {
     return (
-      <SceneLink
-        href="/"
-        direction="back"
-        className="reveal group flex items-center justify-between gap-6 rounded-[32px] bg-ink p-8 text-paper"
-      >
-        <span className="flex flex-col gap-2">
-          <span className="label-mono text-paper/60">{t("end")}</span>
-          <span className="title-display text-3xl sm:text-4xl">{t("backHome")}</span>
-        </span>
-        <span className="text-4xl transition-transform group-hover:-translate-x-2">←</span>
-      </SceneLink>
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-paper px-5 py-4 ring-1 ring-ink/10 sm:px-6">
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            {t("end")}
+          </span>
+          <span className="font-serif text-xl font-medium leading-tight text-ndop sm:text-2xl">
+            {t("backHome")}
+          </span>
+        </div>
+
+        <SceneLink
+          href="/"
+          direction="back"
+          className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-md bg-ndop px-4 text-xs font-medium text-paper"
+        >
+          <span aria-hidden>←</span>
+          <span>{tNav("home")}</span>
+        </SceneLink>
+      </div>
     );
   }
 
   const next = sceneOf(nextKey);
   return (
-    <SceneLink
-      href={next.href}
-      className={cn(
-        "reveal card-shadow group relative flex items-center justify-between gap-6 overflow-hidden rounded-[32px] border-2 border-ink p-8",
-        sceneBg[next.color],
-      )}
-    >
-      <span className="flex flex-col gap-2">
-        <span className="label-mono text-ink/70">
-          {t("next")} · {t("scene", { number: String(next.number).padStart(2, "0") })}
+    <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-paper px-5 py-4 ring-1 ring-ink/10 sm:px-6">
+      <div className="flex min-w-0 flex-col gap-0.5">
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          {t("scene", { number: String(next.number).padStart(2, "0") })} / {String(scenes.length).padStart(2, "0")}
         </span>
-        <span className="title-display text-4xl sm:text-5xl">{tNav(next.key)}</span>
-        <span className="font-medium text-ink/75">{t(`taglines.${next.key}`)}</span>
-      </span>
-      <Sticker name={next.sticker} className="h-24 w-24 shrink-0 transition-transform duration-300 ease-bounce group-hover:-rotate-6 group-hover:scale-110" />
-    </SceneLink>
+        <div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-2.5">
+          <span className="font-serif text-xl font-medium leading-tight text-ndop sm:text-2xl">
+            {tNav(next.key)}
+          </span>
+          <span className="truncate text-xs text-zinc">
+            {t(`taglines.${next.key}`)}
+          </span>
+        </div>
+      </div>
+
+      <SceneLink
+        href={next.href}
+        className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-md bg-ndop px-4 text-xs font-medium text-paper"
+      >
+        <span>{t("next")}</span>
+        <span aria-hidden>→</span>
+      </SceneLink>
+    </div>
   );
 }

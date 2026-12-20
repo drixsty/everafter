@@ -12,11 +12,12 @@ import { DiamondGlyph } from "./diamond-glyph";
 
 interface HiddenClueProps {
   readonly id: ClueId;
+  readonly tone?: "light" | "dark";
   readonly className?: string;
 }
 
-/** Un losange glissé dans la page. Discret, mais cliquable. */
-export function HiddenClue({ id, className }: HiddenClueProps) {
+/** Losange ndop clairement repérable et cliquable pour révéler une lettre. */
+export function HiddenClue({ id, tone = "light", className }: HiddenClueProps) {
   const t = useTranslations("games.clues");
   const { found, reveal } = useClues();
   const [open, setOpen] = useState(false);
@@ -25,6 +26,7 @@ export function HiddenClue({ id, className }: HiddenClueProps) {
 
   const isFound = found.includes(id);
   const letter = letterFor(clue, t("secretWord"));
+  const label = isFound ? t("found") : t("locked");
 
   const handleClick = () => {
     reveal(id);
@@ -36,13 +38,21 @@ export function HiddenClue({ id, className }: HiddenClueProps) {
       <button
         type="button"
         onClick={handleClick}
-        aria-label={isFound ? t("found") : t("locked")}
+        aria-label={label}
+        title={label}
         className={cn(
-          "inline-flex h-8 w-8 items-center justify-center text-ink/30 transition duration-300 ease-bounce hover:scale-125 hover:text-ink",
+          "inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors duration-200 ease-soft",
+          tone === "dark"
+            ? isFound
+              ? "bg-champagne text-ndop ring-1 ring-champagne"
+              : "bg-white/15 text-champagne ring-1 ring-champagne/60 hover:bg-white/25"
+            : isFound
+              ? "bg-ndop text-champagne ring-1 ring-ndop"
+              : "bg-champagne/60 text-bronze ring-1 ring-gold/55 hover:bg-champagne hover:text-ndop hover:ring-gold",
           className,
         )}
       >
-        <DiamondGlyph filled={isFound} />
+        <DiamondGlyph filled={isFound} tone={tone} />
       </button>
       {open ? <ClueReveal id={id} letter={letter} onClose={() => setOpen(false)} /> : null}
     </>

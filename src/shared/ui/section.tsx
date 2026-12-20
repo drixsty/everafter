@@ -6,22 +6,31 @@ interface SectionProps {
   readonly children: ReactNode;
   readonly className?: string;
   readonly aside?: ReactNode;
-  /** Numéro de plan, façon découpage technique (signature Studio). */
   readonly shot?: string;
 }
 
-/** Un plan de la scène : carte papier, apparition au défilement. */
+/** Bloc éditorial rythmé façon marqueur de chapitre sur la timeline du film. */
 export function Section({ title, children, className, aside, shot }: SectionProps) {
   return (
-    <section className={cn("reveal flex flex-col gap-4 rounded-[28px] border-2 border-ink bg-paper p-6 sm:p-8", className)}>
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          {shot ? <span className="label-mono">{shot}</span> : null}
-          <h2 className="title-display text-2xl sm:text-3xl">{title}</h2>
+    <section
+      className={cn(
+        "reveal soft-shadow flex flex-col gap-5 rounded-2xl bg-paper p-6 sm:p-9",
+        className,
+      )}
+    >
+      <div className="flex items-start justify-between gap-4 border-b border-line/70 pb-4">
+        <div className="flex flex-col gap-1.5">
+          {shot ? (
+            <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-ndop" />
+              {shot}
+            </span>
+          ) : null}
+          <h2 className="title-display text-3xl text-ndop sm:text-4xl">{title}</h2>
         </div>
         {aside}
       </div>
-      <div className="text-[15px] leading-relaxed text-zinc">{children}</div>
+      <div className="text-[15px] leading-[1.72] text-zinc">{children}</div>
     </section>
   );
 }

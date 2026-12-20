@@ -21,14 +21,14 @@ export default async function RsvpPage() {
           title={t("title")}
           lead={t("lead")}
           aside={
-            <span className="rounded-full bg-ink px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-paper">
+            <span className="inline-flex rounded-full bg-champagne px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ndop">
               {deadline}
             </span>
           }
         />
       }
     >
-      <section className="reveal relative rounded-[28px] border-2 border-ink bg-paper p-6 sm:p-10">
+      <section className="soft-shadow relative mx-auto w-full max-w-3xl rounded-2xl bg-paper p-6 ring-1 ring-ink/6 sm:p-9">
         <div className="absolute right-4 top-4">
           <HiddenClue id="rsvp" />
         </div>

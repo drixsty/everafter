@@ -34,8 +34,8 @@ export function RsvpForm() {
       <div className="grid gap-6 sm:grid-cols-2">
         <TextField name="firstName" defaultValue={value("firstName")} label={t("fields.firstName")} autoComplete="given-name" required error={errorFor("firstName")} />
         <TextField name="lastName" defaultValue={value("lastName")} label={t("fields.lastName")} autoComplete="family-name" required error={errorFor("lastName")} />
-        <TextField name="phone" defaultValue={value("phone")} type="tel" label={t("fields.phone")} autoComplete="tel" required error={errorFor("phone")} />
-        <TextField name="email" defaultValue={value("email")} type="email" label={t("fields.email")} autoComplete="email" error={errorFor("email")} />
+        <TextField name="phone" defaultValue={value("phone")} type="tel" inputMode="tel" label={t("fields.phone")} autoComplete="tel" required error={errorFor("phone")} />
+        <TextField name="email" defaultValue={value("email")} type="email" inputMode="email" label={t("fields.email")} autoComplete="email" error={errorFor("email")} />
       </div>
 
       <fieldset className="flex flex-col gap-1 border-t border-line pt-5">
@@ -57,6 +57,7 @@ export function RsvpForm() {
         <TextField
           name="partySize"
           type="number"
+          inputMode="numeric"
           min={1}
           max={10}
           defaultValue={value("partySize") ?? 1}
@@ -80,7 +81,7 @@ export function RsvpForm() {
         </p>
       ) : null}
 
-      <Button type="submit" variant="ndop" disabled={pending} className="self-start">
+      <Button type="submit" variant="ndop" disabled={pending} className="min-h-12 w-full sm:w-auto sm:self-start">
         {pending ? t("sending") : t("submit")}
       </Button>
     </form>

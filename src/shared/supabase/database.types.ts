@@ -5,6 +5,8 @@
 export type GuestStatus = "pending" | "approved" | "declined";
 export type StaffRole = "admin" | "security";
 export type ScanOutcome = "ok" | "duplicate" | "unknown" | "revoked" | "wrong_day";
+export type AlbumCategory = "couple" | "traditions" | "details" | "guests";
+export type AlbumSource = "guest" | "admin";
 
 type Timestamp = string;
 
@@ -88,6 +90,34 @@ export interface Database {
         Update: never;
         Relationships: [];
       };
+      album_photos: {
+        Row: {
+          id: string;
+          storage_path: string;
+          title: string | null;
+          uploaded_by_name: string | null;
+          category: AlbumCategory;
+          visible: boolean;
+          source: AlbumSource;
+          created_at: Timestamp;
+          created_by: string | null;
+        };
+        Insert: {
+          storage_path: string;
+          title?: string | null;
+          uploaded_by_name?: string | null;
+          category?: AlbumCategory;
+          visible?: boolean;
+          source?: AlbumSource;
+          created_by?: string | null;
+        };
+        Update: {
+          title?: string | null;
+          category?: AlbumCategory;
+          visible?: boolean;
+        };
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: {
@@ -146,11 +176,33 @@ export interface Database {
         Args: Record<string, never>;
         Returns: StaffRole | null;
       };
+      submit_album_photo: {
+        Args: {
+          p_storage_path: string;
+          p_title: string | null;
+          p_uploaded_by_name: string | null;
+          p_category: AlbumCategory;
+        };
+        Returns: string;
+      };
+      list_public_album_photos: {
+        Args: Record<string, never>;
+        Returns: {
+          id: string;
+          storage_path: string;
+          title: string | null;
+          uploaded_by_name: string | null;
+          category: AlbumCategory;
+          created_at: Timestamp;
+        }[];
+      };
     };
     Enums: {
       guest_status: GuestStatus;
       staff_role: StaffRole;
       scan_outcome: ScanOutcome;
+      album_category: AlbumCategory;
+      album_source: AlbumSource;
     };
     CompositeTypes: Record<string, never>;
   };

@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { Button } from "@/shared/ui/button";
+import { Ligne } from "@/shared/ui/ligne";
 import { matchesSecret } from "../domain/clue-progress";
 
 type Verdict = "idle" | "right" | "wrong";
@@ -19,30 +19,38 @@ export function SecretWordForm() {
 
   if (verdict === "right") {
     return (
-      <div className="flex flex-col gap-3 rounded-[28px] border-2 border-ink bg-sun p-6 text-ink animate-rise">
-        <span className="label-mono text-ink">{t("secretRight")}</span>
-        <p className="font-serif text-3xl">{t("reward")}</p>
+      <div className="flex flex-col gap-3 rounded-xl bg-ndop p-6 text-paper animate-rise">
+        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne/90">
+          {t("secretRight")}
+        </span>
+        <Ligne tone="snow" className="opacity-30" />
+        <p className="font-serif text-2xl italic text-champagne sm:text-3xl">{t("reward")}</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-2.5">
       <label htmlFor="secret" className="label-mono text-ink">
         {t("secretLabel")}
       </label>
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className="flex flex-col gap-2.5 sm:flex-row">
         <input
           id="secret"
           value={attempt}
           onChange={(event) => setAttempt(event.target.value)}
           placeholder={t("secretPlaceholder")}
           autoComplete="off"
-          className="min-h-12 flex-1 rounded-2xl border-2 border-ink bg-paper px-4 font-display text-2xl uppercase tracking-widest"
+          className="min-h-10 flex-1 rounded-md border border-line bg-paper px-3.5 font-mono text-sm uppercase tracking-[0.18em] text-ink outline-none transition-colors hover:border-ink/35 focus:border-ink"
         />
-        <Button type="submit">{t("secretSubmit")}</Button>
+        <button
+          type="submit"
+          className="inline-flex min-h-10 items-center justify-center rounded-md bg-ndop px-5 text-[13px] font-medium text-paper transition-colors hover:bg-cobalt"
+        >
+          {t("secretSubmit")}
+        </button>
       </div>
-      {verdict === "wrong" ? <p className="text-sm text-terre">{t("secretWrong")}</p> : null}
+      {verdict === "wrong" ? <p className="text-xs font-medium text-terre">{t("secretWrong")}</p> : null}
     </form>
   );
 }

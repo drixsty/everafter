@@ -5,8 +5,8 @@ import { useTranslations } from "next-intl";
 import { saveTheDate } from "@/config/wedding";
 
 /**
- * Le save the date défile en fond. Muet, en boucle, mis en pause si l'invité
- * préfère moins d'animations, si l'onglet est caché, ou à sa demande.
+ * Vidéo d'ambiance save the date en fond d'accueil : muette, en boucle,
+ * automatiquement mise en pause avec `prefers-reduced-motion` ou hors visibilité.
  */
 export function SaveTheDateVideo() {
   const t = useTranslations("home.video");
@@ -48,7 +48,7 @@ export function SaveTheDateVideo() {
         ref={ref}
         aria-hidden
         title={t("label")}
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover opacity-55"
         src={saveTheDate.src}
         poster={saveTheDate.poster}
         autoPlay
@@ -62,9 +62,11 @@ export function SaveTheDateVideo() {
         type="button"
         onClick={toggle}
         aria-label={playing ? t("pause") : t("play")}
-        className="absolute right-4 top-24 z-20 flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-paper text-ink"
+        className="absolute bottom-5 right-5 z-20 flex h-9 w-9 items-center justify-center rounded-sm border border-line bg-paper/90 text-ink backdrop-blur-sm transition-colors hover:border-ink"
       >
-        <span aria-hidden className="font-mono text-xs">{playing ? "❚❚" : "▶"}</span>
+        <span aria-hidden className="font-mono text-[10px]">
+          {playing ? "❚❚" : "▶"}
+        </span>
       </button>
     </>
   );

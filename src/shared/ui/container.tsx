@@ -7,12 +7,12 @@ interface ContainerProps {
   readonly size?: "text" | "wide";
 }
 
-/** Colonne centrée, marges de 6 à 8 % comme dans le cadre Studio. */
+/** Colonne centrée, marges généreuses et rythme architectural. */
 export function Container({ children, className, size = "wide" }: ContainerProps) {
   return (
     <div
       className={cn(
-        "mx-auto w-full px-[6vw] sm:px-[7vw]",
+        "mx-auto w-full px-5 sm:px-8 lg:px-12",
         size === "text" ? "max-w-3xl" : "max-w-6xl",
         className,
       )}

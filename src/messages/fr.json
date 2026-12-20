@@ -1,16 +1,18 @@
 {
   "meta": {
     "title": "{first} et {second} · Douala · Avril 2027",
-    "description": "Le site du mariage : programme des trois jours, voyage, traditions, jeux et RSVP."
+    "description": "Notre histoire, programme des trois jours, album photo, infos pratiques, jeux et confirmation de présence."
   },
   "nav": {
     "home": "Accueil",
-    "programme": "Le week-end",
+    "histoire": "Histoire",
+    "programme": "Programme",
+    "album": "Album",
+    "infos": "Infos",
     "voyage": "Voyage",
     "traditions": "Traditions",
     "jeux": "Jeux",
     "rsvp": "RSVP",
-    "infos": "Infos",
     "menu": "Menu",
     "close": "Fermer",
     "language": "Langue",
@@ -19,10 +21,10 @@
   "studio": {
     "presents": "Lonside Studio présente",
     "episode": "Everafter · E01",
-    "credit": "Réalisation Lonside Studio",
+    "credit": "Réalisation",
     "tagline": "Les histoires derrière ce que l'on construit.",
     "story": "Une histoire de {first} et {second}",
-    "end": "Fin du chapitre"
+    "end": "À très bientôt à Douala"
   },
   "common": {
     "chapter": "Chapitre {number}",
@@ -31,15 +33,18 @@
     "back": "Retour",
     "loading": "Chargement…",
     "day": "Jour {number}",
-    "confirmPresence": "Je confirme ma présence",
-    "shot": "Plan {number}",
-    "bonus": "Bonus {number}"
+    "confirmPresence": "Confirmer ma présence",
+    "shot": "Section {number}",
+    "bonus": "À découvrir · {number}"
   },
   "home": {
     "eyebrow": "Save the date · Avril 2027 · {city}",
-    "title": "Trois jours pour se dire oui",
-    "lead": "La dot, la mairie, l'église puis la fête. Ce site est un film : choisissez une carte, il commence à l'endroit qui vous ressemble.",
-    "social": "Deux familles de Dschang vous attendent",
+    "folderTab": "Dossier · 05 pièces",
+    "folderTitle": "Ouvrir l'invitation",
+    "folderMeta": "Histoire, programme, album, infos, RSVP",
+    "openFolder": "Ouvrir le dossier",
+    "closeFolder": "Refermer",
+    "startJourney": "Lancer le parcours",
     "video": {
       "label": "Vidéo save the date",
       "pause": "Mettre la vidéo en pause",
@@ -47,264 +52,386 @@
     },
     "countdown": {
       "label": "Avant le jour 1",
-      "days": "jours",
+      "dDay": "JJ",
+      "days": "j",
       "hours": "h",
-      "minutes": "min",
+      "minutes": "m",
       "seconds": "s",
-      "started": "C'est aujourd'hui."
+      "started": "Le grand jour est arrivé."
+    }
+  },
+  "story": {
+    "title": "Notre histoire",
+    "lead": "Parcourez les chapitres de notre parcours jusqu'à Douala.",
+    "chaptersLabel": "Chapitres de notre histoire",
+    "questionLabel": "À vous de jouer",
+    "progressLabel": "{count}/{total} questions répondues",
+    "allAnswered": "Merci d'avoir parcouru notre histoire jusqu'au bout.",
+    "prev": "Précédent",
+    "next": "Chapitre suivant",
+    "note": "Les anecdotes, dates et lieux personnels des mariés seront complétés avant l'envoi final.",
+    "questions": {
+      "q1": {
+        "prompt": "À votre avis, qui a fait le premier pas ?",
+        "options": {
+          "a": "Elle",
+          "b": "Lui",
+          "c": "Un peu des deux"
+        },
+        "reply": "La vraie réponse sera révélée par les mariés lors de la soirée !"
+      },
+      "q2": {
+        "prompt": "Quel moment attendez-vous le plus à Douala ?",
+        "options": {
+          "a": "La dot",
+          "b": "La mairie",
+          "c": "L'église et la fête"
+        },
+        "reply": "Chaque journée aura sa propre ambiance — nous avons hâte de les partager avec vous."
+      },
+      "q3": {
+        "prompt": "D'où nous rejoignez-vous en avril 2027 ?",
+        "options": {
+          "a": "Douala / Cameroun",
+          "b": "France / Europe",
+          "c": "Autre horizon"
+        },
+        "reply": "Quelle que soit la distance, pensez à confirmer votre venue dans le RSVP."
+      }
     },
-    "clueHint": "Huit losanges sont cachés dans le film. Trouvez-les tous."
+    "chapters": {
+      "rencontre": {
+        "short": "Rencontre",
+        "date": "À confirmer",
+        "title": "La rencontre",
+        "body": "Chaque histoire commence par un moment simple qui change tout. Les mariés raconteront ici le jour et le lieu exacts où leurs chemins se sont croisés.",
+        "quote": "Parfois, un premier regard suffit à ouvrir un nouveau chapitre."
+      },
+      "voyage": {
+        "short": "Premiers pas",
+        "date": "À confirmer",
+        "title": "Nos premiers pas",
+        "body": "Entre projets partagés, rires et kilomètres parcourus entre nos deux mondes, nous avons appris à avancer dans la même direction. Le récit complet des mariés apparaîtra ici.",
+        "quote": "Deux familles, deux villes, une même envie de construire."
+      },
+      "demande": {
+        "short": "Demande",
+        "date": "À confirmer",
+        "title": "La demande",
+        "body": "Le moment où la promesse est devenue officielle. Les détails de cette journée seront partagés par les mariés très prochainement.",
+        "quote": "Un oui évident, entouré de ce qui compte le plus."
+      },
+      "aujourdhui": {
+        "short": "Avril 2027",
+        "date": "Avril 2027 · Douala",
+        "title": "Le grand rendez-vous",
+        "body": "En avril 2027, nous réunissons nos familles venues de Dschang, nos proches de Douala et ceux qui arrivent de loin pour célébrer la dot, la mairie, l'église et la réception.",
+        "quote": "Rendez-vous à Douala pour écrire la suite ensemble."
+      }
+    }
+  },
+  "album": {
+    "title": "Album photo",
+    "lead": "Déposez vos photos du week-end. Chaque image est validée par les mariés avant d'apparaître dans la galerie.",
+    "emptyLabel": "Galerie vide",
+    "emptyBody": "Aucune photo n'a encore été publiée. Soyez les premiers à partager un souvenir — il apparaîtra après validation.",
+    "prev": "Photo précédente",
+    "next": "Photo suivante",
+    "close": "Fermer",
+    "filters": {
+      "all": "Toutes",
+      "couple": "Le couple",
+      "traditions": "Traditions",
+      "details": "Détails",
+      "guests": "Invités"
+    },
+    "upload": {
+      "cta": "Déposer une photo",
+      "close": "Fermer",
+      "title": "Partager une photo",
+      "hint": "Elle sera visible dans la galerie dès validation par les administrateurs.",
+      "pickFile": "Choisir une image (JPEG, PNG ou WebP)",
+      "formats": "Max. 5 Mo",
+      "photoTitle": "Légende (facultatif)",
+      "author": "Votre nom (facultatif)",
+      "category": "Catégorie",
+      "submit": "Envoyer la photo",
+      "sending": "Envoi…",
+      "successTitle": "Photo déposée.",
+      "successBody": "Merci. Votre image sera visible dans la galerie après validation.",
+      "errors": {
+        "required": "Veuillez sélectionner une image.",
+        "invalidType": "Format non supporté (JPEG, PNG ou WebP uniquement).",
+        "tooLarge": "Le fichier dépasse la limite de 5 Mo.",
+        "unavailable": "Le dépôt sera disponible dès que Supabase sera configuré.",
+        "server": "Impossible d'envoyer la photo. Réessayez dans un instant."
+      }
+    }
   },
   "programme": {
-    "chapter": "01",
+    "chapter": "02",
     "title": "Le week-end",
-    "lead": "Une carte par jour : l'heure, le lieu, la tenue et l'itinéraire. Tout est mis à jour ici si un horaire change.",
-    "time": "Heure",
+    "lead": "Trois moments forts, chacun avec son ambiance et sa tenue. Les lieux et horaires exacts seront ajoutés ici dès confirmation.",
+    "time": "Horaire",
     "venue": "Lieu",
     "dress": "Tenue",
-    "rainNote": "En cas de pluie, chaque jour a son lieu couvert. Avril ouvre la saison des pluies à Douala, mais les averses ne durent souvent que quelques dizaines de minutes.",
+    "addToCalendar": "Ajouter au calendrier",
+    "rainNote": "Chaque journée dispose d'un espace couvert en cas d'averse. En avril, la saison des pluies s'installe doucement à Douala, avec des éclaircies fréquentes.",
     "days": {
       "dot": {
         "title": "La dot",
-        "description": "Le mariage coutumier : les deux familles se rencontrent et scellent l'union selon la tradition bamiléké.",
+        "description": "Mariage coutumier réunissant nos deux familles pour sceller l'union selon les usages bamiléké.",
         "dress": "Tenue traditionnelle (ndop ou toghu)"
       },
       "mairie": {
         "title": "Le mariage civil",
-        "description": "La cérémonie à la mairie de Douala. Les places y sont limitées.",
-        "dress": "Tenue de ville"
+        "description": "Cérémonie officielle à la mairie de Douala, en comité restreint.",
+        "dress": "Tenue de ville élégante"
       },
       "eglise-soiree": {
-        "title": "L'église, puis la soirée",
-        "description": "La cérémonie religieuse, puis la réception. Votre table vous est indiquée sur votre invitation.",
+        "title": "L'église et la réception",
+        "description": "Cérémonie religieuse suivie de la soirée. Votre table sera indiquée sur votre invitation nominative.",
         "dress": "Tenue de soirée"
       }
     }
   },
   "voyage": {
-    "chapter": "02",
+    "chapter": "04",
     "title": "Voyage et séjour",
-    "lead": "Si vous venez de l'étranger, commencez par le visa et le vaccin contre la fièvre jaune : ce sont les deux démarches qui prennent le plus de temps.",
-    "checklistTitle": "Avant de partir",
+    "lead": "Si vous venez de l'étranger, commencez par le visa et le vaccin contre la fièvre jaune.",
+    "checklistTitle": "Préparatifs essentiels",
     "checklist": {
-      "visa": "Demander l'e-visa en ligne (passeport valable 6 mois, billet retour, justificatif d'hébergement)",
-      "letter": "Demander votre lettre d'invitation dans le formulaire RSVP",
-      "vaccine": "Se faire vacciner contre la fièvre jaune et garder le carnet international",
+      "visa": "Demander l'e-visa en ligne (passeport valide 6 mois, billet retour, justificatif d'hébergement)",
+      "letter": "Demander une lettre d'invitation dans le formulaire RSVP",
+      "vaccine": "Se faire vacciner contre la fièvre jaune (carnet international exigé)",
       "malaria": "Consulter un médecin pour la prévention du paludisme",
-      "flights": "Réserver vos vols vers l'aéroport de Douala",
+      "flights": "Réserver les vols vers l'aéroport de Douala",
       "hotel": "Réserver votre hôtel"
     },
     "sections": {
       "visa": {
         "title": "Visa",
-        "body": "La demande se fait en ligne sur la plateforme officielle du Cameroun. Comptez plusieurs jours de traitement et déposez votre demande dès que possible."
+        "body": "La demande se fait en ligne sur la plateforme officielle du Cameroun. Anticipez quelques jours de délai."
       },
       "health": {
         "title": "Santé",
-        "body": "Le certificat de vaccination contre la fièvre jaune est exigé à l'arrivée. Le paludisme est présent toute l'année : parlez-en à votre médecin avant le départ."
+        "body": "Certificat contre la fièvre jaune requis à l'arrivée. Demandez conseil à votre médecin pour le paludisme."
       },
       "weather": {
         "title": "Météo d'avril",
-        "body": "Il fait jusqu'à 33 °C avec une forte humidité, et des averses sont fréquentes. Prévoyez des tissus légers, un parapluie et des chaussures fermées."
+        "body": "Chaud et humide (jusqu'à 33 °C), quelques averses passagères. Prévoyez des tissus légers et un parapluie compact."
       },
       "hotels": {
         "title": "Hôtels",
-        "body": "Les hôtels conseillés et les tarifs négociés seront affichés ici."
+        "body": "Les hôtels conseillés et les tarifs négociés seront affichés ici (à confirmer)."
       },
       "money": {
-        "title": "Argent sur place",
-        "body": "La monnaie est le franc CFA (FCFA). Orange Money et MTN MoMo sont très utilisés."
+        "title": "Sur place",
+        "body": "Monnaie : franc CFA (FCFA). Orange Money et MTN MoMo sont acceptés presque partout."
       },
       "contacts": {
-        "title": "Contacts sur place",
-        "body": "Un contact au Cameroun et un contact en Europe répondent à vos questions sur WhatsApp."
+        "title": "Contacts locaux",
+        "body": "Un contact au Cameroun et un contact en Europe vous aideront sur WhatsApp (à confirmer)."
       }
     },
-    "officialSource": "Vérifiez toujours les règles sur les sites officiels avant de partir."
+    "officialSource": "Vérifiez toujours les dernières formalités sur les sites officiels avant votre départ."
   },
   "traditions": {
-    "chapter": "03",
+    "chapter": "04",
     "title": "Nos traditions",
-    "lead": "Les deux familles sont originaires de Dschang, dans le département de la Menoua, en pays yemba. Voici ce qu'il faut savoir pour vivre pleinement chaque jour.",
+    "lead": "Les deux familles sont originaires de Dschang, dans la Menoua, en pays yemba. L'essentiel pour vivre chaque moment pleinement.",
     "sections": {
       "dot": {
         "title": "La dot",
-        "body": "La dot unit d'abord deux familles. Elle est menée par les aînés, selon des étapes et des chants qui se transmettent de génération en génération."
+        "body": "Avant tout, la dot unit deux familles. Guidée par les aînés, elle se transmet en paroles, chants et gestes symboliques."
       },
       "ndop": {
         "title": "Le ndop",
-        "body": "Le ndop est un tissu bamiléké indigo et blanc, aux motifs géométriques. C'est lui qui donne sa couleur à ce site."
+        "body": "Étoffe bamiléké indigo et blanche aux motifs géométriques, le ndop inspire l'identité bleue et or de ce site."
       },
       "yemba": {
         "title": "Le pays yemba",
-        "body": "Les Yemba vivent dans la Menoua, à l'Ouest du Cameroun. Ils font partie du grand groupe bamiléké et de l'aire culturelle des Grassfields."
+        "body": "À l'Ouest du Cameroun dans la Menoua, le pays yemba appartient à l'héritage culturel bamiléké des Grassfields."
       },
       "lexicon": {
-        "title": "Petit lexique",
-        "body": "Les familles nous transmettront quelques mots en yemba. Ils apparaîtront ici."
+        "title": "Petit lexique yemba",
+        "body": "Quelques expressions transmises par nos familles seront partagées ici (à confirmer)."
       }
     }
   },
   "infos": {
-    "chapter": "05",
+    "chapter": "04",
     "title": "Infos pratiques",
+    "lead": "Cadeaux, questions fréquentes, préparation du voyage et repères traditionnels réunis au même endroit.",
+    "tabs": {
+      "pratique": "Pratique & FAQ",
+      "voyage": "Voyage & visa",
+      "traditions": "Traditions"
+    },
     "gifts": {
       "title": "Cadeaux",
-      "body": "Votre présence est le plus beau des cadeaux. Si vous souhaitez participer, les coordonnées Orange Money, MTN MoMo ou la cagnotte en ligne seront indiquées ici."
+      "body": "Votre présence est déjà le plus beau des cadeaux. Si vous souhaitez participer, les coordonnées (Orange Money, MTN MoMo ou cagnotte) seront ajoutées ici (à confirmer)."
     },
     "faqTitle": "Questions fréquentes",
     "faq": {
       "invitation": {
-        "q": "Dois-je présenter quelque chose à l'entrée ?",
-        "a": "Oui : votre invitation avec son QR code, sur téléphone ou imprimée. Elle est nominative et n'est valable qu'une fois par jour."
+        "q": "Faut-il une invitation pour entrer ?",
+        "a": "Oui, votre invitation nominative avec QR code (sur téléphone ou imprimée), valable une fois par journée."
       },
       "plusOne": {
-        "q": "Puis-je venir accompagné ?",
-        "a": "Indiquez le nombre de personnes dans le formulaire RSVP. Chaque accompagnant doit être validé par les mariés."
+        "q": "Puis-je venir accompagné(e) ?",
+        "a": "Indiquez le nombre de personnes dans le formulaire RSVP. Chaque accompagnant est confirmé par les mariés."
       },
       "children": {
         "q": "Les enfants sont-ils les bienvenus ?",
-        "a": "La réponse des mariés sera indiquée ici."
+        "a": "La réponse des mariés sera indiquée ici (à confirmer)."
       },
       "rain": {
-        "q": "Que se passe-t-il s'il pleut ?",
-        "a": "Chaque jour a un lieu couvert ou une solution de repli. Rien ne change pour vous."
+        "q": "Et s'il pleut ?",
+        "a": "Chaque journée dispose d'un espace couvert ou d'une solution de repli prévue."
       }
     },
     "contactTitle": "Contact",
-    "contactBody": "Une question ? Écrivez à nos contacts sur WhatsApp."
+    "contactBody": "Une question avant de venir ? Nos contacts WhatsApp seront indiqués ici très prochainement (à confirmer)."
   },
   "rsvp": {
     "chapter": "06",
-    "title": "Votre réponse",
-    "lead": "Une réponse par personne invitée. Les mariés valident chaque réponse, puis vous recevez votre invitation nominative avec son QR code.",
-    "deadline": "Réponse attendue avant le {date}",
+    "title": "Répondre",
+    "lead": "Une réponse par invité. Dès validation par les mariés, vous recevez votre invitation nominative avec son QR code.",
+    "deadline": "Avant le {date}",
     "fields": {
       "firstName": "Prénom",
       "lastName": "Nom",
-      "phone": "Téléphone WhatsApp",
-      "email": "E-mail",
+      "phone": "Numéro WhatsApp",
+      "email": "Adresse e-mail",
       "partySize": "Nombre de personnes (vous compris)",
-      "days": "Je serai présent(e) :",
+      "days": "À quelles journées serez-vous présent(e) ?",
       "visaLetter": "J'ai besoin d'une lettre d'invitation pour mon visa",
-      "dietary": "Régime alimentaire ou allergies",
+      "dietary": "Allergies ou préférences alimentaires",
       "message": "Un mot pour les mariés (facultatif)"
     },
-    "submit": "Envoyer",
-    "sending": "Envoi…",
+    "submit": "Envoyer ma réponse",
+    "sending": "Envoi en cours…",
     "success": {
-      "title": "Merci.",
-      "body": "Votre réponse est en attente de validation. Vous recevrez votre invitation par WhatsApp ou par e-mail."
+      "title": "Merci beaucoup.",
+      "body": "Votre réponse est bien enregistrée. Vous recevrez votre invitation par WhatsApp ou par e-mail après validation."
     },
     "errors": {
-      "required": "Ce champ est obligatoire.",
+      "required": "Merci de renseigner ce champ.",
       "email": "Adresse e-mail invalide.",
       "phone": "Numéro de téléphone invalide.",
-      "days": "Choisissez au moins un jour.",
+      "days": "Choisissez au moins une journée.",
       "partySize": "Entre 1 et 10 personnes.",
       "server": "L'envoi a échoué. Réessayez dans un instant.",
-      "unavailable": "Le formulaire n'est pas encore ouvert."
+      "unavailable": "Le formulaire ouvrira très prochainement."
     }
   },
   "games": {
-    "chapter": "04",
+    "chapter": "05",
     "title": "Jeux et indices",
-    "lead": "Pendant que vous attendez le grand jour, explorez. Des losanges de ndop sont cachés dans chaque chapitre : chacun révèle une lettre et un fragment d'histoire.",
+    "lead": "Huit losanges ndop sont cachés dans le site, accompagnés du quiz des traditions et du jeu Qui des deux ?",
     "clues": {
-      "title": "La chasse aux losanges",
-      "counter": "Indices {found}/{total}",
-      "found": "Indice trouvé",
-      "locked": "Pas encore trouvé",
+      "title": "La chasse aux huit losanges",
+      "lead": "Retrouvez les huit losanges dorés cachés sur le site pour composer le mot secret.",
+      "counter": "{found}/{total} indices",
+      "found": "Indice découvert",
+      "locked": "À découvrir",
       "letter": "Lettre",
-      "where": "Caché dans : {place}",
-      "allFound": "Vous avez tout trouvé. Formez le mot secret avec les huit lettres.",
+      "where": "À trouver dans : {place}",
+      "allFound": "Vous avez réuni les huit indices. Assemblez les lettres pour révéler le mot secret.",
       "secretLabel": "Le mot secret",
-      "secretPlaceholder": "Votre réponse",
-      "secretSubmit": "Valider",
-      "secretWrong": "Pas tout à fait. Remettez les lettres dans l'ordre.",
-      "secretRight": "C'est le mot des mariés.",
+      "secretPlaceholder": "Votre mot",
+      "secretSubmit": "Découvrir",
+      "secretWrong": "Pas encore — réorganisez les lettres.",
+      "secretRight": "Bravo, mot secret trouvé",
       "reward": "Le message des mariés apparaîtra ici.",
-      "reset": "Recommencer la chasse",
+      "reset": "Recommencer",
       "secretWord": "ENSEMBLE",
       "items": {
         "home": {
-          "title": "Le premier regard",
-          "story": "Tout commence par un regard, et ce site commence par un écran noir."
+          "title": "La rencontre",
+          "story": "Toutes les belles histoires commencent par un regard."
         },
         "programme": {
           "title": "Trois jours",
-          "story": "La dot, la mairie, puis l'église : trois jours pour une seule promesse."
+          "story": "La dot, la mairie, l'église : trois temps pour une même promesse."
         },
         "voyage": {
-          "title": "Le voyage",
-          "story": "Certains invités traverseront des continents pour être là."
+          "title": "La traversée",
+          "story": "Merci à tous ceux qui traverseront des océans pour être là."
         },
         "traditions": {
           "title": "Le losange",
-          "story": "Le losange est l'un des motifs du ndop, le tissu indigo et blanc des Bamiléké."
+          "story": "Symbole discret du ndop, le tissu indigo et blanc des Bamiléké."
         },
         "jeux": {
-          "title": "Le joueur",
-          "story": "Vous êtes du genre curieux. Les mariés aussi."
+          "title": "La curiosité",
+          "story": "Les détails cachés rendent la fête encore plus belle."
         },
         "infos": {
-          "title": "Le détail",
-          "story": "Les meilleures histoires se cachent dans les détails."
+          "title": "L'attention",
+          "story": "Les petites attentions font les plus grands souvenirs."
         },
         "rsvp": {
-          "title": "La réponse",
-          "story": "Un oui en appelle un autre."
+          "title": "Votre réponse",
+          "story": "Un oui qui compte autant que le nôtre."
         },
         "credits": {
-          "title": "Le générique",
-          "story": "Vous avez lu le générique jusqu'au bout. C'est rare."
+          "title": "Jusqu'au bout",
+          "story": "Merci d'avoir lu ces pages jusqu'à la dernière ligne."
         }
       }
     },
     "quiz": {
-      "title": "Le quiz des traditions",
-      "lead": "Quelques questions sur le week-end et ses traditions. Les mariés peuvent en ajouter à tout moment.",
-      "start": "Commencer",
+      "title": "Quiz des traditions",
+      "lead": "Quelques questions autour du week-end et de nos racines bamiléké.",
+      "start": "Lancer le quiz",
       "next": "Question suivante",
       "finish": "Voir mon score",
       "score": "{score}/{total}",
       "restart": "Rejouer",
       "correct": "Bonne réponse.",
-      "wrong": "Raté.",
+      "wrong": "Pas tout à fait.",
       "progress": "Question {current}/{total}",
       "results": {
-        "perfect": "Sans faute. Vous êtes prêt pour la dot.",
-        "good": "Très bien. Encore un détour par les traditions.",
-        "low": "Le chapitre 03 vous attend."
+        "perfect": "Sans faute. Vous êtes prêt pour Douala.",
+        "good": "Très beau score. Un détour par Infos → Traditions complétera tout.",
+        "low": "Direction Infos → Traditions pour découvrir toutes les réponses."
       }
     },
-    "memory": {
-      "title": "Le memory du ndop",
-      "lead": "Retrouvez les paires de motifs. Le moins de coups possible.",
-      "moves": "{count} coups",
-      "pairs": "{found}/{total} paires",
-      "won": "Bravo, en {count} coups.",
-      "restart": "Nouvelle partie",
-      "card": "Carte {index}",
-      "motifs": {
-        "losange": "Losange",
-        "chevron": "Chevron",
-        "croix": "Croix",
-        "damier": "Damier",
-        "soleil": "Soleil",
-        "spirale": "Spirale"
+    "whoIsWho": {
+      "title": "Qui des deux ?",
+      "lead": "Faites vos pronostics sur le couple — les vraies réponses seront révélées pendant la soirée.",
+      "both": "Les deux",
+      "progress": "Question {current}/{total}",
+      "prev": "Précédent",
+      "resultTitle": "Votre pronostic est prêt",
+      "resultNote": "Les vraies réponses de {first} et {second} seront dévoilées en direct à Douala.",
+      "copy": "Copier mon pronostic",
+      "copied": "Pronostic copié",
+      "restart": "Recommencer",
+      "shareHeading": "Mon pronostic — {first} et {second}",
+      "prompts": {
+        "firstMove": "Qui a fait le premier pas ?",
+        "cooksBest": "Qui cuisine le mieux ?",
+        "dancesBest": "Qui danse le mieux sur la piste ?",
+        "runsLate": "Qui est le plus souvent en retard ?",
+        "plansTrips": "Qui organise les voyages ?",
+        "criesFirst": "Qui va verser la première larme ?",
+        "spendsMost": "Qui craque le plus vite en boutique ?",
+        "keepsCalm": "Qui garde son sang-froid en toute situation ?"
       }
     }
   },
   "invitation": {
     "title": "Invitation",
     "guest": "Invité",
-    "day": "Jour",
+    "day": "Journée",
     "table": "Table",
     "seat": "Place",
     "free": "Placement libre",
-    "personal": "Invitation nominative, valable une fois. Présentez ce QR code à l'entrée.",
-    "notFound": "Cette invitation n'existe pas ou a été annulée."
+    "personal": "Invitation nominative valable une fois. Présentez ce QR code à l'entrée.",
+    "notFound": "Cette invitation est introuvable ou a été annulée."
   },
   "admin": {
     "title": "Administration",
@@ -322,7 +449,28 @@
       "rsvp": "Réponses",
       "seating": "Places",
       "invitations": "Invitations",
+      "album": "Album",
       "scan": "Scan"
+    },
+    "album": {
+      "addTitle": "Ajouter une photo",
+      "count": "{count} photo(s)",
+      "file": "Image",
+      "pickFile": "Choisir un fichier",
+      "photoTitle": "Légende (facultatif)",
+      "category": "Catégorie",
+      "visibleNow": "Visible immédiatement",
+      "add": "Ajouter",
+      "uploading": "Envoi…",
+      "added": "Photo ajoutée à l'album.",
+      "empty": "L'album est vide pour le moment.",
+      "visible": "Visible",
+      "hidden": "Masquée",
+      "sourceAdmin": "Admin",
+      "sourceGuest": "Invité",
+      "show": "Rendre visible",
+      "hide": "Masquer",
+      "delete": "Supprimer"
     },
     "dashboard": {
       "pending": "En attente",
@@ -394,66 +542,59 @@
     "cameraError": "Caméra indisponible. Utilisez la saisie manuelle."
   },
   "errors": {
-    "notFoundTitle": "Plan coupé.",
-    "notFoundBody": "Cette page n'existe pas. Revenez au début du film.",
+    "notFoundTitle": "Page introuvable.",
+    "notFoundBody": "Cette adresse n'existe pas ou a été déplacée.",
     "home": "Retour à l'accueil"
   },
   "journey": {
-    "pick": "Choisissez votre entrée",
-    "pickHint": "Chaque carte ouvre le film à un endroit différent, selon qui vous êtes.",
-    "yourPath": "Votre parcours",
-    "scene": "Scène {number}",
-    "next": "Scène suivante",
-    "end": "Fin du film. Merci d'avoir tout regardé.",
+    "scene": "Chapitre {number}",
+    "next": "Poursuivre",
+    "end": "Fin du parcours",
     "backHome": "Revenir à l'accueil",
-    "film": {
-      "title": "Le film en six scènes",
-      "lead": "Ou regardez-le dans l'ordre que vous voulez."
-    },
     "player": {
-      "label": "Lecture de la scène",
-      "scene": "SC {number}",
+      "label": "Progression de lecture",
+      "scene": "CH {number}",
       "remaining": "{time} restantes"
     },
     "roles": {
-      "loin": {
-        "kicker": "Je viens de loin",
-        "title": "Le voyage d'abord",
-        "body": "Visa, vaccin, vols, hôtels : tout pour arriver serein à Douala.",
-        "cta": "Préparer mon voyage"
-      },
-      "famille": {
-        "kicker": "Je suis de la famille",
-        "title": "Nos traditions",
-        "body": "La dot, le ndop, le pays yemba : vivre chaque rite en le comprenant.",
+      "story": {
+        "kicker": "Récit",
+        "title": "Notre histoire",
+        "body": "La rencontre, le parcours et la promesse racontés étape par étape.",
         "cta": "Découvrir"
       },
-      "douala": {
-        "kicker": "Je suis à Douala",
-        "title": "Le programme",
-        "body": "Les trois jours, les lieux, les horaires et les tenues.",
-        "cta": "Voir le programme"
+      "schedule": {
+        "kicker": "3 jours",
+        "title": "Programme",
+        "body": "La dot, la mairie, l'église et la réception à Douala.",
+        "cta": "Voir"
       },
-      "joueur": {
-        "kicker": "Je suis curieux",
-        "title": "Les jeux",
-        "body": "Huit losanges cachés, un quiz, un memory : le film a des bonus.",
-        "cta": "Jouer"
+      "album": {
+        "kicker": "Galerie",
+        "title": "Album photo",
+        "body": "Les moments partagés et l'esprit des célébrations.",
+        "cta": "Ouvrir"
       },
-      "presse": {
-        "kicker": "Je réponds tout de suite",
-        "title": "Le RSVP",
-        "body": "Deux minutes pour confirmer votre présence.",
+      "infos": {
+        "kicker": "Essentiel",
+        "title": "Infos",
+        "body": "Voyage, visa, traditions, cadeaux, FAQ et contacts.",
+        "cta": "Consulter"
+      },
+      "rsvp": {
+        "kicker": "Présence",
+        "title": "RSVP",
+        "body": "Confirmez votre venue en deux minutes.",
         "cta": "Répondre"
       }
     },
     "taglines": {
-      "programme": "Trois jours, heure par heure",
-      "voyage": "Visa, vaccin, vols et hôtels",
-      "traditions": "La dot, le ndop et le pays yemba",
-      "jeux": "Indices, quiz et memory",
-      "infos": "Cadeaux, FAQ et contacts",
-      "rsvp": "Votre réponse, en deux minutes"
+      "histoire": "Notre parcours, raconté chapitre par chapitre",
+      "programme": "Trois jours, les tenues et les horaires",
+      "album": "Les photos et souvenirs à parcourir",
+      "infos": "Pratique, voyage, visa et traditions",
+      "jeux": "Indices, quiz et qui des deux ?",
+      "rsvp": "Confirmer votre présence"
     }
   }
 }

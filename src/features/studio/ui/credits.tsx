@@ -2,32 +2,34 @@ import { getTranslations } from "next-intl/server";
 import { couple } from "@/config/wedding";
 import { HiddenClue } from "@/features/clues/ui/hidden-clue";
 import { LocaleSwitcher } from "@/shared/layout/locale-switcher";
-import { Ligne } from "@/shared/ui/ligne";
 
-/**
- * Le générique de fin : la signature Lonside Studio.
- * Seul endroit du site où l'on retrouve le noir, Antonio et la Ligne, comme au cinéma.
- */
+/** Pied de page minimaliste avec signature Lonside Studio unique et espace haut garanti. */
 export async function Credits() {
   const t = await getTranslations("studio");
 
   return (
-    <footer className="mt-10 rounded-t-[40px] bg-ink py-20 text-paper">
-      <div className="mx-auto flex max-w-xl flex-col items-center gap-9 px-6 text-center">
-        <span className="label-mono text-paper/50">{t("end")}</span>
-        <div className="flex flex-col gap-2">
-          <span className="label-mono text-paper/50">{t("episode")}</span>
-          <span className="font-serif text-3xl text-sun">{t("story", { first: couple.first, second: couple.second })}</span>
+    <div className="mt-auto pt-12 sm:pt-16">
+      <footer className="border-t border-line bg-cream/60">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-6 py-6 text-center sm:flex-row sm:py-7 sm:text-left">
+          <span className="font-serif text-sm italic text-ndop">
+            {t("story", { first: couple.first, second: couple.second })}
+          </span>
+
+          <span className="inline-flex items-baseline gap-2">
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              {t("credit")}
+            </span>
+            <span className="signature text-base leading-none text-ndop">
+              Lonside Studio
+            </span>
+          </span>
+
+          <div className="flex items-center gap-4">
+            <LocaleSwitcher tone="ink" />
+            <HiddenClue id="credits" />
+          </div>
         </div>
-        <Ligne tone="snow" />
-        <div className="flex flex-col gap-2">
-          <span className="label-mono text-paper/50">{t("credit")}</span>
-          <span className="signature text-4xl">Lonside Studio</span>
-          <span className="text-sm text-paper/70">{t("tagline")}</span>
-        </div>
-        <LocaleSwitcher tone="snow" />
-        <HiddenClue id="credits" className="text-paper/25 hover:text-sun" />
-      </div>
-    </footer>
+      </footer>
+    </div>
   );
 }

@@ -43,7 +43,7 @@ src/
 | Feature | Rôle | Points d'entrée |
 | --- | --- | --- |
 | `journey` | Le film : scènes, profils, parcours, menu, barre de lecture, stickers | `domain/scenes.ts`, `domain/roles.ts`, `ui/scene.tsx` |
-| `home` | Accueil : vidéo, éventail de cartes, bande de film | `ui/role-deck.tsx`, `ui/film-strip.tsx` |
+| `home` | Accueil : vidéo, sommaire éditorial unique (`3×2`) | `ui/role-deck.tsx`, `ui/role-card.tsx` |
 | `clues` | Chasse aux 8 losanges et mot secret | `domain/clue-catalog.ts`, `ui/hidden-clue.tsx` |
 | `games/quiz` | Quiz piloté par `content/quiz.yaml` | `domain/quiz-schema.ts`, `infrastructure/yaml-quiz-source.ts` |
 | `games/memory` | Memory des motifs ndop | `domain/memory.ts` |
