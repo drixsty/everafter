@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Everafter — système visuel
+ * Base Lonside Studio : noir et blanc, minimalisme cinématographique,
+ * Antonio (titres) · Inter (texte) · JetBrains Mono (repères).
+ * Règle Studio : une seule couleur, celle du « produit filmé ».
+ * Ici, le produit, c'est le couple : l'indigo du ndop n'apparaît que sur
+ * ce qui leur appartient (prénoms, indices, actions).
+ */
+@theme {
+  --color-ink: #09090b;
+  --color-graphite: #18181b;
+  --color-zinc: #27272a;
+  --color-muted: #71717a;
+  --color-line: #e4e4e7;
+  --color-snow: #fafafa;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-ndop: #1f2f5c;
+  --color-ndop-soft: #c9d3e3;
+  --color-ecru: #f7f3ec;
+  --color-terre: #b5653b;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --font-display: "Antonio", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+
+  --ease-studio: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-ligne: ligne 350ms var(--ease-studio) both;
+  --animate-fade-black: fade-black 500ms var(--ease-studio) both;
+  --animate-rise: rise 350ms var(--ease-studio) both;
+
+  @keyframes ligne {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes fade-black {
+    from { opacity: 1; }
+    to { opacity: 0; visibility: hidden; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  ::selection {
+    @apply bg-ink text-snow;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ink;
+  }
+}
+
+@layer components {
+  .label-mono {
+    @apply font-mono text-[11px] uppercase tracking-[0.12em] text-muted;
+  }
+  .title-display {
+    @apply font-display font-bold uppercase leading-none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
 }

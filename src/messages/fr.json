@@ -1,0 +1,385 @@
+{
+  "meta": {
+    "title": "{first} et {second} · Douala · Avril 2027",
+    "description": "Le site du mariage : programme des trois jours, voyage, traditions, jeux et RSVP."
+  },
+  "nav": {
+    "home": "Accueil",
+    "programme": "Le week-end",
+    "voyage": "Voyage",
+    "traditions": "Traditions",
+    "jeux": "Jeux",
+    "rsvp": "RSVP",
+    "infos": "Infos",
+    "menu": "Menu",
+    "close": "Fermer",
+    "language": "Langue",
+    "skip": "Aller au contenu"
+  },
+  "studio": {
+    "presents": "Lonside Studio présente",
+    "episode": "Everafter · E01",
+    "credit": "Réalisation Lonside Studio",
+    "tagline": "Les histoires derrière ce que l'on construit.",
+    "story": "Une histoire de {first} et {second}",
+    "end": "Fin du chapitre"
+  },
+  "common": {
+    "chapter": "Chapitre {number}",
+    "toBeConfirmed": "À confirmer",
+    "itinerary": "Itinéraire",
+    "back": "Retour",
+    "loading": "Chargement…",
+    "day": "Jour {number}",
+    "confirmPresence": "Je confirme ma présence"
+  },
+  "home": {
+    "dateLine": "Avril 2027 · {city}",
+    "lead": "Trois jours, deux familles de Dschang, une même ville pour se dire oui. Ce site vous guide de la dot à la soirée, et cache quelques secrets pour ceux qui savent regarder.",
+    "countdown": {
+      "label": "Avant le jour 1",
+      "days": "jours",
+      "hours": "h",
+      "minutes": "min",
+      "seconds": "s",
+      "started": "C'est aujourd'hui."
+    },
+    "chaptersTitle": "Les chapitres",
+    "chapters": {
+      "programme": "Les trois jours, heure par heure",
+      "voyage": "Visa, vaccin, vols et hôtels",
+      "traditions": "La dot, le ndop et le pays yemba",
+      "jeux": "Indices, quiz et memory",
+      "infos": "Cadeaux, FAQ et contacts"
+    },
+    "clueHint": "Huit losanges sont cachés sur ce site. Trouvez-les tous."
+  },
+  "programme": {
+    "chapter": "01",
+    "title": "Le week-end",
+    "lead": "Une carte par jour : l'heure, le lieu, la tenue et l'itinéraire. Tout est mis à jour ici si un horaire change.",
+    "time": "Heure",
+    "venue": "Lieu",
+    "dress": "Tenue",
+    "rainNote": "En cas de pluie, chaque jour a son lieu couvert. Avril ouvre la saison des pluies à Douala, mais les averses ne durent souvent que quelques dizaines de minutes.",
+    "days": {
+      "dot": {
+        "title": "La dot",
+        "description": "Le mariage coutumier : les deux familles se rencontrent et scellent l'union selon la tradition bamiléké.",
+        "dress": "Tenue traditionnelle (ndop ou toghu)"
+      },
+      "mairie": {
+        "title": "Le mariage civil",
+        "description": "La cérémonie à la mairie de Douala. Les places y sont limitées.",
+        "dress": "Tenue de ville"
+      },
+      "eglise-soiree": {
+        "title": "L'église, puis la soirée",
+        "description": "La cérémonie religieuse, puis la réception. Votre table vous est indiquée sur votre invitation.",
+        "dress": "Tenue de soirée"
+      }
+    }
+  },
+  "voyage": {
+    "chapter": "02",
+    "title": "Voyage et séjour",
+    "lead": "Si vous venez de l'étranger, commencez par le visa et le vaccin contre la fièvre jaune : ce sont les deux démarches qui prennent le plus de temps.",
+    "checklistTitle": "Avant de partir",
+    "checklist": {
+      "visa": "Demander l'e-visa en ligne (passeport valable 6 mois, billet retour, justificatif d'hébergement)",
+      "letter": "Demander votre lettre d'invitation dans le formulaire RSVP",
+      "vaccine": "Se faire vacciner contre la fièvre jaune et garder le carnet international",
+      "malaria": "Consulter un médecin pour la prévention du paludisme",
+      "flights": "Réserver vos vols vers l'aéroport de Douala",
+      "hotel": "Réserver votre hôtel"
+    },
+    "sections": {
+      "visa": {
+        "title": "Visa",
+        "body": "La demande se fait en ligne sur la plateforme officielle du Cameroun. Comptez plusieurs jours de traitement et déposez votre demande dès que possible."
+      },
+      "health": {
+        "title": "Santé",
+        "body": "Le certificat de vaccination contre la fièvre jaune est exigé à l'arrivée. Le paludisme est présent toute l'année : parlez-en à votre médecin avant le départ."
+      },
+      "weather": {
+        "title": "Météo d'avril",
+        "body": "Il fait jusqu'à 33 °C avec une forte humidité, et des averses sont fréquentes. Prévoyez des tissus légers, un parapluie et des chaussures fermées."
+      },
+      "hotels": {
+        "title": "Hôtels",
+        "body": "Les hôtels conseillés et les tarifs négociés seront affichés ici."
+      },
+      "money": {
+        "title": "Argent sur place",
+        "body": "La monnaie est le franc CFA (FCFA). Orange Money et MTN MoMo sont très utilisés."
+      },
+      "contacts": {
+        "title": "Contacts sur place",
+        "body": "Un contact au Cameroun et un contact en Europe répondent à vos questions sur WhatsApp."
+      }
+    },
+    "officialSource": "Vérifiez toujours les règles sur les sites officiels avant de partir."
+  },
+  "traditions": {
+    "chapter": "03",
+    "title": "Nos traditions",
+    "lead": "Les deux familles sont originaires de Dschang, dans le département de la Menoua, en pays yemba. Voici ce qu'il faut savoir pour vivre pleinement chaque jour.",
+    "sections": {
+      "dot": {
+        "title": "La dot",
+        "body": "La dot unit d'abord deux familles. Elle est menée par les aînés, selon des étapes et des chants qui se transmettent de génération en génération."
+      },
+      "ndop": {
+        "title": "Le ndop",
+        "body": "Le ndop est un tissu bamiléké indigo et blanc, aux motifs géométriques. C'est lui qui donne sa couleur à ce site."
+      },
+      "yemba": {
+        "title": "Le pays yemba",
+        "body": "Les Yemba vivent dans la Menoua, à l'Ouest du Cameroun. Ils font partie du grand groupe bamiléké et de l'aire culturelle des Grassfields."
+      },
+      "lexicon": {
+        "title": "Petit lexique",
+        "body": "Les familles nous transmettront quelques mots en yemba. Ils apparaîtront ici."
+      }
+    }
+  },
+  "infos": {
+    "chapter": "05",
+    "title": "Infos pratiques",
+    "gifts": {
+      "title": "Cadeaux",
+      "body": "Votre présence est le plus beau des cadeaux. Si vous souhaitez participer, les coordonnées Orange Money, MTN MoMo ou la cagnotte en ligne seront indiquées ici."
+    },
+    "faqTitle": "Questions fréquentes",
+    "faq": {
+      "invitation": {
+        "q": "Dois-je présenter quelque chose à l'entrée ?",
+        "a": "Oui : votre invitation avec son QR code, sur téléphone ou imprimée. Elle est nominative et n'est valable qu'une fois par jour."
+      },
+      "plusOne": {
+        "q": "Puis-je venir accompagné ?",
+        "a": "Indiquez le nombre de personnes dans le formulaire RSVP. Chaque accompagnant doit être validé par les mariés."
+      },
+      "children": {
+        "q": "Les enfants sont-ils les bienvenus ?",
+        "a": "La réponse des mariés sera indiquée ici."
+      },
+      "rain": {
+        "q": "Que se passe-t-il s'il pleut ?",
+        "a": "Chaque jour a un lieu couvert ou une solution de repli. Rien ne change pour vous."
+      }
+    },
+    "contactTitle": "Contact",
+    "contactBody": "Une question ? Écrivez à nos contacts sur WhatsApp."
+  },
+  "rsvp": {
+    "chapter": "06",
+    "title": "Votre réponse",
+    "lead": "Une réponse par personne invitée. Les mariés valident chaque réponse, puis vous recevez votre invitation nominative avec son QR code.",
+    "deadline": "Réponse attendue avant le {date}",
+    "fields": {
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "phone": "Téléphone WhatsApp",
+      "email": "E-mail",
+      "partySize": "Nombre de personnes (vous compris)",
+      "days": "Je serai présent(e) :",
+      "visaLetter": "J'ai besoin d'une lettre d'invitation pour mon visa",
+      "dietary": "Régime alimentaire ou allergies",
+      "message": "Un mot pour les mariés (facultatif)"
+    },
+    "submit": "Envoyer",
+    "sending": "Envoi…",
+    "success": {
+      "title": "Merci.",
+      "body": "Votre réponse est en attente de validation. Vous recevrez votre invitation par WhatsApp ou par e-mail."
+    },
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "email": "Adresse e-mail invalide.",
+      "phone": "Numéro de téléphone invalide.",
+      "days": "Choisissez au moins un jour.",
+      "partySize": "Entre 1 et 10 personnes.",
+      "server": "L'envoi a échoué. Réessayez dans un instant.",
+      "unavailable": "Le formulaire n'est pas encore ouvert."
+    }
+  },
+  "games": {
+    "chapter": "04",
+    "title": "Jeux et indices",
+    "lead": "Pendant que vous attendez le grand jour, explorez. Des losanges de ndop sont cachés dans chaque chapitre : chacun révèle une lettre et un fragment d'histoire.",
+    "clues": {
+      "title": "La chasse aux losanges",
+      "counter": "Indices {found}/{total}",
+      "found": "Indice trouvé",
+      "locked": "Pas encore trouvé",
+      "letter": "Lettre",
+      "where": "Caché dans : {place}",
+      "allFound": "Vous avez tout trouvé. Formez le mot secret avec les huit lettres.",
+      "secretLabel": "Le mot secret",
+      "secretPlaceholder": "Votre réponse",
+      "secretSubmit": "Valider",
+      "secretWrong": "Pas tout à fait. Remettez les lettres dans l'ordre.",
+      "secretRight": "C'est le mot des mariés.",
+      "reward": "Le message des mariés apparaîtra ici.",
+      "reset": "Recommencer la chasse",
+      "secretWord": "ENSEMBLE",
+      "items": {
+        "home": { "title": "Le premier regard", "story": "Tout commence par un regard, et ce site commence par un écran noir." },
+        "programme": { "title": "Trois jours", "story": "La dot, la mairie, puis l'église : trois jours pour une seule promesse." },
+        "voyage": { "title": "Le voyage", "story": "Certains invités traverseront des continents pour être là." },
+        "traditions": { "title": "Le losange", "story": "Le losange est l'un des motifs du ndop, le tissu indigo et blanc des Bamiléké." },
+        "jeux": { "title": "Le joueur", "story": "Vous êtes du genre curieux. Les mariés aussi." },
+        "infos": { "title": "Le détail", "story": "Les meilleures histoires se cachent dans les détails." },
+        "rsvp": { "title": "La réponse", "story": "Un oui en appelle un autre." },
+        "credits": { "title": "Le générique", "story": "Vous avez lu le générique jusqu'au bout. C'est rare." }
+      }
+    },
+    "quiz": {
+      "title": "Le quiz des traditions",
+      "lead": "Sept questions sur le week-end et ses traditions.",
+      "start": "Commencer",
+      "next": "Question suivante",
+      "finish": "Voir mon score",
+      "score": "{score}/{total}",
+      "restart": "Rejouer",
+      "correct": "Bonne réponse.",
+      "wrong": "Raté.",
+      "progress": "Question {current}/{total}",
+      "results": {
+        "perfect": "Sans faute. Vous êtes prêt pour la dot.",
+        "good": "Très bien. Encore un détour par les traditions.",
+        "low": "Le chapitre 03 vous attend."
+      },
+      "questions": {
+        "days": { "prompt": "Combien de jours dure le mariage ?", "options": ["Un", "Deux", "Trois", "Quatre"], "explanation": "Jour 1 la dot, jour 2 la mairie, jour 3 l'église puis la soirée." },
+        "dayOne": { "prompt": "Que célèbre-t-on le jour 1 ?", "options": ["La dot", "Le mariage civil", "La soirée", "La messe"], "explanation": "Le jour 1 est consacré au mariage coutumier." },
+        "origin": { "prompt": "De quelle ville les deux familles sont-elles originaires ?", "options": ["Bafoussam", "Dschang", "Douala", "Yaoundé"], "explanation": "Les deux familles viennent de Dschang et vivent à Douala." },
+        "department": { "prompt": "Dans quel département se trouve Dschang ?", "options": ["Le Wouri", "La Mifi", "La Menoua", "Le Mfoundi"], "explanation": "Dschang est le chef-lieu de la Menoua, en pays yemba." },
+        "ndop": { "prompt": "De quelles couleurs est le ndop ?", "options": ["Rouge et or", "Indigo et blanc", "Vert et jaune", "Noir et argent"], "explanation": "Le ndop est un tissu bamiléké indigo et blanc." },
+        "vaccine": { "prompt": "Quel vaccin est obligatoire pour entrer au Cameroun ?", "options": ["Fièvre jaune", "Rage", "Hépatite B", "Aucun"], "explanation": "Le carnet de vaccination contre la fièvre jaune est demandé à l'arrivée." },
+        "entry": { "prompt": "Que faut-il présenter à l'entrée ?", "options": ["Sa carte d'identité", "Son invitation avec QR code", "Un mot de passe", "Rien"], "explanation": "Chaque invitation est nominative et scannée à l'entrée." }
+      }
+    },
+    "memory": {
+      "title": "Le memory du ndop",
+      "lead": "Retrouvez les paires de motifs. Le moins de coups possible.",
+      "moves": "{count} coups",
+      "pairs": "{found}/{total} paires",
+      "won": "Bravo, en {count} coups.",
+      "restart": "Nouvelle partie",
+      "card": "Carte {index}",
+      "motifs": {
+        "losange": "Losange",
+        "chevron": "Chevron",
+        "croix": "Croix",
+        "damier": "Damier",
+        "soleil": "Soleil",
+        "spirale": "Spirale"
+      }
+    }
+  },
+  "invitation": {
+    "title": "Invitation",
+    "guest": "Invité",
+    "day": "Jour",
+    "table": "Table",
+    "seat": "Place",
+    "free": "Placement libre",
+    "personal": "Invitation nominative, valable une fois. Présentez ce QR code à l'entrée.",
+    "notFound": "Cette invitation n'existe pas ou a été annulée."
+  },
+  "admin": {
+    "title": "Administration",
+    "login": {
+      "title": "Connexion",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "error": "Identifiants incorrects.",
+      "forbidden": "Ce compte n'a pas accès à l'administration."
+    },
+    "logout": "Se déconnecter",
+    "nav": {
+      "dashboard": "Tableau de bord",
+      "rsvp": "Réponses",
+      "seating": "Places",
+      "invitations": "Invitations",
+      "scan": "Scan"
+    },
+    "dashboard": {
+      "pending": "En attente",
+      "approved": "Validées",
+      "declined": "Déclinées",
+      "arrivals": "Arrivées",
+      "people": "{count} pers."
+    },
+    "rsvp": {
+      "empty": "Aucune réponse pour le moment.",
+      "approve": "Valider",
+      "decline": "Décliner",
+      "status": {
+        "pending": "En attente",
+        "approved": "Validée",
+        "declined": "Déclinée"
+      },
+      "visa": "Lettre visa",
+      "filter": "Filtrer"
+    },
+    "seating": {
+      "addTable": "Ajouter une table",
+      "label": "Nom de la table",
+      "capacity": "Places",
+      "assign": "Attribuer",
+      "guest": "Invité",
+      "table": "Table",
+      "seat": "N° de place",
+      "full": "Cette table est complète.",
+      "taken": "Cette place est déjà prise.",
+      "noSeating": "Pas de placement ce jour-là : accès simple."
+    },
+    "invitations": {
+      "generate": "Générer l'invitation",
+      "regenerate": "Régénérer",
+      "revoke": "Annuler",
+      "whatsapp": "Envoyer par WhatsApp",
+      "open": "Voir",
+      "missingSeat": "Attribuez d'abord une place.",
+      "message": "Bonjour {name}, voici votre invitation pour le {day} : {url}"
+    },
+    "days": {
+      "dot": "Jour 1 · La dot",
+      "mairie": "Jour 2 · Mairie",
+      "eglise-soiree": "Jour 3 · Église et soirée"
+    },
+    "notConfigured": "Supabase n'est pas configuré. Renseignez les variables d'environnement (voir le README)."
+  },
+  "scan": {
+    "title": "Contrôle à l'entrée",
+    "day": "Jour contrôlé",
+    "start": "Démarrer la caméra",
+    "stop": "Arrêter",
+    "manual": "Saisie manuelle du code",
+    "verify": "Vérifier",
+    "online": "En ligne",
+    "offline": "Hors ligne · liste chargée",
+    "rosterLoaded": "{count} invitations chargées sur ce téléphone",
+    "loadRoster": "Charger la liste du jour",
+    "pending": "{count} scans en attente de synchronisation",
+    "result": {
+      "ok": "Accès accordé",
+      "duplicate": "Déjà scannée",
+      "unknown": "Invitation inconnue",
+      "revoked": "Invitation annulée",
+      "wrongDay": "Pas valable aujourd'hui"
+    },
+    "next": "Scanner le suivant",
+    "cameraError": "Caméra indisponible. Utilisez la saisie manuelle."
+  },
+  "errors": {
+    "notFoundTitle": "Plan coupé.",
+    "notFoundBody": "Cette page n'existe pas. Revenez au début du film.",
+    "home": "Retour à l'accueil"
+  }
+}
