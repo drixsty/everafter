@@ -38,7 +38,7 @@ export function HiddenClue({ id, className }: HiddenClueProps) {
         onClick={handleClick}
         aria-label={isFound ? t("found") : t("locked")}
         className={cn(
-          "inline-flex h-8 w-8 items-center justify-center text-[#c4c4cc] transition-colors duration-300 ease-studio hover:text-ink",
+          "inline-flex h-8 w-8 items-center justify-center text-ink/30 transition duration-300 ease-bounce hover:scale-125 hover:text-ink",
           className,
         )}
       >

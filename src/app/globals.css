@@ -1,36 +1,55 @@
 @import "tailwindcss";
 
 /*
- * Everafter — système visuel
- * Base Lonside Studio : noir et blanc, minimalisme cinématographique,
- * Antonio (titres) · Inter (texte) · JetBrains Mono (repères).
- * Règle Studio : une seule couleur, celle du « produit filmé ».
- * Ici, le produit, c'est le couple : l'indigo du ndop n'apparaît que sur
- * ce qui leur appartient (prénoms, indices, actions).
+ * Everafter — système visuel (voir docs/DESIGN.md)
+ * Un univers coloré et joueur : papier crème quadrillé, cartes vives, stickers.
+ * La signature Lonside Studio reste discrète : ouverture façon film, repères
+ * en timecode (JetBrains Mono), la Ligne, le générique de fin (Antonio).
  */
 @theme {
-  --color-ink: #09090b;
-  --color-graphite: #18181b;
-  --color-zinc: #27272a;
-  --color-muted: #71717a;
-  --color-line: #e4e4e7;
-  --color-snow: #fafafa;
+  /* Fonds */
+  --color-cream: #fbf6ea;
+  --color-paper: #fffdf7;
+  --color-grid: #ece4d2;
 
-  --color-ndop: #1f2f5c;
+  /* Encre */
+  --color-ink: #1a1714;
+  --color-graphite: #2a2622;
+  --color-zinc: #4a443d;
+  --color-muted: #7a7268;
+  --color-line: #e6dcc8;
+  --color-snow: #fffdf7;
+
+  /* Couleurs des scènes */
+  --color-sky: #36c2f0;
+  --color-bubble: #ffa6d2;
+  --color-coral: #ff7a59;
+  --color-sun: #f7b72a;
+  --color-leaf: #47c37e;
+  --color-lilac: #b9a6ff;
+
+  /* Héritage : le ndop, l'écru, la terre */
+  --color-ndop: #233a7a;
   --color-ndop-soft: #c9d3e3;
-  --color-ecru: #f7f3ec;
-  --color-terre: #b5653b;
+  --color-ecru: #f6efdf;
+  --color-terre: #d9482b;
 
-  --font-display: "Antonio", "Arial Narrow", sans-serif;
+  --font-display: "Bricolage Grotesque", "Inter", sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --font-serif: "Cormorant Garamond", Georgia, serif;
+  /* Réservé à la signature Lonside Studio */
+  --font-signature: "Antonio", "Arial Narrow", sans-serif;
 
   --ease-studio: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   --animate-ligne: ligne 350ms var(--ease-studio) both;
   --animate-fade-black: fade-black 500ms var(--ease-studio) both;
-  --animate-rise: rise 350ms var(--ease-studio) both;
+  --animate-rise: rise 450ms var(--ease-studio) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-deal: deal 700ms var(--ease-bounce) both;
 
   @keyframes ligne {
     from { transform: scaleX(0); }
@@ -41,41 +60,115 @@
     to { opacity: 0; visibility: hidden; }
   }
   @keyframes rise {
-    from { opacity: 0; transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: none; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+    50% { transform: translateY(-10px) rotate(calc(var(--tilt, 0deg) + 4deg)); }
+  }
+  @keyframes deal {
+    from { opacity: 0; transform: translateY(120px) rotate(0deg) scale(0.9); }
+    to { opacity: 1; }
   }
 }
 
 @layer base {
   html {
     color-scheme: light;
-    scroll-behavior: smooth;
   }
   body {
-    @apply bg-white font-sans text-ink antialiased;
+    @apply bg-cream font-sans text-ink antialiased;
   }
   ::selection {
-    @apply bg-ink text-snow;
+    @apply bg-ink text-sun;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-ink;
+    @apply rounded-sm outline-2 outline-offset-2 outline-ink;
   }
 }
 
 @layer components {
+  /* Repère mono : la signature Studio (timecodes, chapitres). */
   .label-mono {
-    @apply font-mono text-[11px] uppercase tracking-[0.12em] text-muted;
+    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted;
   }
   .title-display {
-    @apply font-display font-bold uppercase leading-none;
+    @apply font-display font-bold tracking-[-0.03em] leading-[0.98];
   }
+  .signature {
+    @apply font-signature font-bold uppercase tracking-wide;
+  }
+  /* Papier quadrillé, comme une table de montage. */
+  .grid-paper {
+    background-color: var(--color-cream);
+    background-image:
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .card-shadow {
+    box-shadow:
+      0 1px 0 rgb(26 23 20 / 0.06),
+      0 18px 40px -18px rgb(26 23 20 / 0.35);
+  }
+}
+
+/* ─── Le film se déroule : révélations pilotées par le scroll (CSS natif). ─── */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+
+/* ─── Transitions entre scènes (React <ViewTransition>). ─── */
+::view-transition-old(.scene-forward) {
+  animation: 180ms var(--ease-studio) both scene-out;
+}
+::view-transition-new(.scene-forward) {
+  animation: 420ms var(--ease-studio) 120ms both scene-in;
+}
+::view-transition-old(.scene-back) {
+  animation: 180ms var(--ease-studio) both scene-out-back;
+}
+::view-transition-new(.scene-back) {
+  animation: 420ms var(--ease-studio) 120ms both scene-in-back;
+}
+::view-transition-group(.morph) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--ease-studio);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+
+@keyframes scene-out {
+  to { opacity: 0; transform: translateX(-48px) scale(0.98); filter: blur(4px); }
+}
+@keyframes scene-in {
+  from { opacity: 0; transform: translateX(64px) scale(0.98); filter: blur(4px); }
+}
+@keyframes scene-out-back {
+  to { opacity: 0; transform: translateX(48px) scale(0.98); filter: blur(4px); }
+}
+@keyframes scene-in-back {
+  from { opacity: 0; transform: translateX(-64px) scale(0.98); filter: blur(4px); }
+}
+@keyframes via-blur {
+  35% { filter: blur(3px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after {
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 1ms !important;
   }
 }

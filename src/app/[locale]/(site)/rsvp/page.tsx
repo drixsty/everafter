@@ -1,30 +1,39 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { rsvpDeadline } from "@/config/wedding";
 import { HiddenClue } from "@/features/clues/ui/hidden-clue";
+import { Scene } from "@/features/journey/ui/scene";
+import { SceneHero } from "@/features/journey/ui/scene-hero";
 import { RsvpForm } from "@/features/rsvp/ui/rsvp-form";
 import { initLocale } from "@/i18n/init-page";
-import { ChapterHeader } from "@/shared/ui/chapter-header";
-import { Container } from "@/shared/ui/container";
-import { MonoLabel } from "@/shared/ui/mono-label";
 
 export default async function RsvpPage() {
   await initLocale();
   const t = await getTranslations("rsvp");
-  const tCommon = await getTranslations("common");
   const format = await getFormatter();
+  const deadline = t("deadline", { date: format.dateTime(new Date(rsvpDeadline), { dateStyle: "long" }) });
 
   return (
-    <Container size="text" className="flex flex-col gap-12 py-20">
-      <ChapterHeader
-        chapterLabel={tCommon("chapter", { number: t("chapter") })}
-        title={t("title")}
-        lead={t("lead")}
-        aside={<HiddenClue id="rsvp" />}
-      />
-      <MonoLabel as="p" className="text-terre">
-        {t("deadline", { date: format.dateTime(new Date(rsvpDeadline), { dateStyle: "long" }) })}
-      </MonoLabel>
-      <RsvpForm />
-    </Container>
+    <Scene
+      sceneKey="rsvp"
+      hero={
+        <SceneHero
+          sceneKey="rsvp"
+          title={t("title")}
+          lead={t("lead")}
+          aside={
+            <span className="rounded-full bg-ink px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-paper">
+              {deadline}
+            </span>
+          }
+        />
+      }
+    >
+      <section className="reveal relative rounded-[28px] border-2 border-ink bg-paper p-6 sm:p-10">
+        <div className="absolute right-4 top-4">
+          <HiddenClue id="rsvp" />
+        </div>
+        <RsvpForm />
+      </section>
+    </Scene>
   );
 }

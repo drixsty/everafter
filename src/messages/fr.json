@@ -31,11 +31,20 @@
     "back": "Retour",
     "loading": "Chargement…",
     "day": "Jour {number}",
-    "confirmPresence": "Je confirme ma présence"
+    "confirmPresence": "Je confirme ma présence",
+    "shot": "Plan {number}",
+    "bonus": "Bonus {number}"
   },
   "home": {
-    "dateLine": "Avril 2027 · {city}",
-    "lead": "Trois jours, deux familles de Dschang, une même ville pour se dire oui. Ce site vous guide de la dot à la soirée, et cache quelques secrets pour ceux qui savent regarder.",
+    "eyebrow": "Save the date · Avril 2027 · {city}",
+    "title": "Trois jours pour se dire oui",
+    "lead": "La dot, la mairie, l'église puis la fête. Ce site est un film : choisissez une carte, il commence à l'endroit qui vous ressemble.",
+    "social": "Deux familles de Dschang vous attendent",
+    "video": {
+      "label": "Vidéo save the date",
+      "pause": "Mettre la vidéo en pause",
+      "play": "Lire la vidéo"
+    },
     "countdown": {
       "label": "Avant le jour 1",
       "days": "jours",
@@ -44,15 +53,7 @@
       "seconds": "s",
       "started": "C'est aujourd'hui."
     },
-    "chaptersTitle": "Les chapitres",
-    "chapters": {
-      "programme": "Les trois jours, heure par heure",
-      "voyage": "Visa, vaccin, vols et hôtels",
-      "traditions": "La dot, le ndop et le pays yemba",
-      "jeux": "Indices, quiz et memory",
-      "infos": "Cadeaux, FAQ et contacts"
-    },
-    "clueHint": "Huit losanges sont cachés sur ce site. Trouvez-les tous."
+    "clueHint": "Huit losanges sont cachés dans le film. Trouvez-les tous."
   },
   "programme": {
     "chapter": "01",
@@ -226,19 +227,43 @@
       "reset": "Recommencer la chasse",
       "secretWord": "ENSEMBLE",
       "items": {
-        "home": { "title": "Le premier regard", "story": "Tout commence par un regard, et ce site commence par un écran noir." },
-        "programme": { "title": "Trois jours", "story": "La dot, la mairie, puis l'église : trois jours pour une seule promesse." },
-        "voyage": { "title": "Le voyage", "story": "Certains invités traverseront des continents pour être là." },
-        "traditions": { "title": "Le losange", "story": "Le losange est l'un des motifs du ndop, le tissu indigo et blanc des Bamiléké." },
-        "jeux": { "title": "Le joueur", "story": "Vous êtes du genre curieux. Les mariés aussi." },
-        "infos": { "title": "Le détail", "story": "Les meilleures histoires se cachent dans les détails." },
-        "rsvp": { "title": "La réponse", "story": "Un oui en appelle un autre." },
-        "credits": { "title": "Le générique", "story": "Vous avez lu le générique jusqu'au bout. C'est rare." }
+        "home": {
+          "title": "Le premier regard",
+          "story": "Tout commence par un regard, et ce site commence par un écran noir."
+        },
+        "programme": {
+          "title": "Trois jours",
+          "story": "La dot, la mairie, puis l'église : trois jours pour une seule promesse."
+        },
+        "voyage": {
+          "title": "Le voyage",
+          "story": "Certains invités traverseront des continents pour être là."
+        },
+        "traditions": {
+          "title": "Le losange",
+          "story": "Le losange est l'un des motifs du ndop, le tissu indigo et blanc des Bamiléké."
+        },
+        "jeux": {
+          "title": "Le joueur",
+          "story": "Vous êtes du genre curieux. Les mariés aussi."
+        },
+        "infos": {
+          "title": "Le détail",
+          "story": "Les meilleures histoires se cachent dans les détails."
+        },
+        "rsvp": {
+          "title": "La réponse",
+          "story": "Un oui en appelle un autre."
+        },
+        "credits": {
+          "title": "Le générique",
+          "story": "Vous avez lu le générique jusqu'au bout. C'est rare."
+        }
       }
     },
     "quiz": {
       "title": "Le quiz des traditions",
-      "lead": "Sept questions sur le week-end et ses traditions.",
+      "lead": "Quelques questions sur le week-end et ses traditions. Les mariés peuvent en ajouter à tout moment.",
       "start": "Commencer",
       "next": "Question suivante",
       "finish": "Voir mon score",
@@ -251,15 +276,6 @@
         "perfect": "Sans faute. Vous êtes prêt pour la dot.",
         "good": "Très bien. Encore un détour par les traditions.",
         "low": "Le chapitre 03 vous attend."
-      },
-      "questions": {
-        "days": { "prompt": "Combien de jours dure le mariage ?", "options": ["Un", "Deux", "Trois", "Quatre"], "explanation": "Jour 1 la dot, jour 2 la mairie, jour 3 l'église puis la soirée." },
-        "dayOne": { "prompt": "Que célèbre-t-on le jour 1 ?", "options": ["La dot", "Le mariage civil", "La soirée", "La messe"], "explanation": "Le jour 1 est consacré au mariage coutumier." },
-        "origin": { "prompt": "De quelle ville les deux familles sont-elles originaires ?", "options": ["Bafoussam", "Dschang", "Douala", "Yaoundé"], "explanation": "Les deux familles viennent de Dschang et vivent à Douala." },
-        "department": { "prompt": "Dans quel département se trouve Dschang ?", "options": ["Le Wouri", "La Mifi", "La Menoua", "Le Mfoundi"], "explanation": "Dschang est le chef-lieu de la Menoua, en pays yemba." },
-        "ndop": { "prompt": "De quelles couleurs est le ndop ?", "options": ["Rouge et or", "Indigo et blanc", "Vert et jaune", "Noir et argent"], "explanation": "Le ndop est un tissu bamiléké indigo et blanc." },
-        "vaccine": { "prompt": "Quel vaccin est obligatoire pour entrer au Cameroun ?", "options": ["Fièvre jaune", "Rage", "Hépatite B", "Aucun"], "explanation": "Le carnet de vaccination contre la fièvre jaune est demandé à l'arrivée." },
-        "entry": { "prompt": "Que faut-il présenter à l'entrée ?", "options": ["Sa carte d'identité", "Son invitation avec QR code", "Un mot de passe", "Rien"], "explanation": "Chaque invitation est nominative et scannée à l'entrée." }
       }
     },
     "memory": {
@@ -381,5 +397,63 @@
     "notFoundTitle": "Plan coupé.",
     "notFoundBody": "Cette page n'existe pas. Revenez au début du film.",
     "home": "Retour à l'accueil"
+  },
+  "journey": {
+    "pick": "Choisissez votre entrée",
+    "pickHint": "Chaque carte ouvre le film à un endroit différent, selon qui vous êtes.",
+    "yourPath": "Votre parcours",
+    "scene": "Scène {number}",
+    "next": "Scène suivante",
+    "end": "Fin du film. Merci d'avoir tout regardé.",
+    "backHome": "Revenir à l'accueil",
+    "film": {
+      "title": "Le film en six scènes",
+      "lead": "Ou regardez-le dans l'ordre que vous voulez."
+    },
+    "player": {
+      "label": "Lecture de la scène",
+      "scene": "SC {number}",
+      "remaining": "{time} restantes"
+    },
+    "roles": {
+      "loin": {
+        "kicker": "Je viens de loin",
+        "title": "Le voyage d'abord",
+        "body": "Visa, vaccin, vols, hôtels : tout pour arriver serein à Douala.",
+        "cta": "Préparer mon voyage"
+      },
+      "famille": {
+        "kicker": "Je suis de la famille",
+        "title": "Nos traditions",
+        "body": "La dot, le ndop, le pays yemba : vivre chaque rite en le comprenant.",
+        "cta": "Découvrir"
+      },
+      "douala": {
+        "kicker": "Je suis à Douala",
+        "title": "Le programme",
+        "body": "Les trois jours, les lieux, les horaires et les tenues.",
+        "cta": "Voir le programme"
+      },
+      "joueur": {
+        "kicker": "Je suis curieux",
+        "title": "Les jeux",
+        "body": "Huit losanges cachés, un quiz, un memory : le film a des bonus.",
+        "cta": "Jouer"
+      },
+      "presse": {
+        "kicker": "Je réponds tout de suite",
+        "title": "Le RSVP",
+        "body": "Deux minutes pour confirmer votre présence.",
+        "cta": "Répondre"
+      }
+    },
+    "taglines": {
+      "programme": "Trois jours, heure par heure",
+      "voyage": "Visa, vaccin, vols et hôtels",
+      "traditions": "La dot, le ndop et le pays yemba",
+      "jeux": "Indices, quiz et memory",
+      "infos": "Cadeaux, FAQ et contacts",
+      "rsvp": "Votre réponse, en deux minutes"
+    }
   }
 }

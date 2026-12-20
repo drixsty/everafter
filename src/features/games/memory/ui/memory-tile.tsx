@@ -19,12 +19,12 @@ export function MemoryTile({ card, faceUp, label, onFlip }: MemoryTileProps) {
       disabled={card.matched}
       onClick={() => onFlip(card.key)}
       className={cn(
-        "flex aspect-square items-center justify-center border transition-colors duration-300 ease-studio",
-        visible ? "border-ndop bg-ndop" : "border-ink bg-ink hover:bg-zinc",
+        "flex aspect-square items-center justify-center rounded-2xl border-2 border-ink transition duration-300 ease-bounce",
+        visible ? "bg-ndop [transform:rotateY(180deg)_scaleX(-1)]" : "bg-sun hover:-rotate-3 hover:bg-coral",
         card.matched && "opacity-80",
       )}
     >
-      {visible ? <MotifGlyph motif={card.motif} /> : <span className="font-mono text-[10px] text-muted">E01</span>}
+      {visible ? <MotifGlyph motif={card.motif} /> : <span className="title-display text-2xl text-ink">?</span>}
     </button>
   );
 }

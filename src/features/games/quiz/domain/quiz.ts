@@ -1,7 +1,10 @@
+/** Une question localisée, issue de content/quiz.yaml. */
 export interface QuizQuestion {
-  /** Clé de traduction sous games.quiz.questions. */
-  readonly id: "days" | "dayOne" | "origin" | "department" | "ndop" | "vaccine" | "entry";
+  readonly id: string;
   readonly correctIndex: number;
+  readonly prompt: string;
+  readonly options: readonly string[];
+  readonly explanation: string;
 }
 
 export type QuizPhase = "intro" | "question" | "answered" | "done";

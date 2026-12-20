@@ -13,7 +13,7 @@ export function Ligne({ className, tone = "ink" }: LigneProps) {
       className={cn(
         "block h-px w-24 origin-left animate-ligne",
         tone === "ink" && "bg-ink",
-        tone === "snow" && "bg-snow",
+        tone === "snow" && "bg-paper",
         tone === "ndop" && "bg-ndop",
         className,
       )}

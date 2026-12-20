@@ -1,15 +1,17 @@
 import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/shared/lib/cn";
 
-export type ButtonVariant = "ink" | "ndop" | "ghost";
+export type ButtonVariant = "ink" | "ndop" | "ghost" | "sun";
 
 export const buttonClasses = (variant: ButtonVariant = "ink", className?: string) =>
   cn(
-    "inline-flex min-h-11 items-center justify-center gap-2 px-6 font-mono text-xs uppercase tracking-[0.12em]",
-    "transition-colors duration-200 ease-studio disabled:cursor-not-allowed disabled:opacity-50",
-    variant === "ink" && "bg-ink text-snow hover:bg-zinc",
-    variant === "ndop" && "bg-ndop text-snow hover:bg-ink",
-    variant === "ghost" && "border border-ink text-ink hover:bg-ink hover:text-snow",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold",
+    "transition duration-200 ease-studio hover:-translate-y-0.5 active:translate-y-0",
+    "disabled:pointer-events-none disabled:opacity-50",
+    variant === "ink" && "bg-ink text-paper hover:bg-graphite",
+    variant === "ndop" && "bg-ndop text-paper hover:bg-ink",
+    variant === "sun" && "border-2 border-ink bg-sun text-ink",
+    variant === "ghost" && "border-2 border-line bg-paper text-ink hover:border-ink",
     className,
   );
 

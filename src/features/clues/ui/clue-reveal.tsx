@@ -20,21 +20,21 @@ export function ClueReveal({ id, letter, onClose }: ClueRevealProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby={`clue-${id}-title`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/95 p-6 animate-rise"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ndop/95 p-6 animate-rise"
       onClick={onClose}
     >
       <div className="flex max-w-md flex-col gap-5 text-snow" onClick={(event) => event.stopPropagation()}>
-        <span className="label-mono text-[#a1a1aa]">{t("found")}</span>
-        <span className="font-display text-[120px] font-bold leading-none text-ndop-soft">{letter}</span>
-        <h2 id={`clue-${id}-title`} className="title-display text-4xl">
+        <span className="label-mono text-ndop-soft">{t("found")}</span>
+        <span className="flex h-36 w-36 -rotate-6 items-center justify-center rounded-[32px] border-2 border-ink bg-sun title-display text-[110px] text-ink">{letter}</span>
+        <h2 id={`clue-${id}-title`} className="title-display text-4xl text-paper">
           {t(`items.${id}.title`)}
         </h2>
         <Ligne tone="snow" />
-        <p className="text-lg leading-relaxed text-[#d4d4d8]">{t(`items.${id}.story`)}</p>
+        <p className="text-lg leading-relaxed text-paper/80">{t(`items.${id}.story`)}</p>
         <button
           type="button"
           onClick={onClose}
-          className="self-start font-mono text-xs uppercase tracking-[0.12em] text-snow underline underline-offset-4"
+          className="self-start rounded-full bg-paper px-6 py-3 text-sm font-semibold text-ink"
           autoFocus
         >
           {tNav("close")}

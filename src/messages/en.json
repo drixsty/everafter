@@ -31,11 +31,20 @@
     "back": "Back",
     "loading": "Loading…",
     "day": "Day {number}",
-    "confirmPresence": "Confirm my attendance"
+    "confirmPresence": "Confirm my attendance",
+    "shot": "Shot {number}",
+    "bonus": "Extra {number}"
   },
   "home": {
-    "dateLine": "April 2027 · {city}",
-    "lead": "Three days, two families from Dschang, one city to say yes. This site guides you from the dowry ceremony to the party, and hides a few secrets for those who look closely.",
+    "eyebrow": "Save the date · April 2027 · {city}",
+    "title": "Three days to say yes",
+    "lead": "The dowry, city hall, church, then the party. This site is a film: pick a card and it starts wherever suits you.",
+    "social": "Two families from Dschang are expecting you",
+    "video": {
+      "label": "Save the date video",
+      "pause": "Pause the video",
+      "play": "Play the video"
+    },
     "countdown": {
       "label": "Until day 1",
       "days": "days",
@@ -44,15 +53,7 @@
       "seconds": "s",
       "started": "It's today."
     },
-    "chaptersTitle": "Chapters",
-    "chapters": {
-      "programme": "The three days, hour by hour",
-      "voyage": "Visa, vaccine, flights and hotels",
-      "traditions": "The dowry, the ndop and the Yemba land",
-      "jeux": "Clues, quiz and memory",
-      "infos": "Gifts, FAQ and contacts"
-    },
-    "clueHint": "Eight diamonds are hidden on this site. Find them all."
+    "clueHint": "Eight diamonds are hidden in the film. Find them all."
   },
   "programme": {
     "chapter": "01",
@@ -226,19 +227,43 @@
       "reset": "Restart the hunt",
       "secretWord": "TOGETHER",
       "items": {
-        "home": { "title": "First glance", "story": "It all starts with a glance, and this site starts with a black screen." },
-        "programme": { "title": "Three days", "story": "The dowry, city hall, then church: three days for a single promise." },
-        "voyage": { "title": "The journey", "story": "Some guests will cross continents to be here." },
-        "traditions": { "title": "The diamond", "story": "The diamond is one of the ndop patterns, the indigo and white fabric of the Bamileke." },
-        "jeux": { "title": "The player", "story": "You are the curious type. So is the couple." },
-        "infos": { "title": "The detail", "story": "The best stories hide in the details." },
-        "rsvp": { "title": "The answer", "story": "One yes leads to another." },
-        "credits": { "title": "The credits", "story": "You read the credits to the end. That's rare." }
+        "home": {
+          "title": "First glance",
+          "story": "It all starts with a glance, and this site starts with a black screen."
+        },
+        "programme": {
+          "title": "Three days",
+          "story": "The dowry, city hall, then church: three days for a single promise."
+        },
+        "voyage": {
+          "title": "The journey",
+          "story": "Some guests will cross continents to be here."
+        },
+        "traditions": {
+          "title": "The diamond",
+          "story": "The diamond is one of the ndop patterns, the indigo and white fabric of the Bamileke."
+        },
+        "jeux": {
+          "title": "The player",
+          "story": "You are the curious type. So is the couple."
+        },
+        "infos": {
+          "title": "The detail",
+          "story": "The best stories hide in the details."
+        },
+        "rsvp": {
+          "title": "The answer",
+          "story": "One yes leads to another."
+        },
+        "credits": {
+          "title": "The credits",
+          "story": "You read the credits to the end. That's rare."
+        }
       }
     },
     "quiz": {
       "title": "The traditions quiz",
-      "lead": "Seven questions about the weekend and its traditions.",
+      "lead": "A few questions about the weekend and its traditions. The couple can add more at any time.",
       "start": "Start",
       "next": "Next question",
       "finish": "See my score",
@@ -251,15 +276,6 @@
         "perfect": "Flawless. You're ready for the dowry ceremony.",
         "good": "Very good. One more look at the traditions.",
         "low": "Chapter 03 is waiting for you."
-      },
-      "questions": {
-        "days": { "prompt": "How many days does the wedding last?", "options": ["One", "Two", "Three", "Four"], "explanation": "Day 1 the dowry, day 2 city hall, day 3 church then the party." },
-        "dayOne": { "prompt": "What is celebrated on day 1?", "options": ["The dowry", "The civil wedding", "The party", "Mass"], "explanation": "Day 1 is the customary wedding." },
-        "origin": { "prompt": "Which town do both families come from?", "options": ["Bafoussam", "Dschang", "Douala", "Yaoundé"], "explanation": "Both families come from Dschang and live in Douala." },
-        "department": { "prompt": "Which department is Dschang in?", "options": ["Wouri", "Mifi", "Menoua", "Mfoundi"], "explanation": "Dschang is the capital of the Menoua, in Yemba land." },
-        "ndop": { "prompt": "What colours is ndop?", "options": ["Red and gold", "Indigo and white", "Green and yellow", "Black and silver"], "explanation": "Ndop is a Bamileke fabric in indigo and white." },
-        "vaccine": { "prompt": "Which vaccine is required to enter Cameroon?", "options": ["Yellow fever", "Rabies", "Hepatitis B", "None"], "explanation": "A yellow fever vaccination certificate is checked on arrival." },
-        "entry": { "prompt": "What must you show at the entrance?", "options": ["Your ID card", "Your invitation with its QR code", "A password", "Nothing"], "explanation": "Each invitation is personal and scanned at the entrance." }
       }
     },
     "memory": {
@@ -381,5 +397,63 @@
     "notFoundTitle": "Cut.",
     "notFoundBody": "This page does not exist. Go back to the start of the film.",
     "home": "Back to home"
+  },
+  "journey": {
+    "pick": "Pick your way in",
+    "pickHint": "Each card opens the film at a different place, depending on who you are.",
+    "yourPath": "Your path",
+    "scene": "Scene {number}",
+    "next": "Next scene",
+    "end": "The end. Thanks for watching it all.",
+    "backHome": "Back to home",
+    "film": {
+      "title": "The film in six scenes",
+      "lead": "Or watch it in any order you like."
+    },
+    "player": {
+      "label": "Scene playback",
+      "scene": "SC {number}",
+      "remaining": "{time} left"
+    },
+    "roles": {
+      "loin": {
+        "kicker": "I'm coming from afar",
+        "title": "Travel first",
+        "body": "Visa, vaccine, flights, hotels: everything to land in Douala stress-free.",
+        "cta": "Plan my trip"
+      },
+      "famille": {
+        "kicker": "I'm family",
+        "title": "Our traditions",
+        "body": "The dowry, the ndop, Yemba land: live every rite and understand it.",
+        "cta": "Discover"
+      },
+      "douala": {
+        "kicker": "I'm in Douala",
+        "title": "The schedule",
+        "body": "The three days, venues, times and dress codes.",
+        "cta": "See the schedule"
+      },
+      "joueur": {
+        "kicker": "I'm curious",
+        "title": "The games",
+        "body": "Eight hidden diamonds, a quiz, a memory game: the film has extras.",
+        "cta": "Play"
+      },
+      "presse": {
+        "kicker": "I'll reply right now",
+        "title": "RSVP",
+        "body": "Two minutes to confirm you're coming.",
+        "cta": "Reply"
+      }
+    },
+    "taglines": {
+      "programme": "Three days, hour by hour",
+      "voyage": "Visa, vaccine, flights and hotels",
+      "traditions": "The dowry, the ndop and Yemba land",
+      "jeux": "Clues, quiz and memory",
+      "infos": "Gifts, FAQ and contacts",
+      "rsvp": "Your reply, in two minutes"
+    }
   }
 }

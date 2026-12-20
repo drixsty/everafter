@@ -1,0 +1,89 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Quiz des traditions — Everafter
+#
+# Ajouter une question : copier un bloc, changer `id` (unique, en minuscules),
+# écrire l'énoncé et 2 à 4 réponses dans chaque langue, puis indiquer dans
+# `answer` la position de la bonne réponse (0 = la première).
+# Les réponses doivent être dans le même ordre en français et en anglais.
+# Le fichier est validé au build : une erreur bloque la mise en ligne.
+# ─────────────────────────────────────────────────────────────────────────────
+version: 1
+shuffle: false   # true : les questions sont présentées dans un ordre aléatoire
+
+questions:
+  - id: days
+    answer: 2
+    fr:
+      prompt: Combien de jours dure le mariage ?
+      options: [Un, Deux, Trois, Quatre]
+      explanation: Jour 1 la dot, jour 2 la mairie, jour 3 l'église puis la soirée.
+    en:
+      prompt: How many days does the wedding last?
+      options: [One, Two, Three, Four]
+      explanation: Day 1 the dowry, day 2 city hall, day 3 church then the party.
+
+  - id: day-one
+    answer: 0
+    fr:
+      prompt: Que célèbre-t-on le jour 1 ?
+      options: [La dot, Le mariage civil, La soirée, La messe]
+      explanation: Le jour 1 est consacré au mariage coutumier.
+    en:
+      prompt: What is celebrated on day 1?
+      options: [The dowry, The civil wedding, The party, Mass]
+      explanation: Day 1 is the customary wedding.
+
+  - id: origin
+    answer: 1
+    fr:
+      prompt: De quelle ville les deux familles sont-elles originaires ?
+      options: [Bafoussam, Dschang, Douala, Yaoundé]
+      explanation: Les deux familles viennent de Dschang et vivent à Douala.
+    en:
+      prompt: Which town do both families come from?
+      options: [Bafoussam, Dschang, Douala, Yaoundé]
+      explanation: Both families come from Dschang and live in Douala.
+
+  - id: department
+    answer: 2
+    fr:
+      prompt: Dans quel département se trouve Dschang ?
+      options: [Le Wouri, La Mifi, La Menoua, Le Mfoundi]
+      explanation: Dschang est le chef-lieu de la Menoua, en pays yemba.
+    en:
+      prompt: Which department is Dschang in?
+      options: [Wouri, Mifi, Menoua, Mfoundi]
+      explanation: Dschang is the capital of the Menoua, in Yemba land.
+
+  - id: ndop
+    answer: 1
+    fr:
+      prompt: De quelles couleurs est le ndop ?
+      options: [Rouge et or, Indigo et blanc, Vert et jaune, Noir et argent]
+      explanation: Le ndop est un tissu bamiléké indigo et blanc.
+    en:
+      prompt: What colours is ndop?
+      options: [Red and gold, Indigo and white, Green and yellow, Black and silver]
+      explanation: Ndop is a Bamileke fabric in indigo and white.
+
+  - id: vaccine
+    answer: 0
+    fr:
+      prompt: Quel vaccin est obligatoire pour entrer au Cameroun ?
+      options: [Fièvre jaune, Rage, Hépatite B, Aucun]
+      explanation: Le carnet de vaccination contre la fièvre jaune est demandé à l'arrivée.
+    en:
+      prompt: Which vaccine is required to enter Cameroon?
+      options: [Yellow fever, Rabies, Hepatitis B, None]
+      explanation: A yellow fever vaccination certificate is checked on arrival.
+
+  - id: entry
+    answer: 1
+    fr:
+      prompt: Que faut-il présenter à l'entrée ?
+      options: [Sa carte d'identité, Son invitation avec QR code, Un mot de passe, Rien]
+      explanation: Chaque invitation est nominative et scannée à l'entrée.
+    en:
+      prompt: What must you show at the entrance?
+      options: [Your ID card, Your invitation with its QR code, A password, Nothing]
+      explanation: Each invitation is personal and scanned at the entrance.

@@ -19,8 +19,8 @@ export function SecretWordForm() {
 
   if (verdict === "right") {
     return (
-      <div className="flex flex-col gap-3 bg-ndop p-6 text-snow animate-rise">
-        <span className="label-mono text-ndop-soft">{t("secretRight")}</span>
+      <div className="flex flex-col gap-3 rounded-[28px] border-2 border-ink bg-sun p-6 text-ink animate-rise">
+        <span className="label-mono text-ink">{t("secretRight")}</span>
         <p className="font-serif text-3xl">{t("reward")}</p>
       </div>
     );
@@ -38,7 +38,7 @@ export function SecretWordForm() {
           onChange={(event) => setAttempt(event.target.value)}
           placeholder={t("secretPlaceholder")}
           autoComplete="off"
-          className="min-h-11 flex-1 border border-ink bg-white px-4 font-display text-2xl uppercase tracking-widest"
+          className="min-h-12 flex-1 rounded-2xl border-2 border-ink bg-paper px-4 font-display text-2xl uppercase tracking-widest"
         />
         <Button type="submit">{t("secretSubmit")}</Button>
       </div>

@@ -38,7 +38,7 @@ export function ColdOpen() {
       className="fixed inset-0 z-[60] flex cursor-pointer flex-col justify-center gap-6 bg-ink px-[8vw] text-snow [animation:fade-black_500ms_var(--ease-studio)_2.6s_both]"
     >
       <span className="label-mono text-[#a1a1aa] animate-rise">{t("presents")}</span>
-      <span className="title-display text-6xl leading-[1.08] [animation:rise_350ms_var(--ease-studio)_0.6s_both] sm:text-8xl">
+      <span className="signature text-6xl leading-[1.08] [animation:rise_350ms_var(--ease-studio)_0.6s_both] sm:text-8xl">
         {couple.first}
         <br />
         {couple.second}

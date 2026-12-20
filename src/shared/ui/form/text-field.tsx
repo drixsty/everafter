@@ -11,7 +11,7 @@ export function TextField({ name, label, error, className, ...rest }: TextFieldP
   const errorId = `${name}-error`;
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <label htmlFor={name} className="label-mono text-ink">
+      <label htmlFor={name} className="text-sm font-semibold text-ink">
         {label}
       </label>
       <input
@@ -20,13 +20,13 @@ export function TextField({ name, label, error, className, ...rest }: TextFieldP
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         className={cn(
-          "min-h-11 border bg-white px-3 text-base text-ink outline-none transition-colors focus:border-ndop",
+          "min-h-12 rounded-2xl border-2 bg-paper px-4 text-base text-ink outline-none transition-colors focus:border-ink focus:bg-white",
           error ? "border-terre" : "border-line",
         )}
         {...rest}
       />
       {error ? (
-        <p id={errorId} className="text-sm text-terre">
+        <p id={errorId} className="text-sm font-medium text-terre">
           {error}
         </p>
       ) : null}

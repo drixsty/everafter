@@ -1,3 +1,5 @@
+import { shuffle } from "@/shared/lib/shuffle";
+
 export const motifs = ["losange", "chevron", "croix", "damier", "soleil", "spirale"] as const;
 export type Motif = (typeof motifs)[number];
 
@@ -17,16 +19,6 @@ export type MemoryAction =
   | { readonly type: "flip"; readonly key: number }
   | { readonly type: "settle" }
   | { readonly type: "restart"; readonly deck: readonly MemoryCard[] };
-
-/** Fisher-Yates, avec un générateur injectable pour les tests. */
-export const shuffle = <T,>(items: readonly T[], random: () => number = Math.random): T[] => {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-};
 
 export const createDeck = (random?: () => number): MemoryCard[] =>
   shuffle([...motifs, ...motifs], random).map((motif, key) => ({ key, motif, matched: false }));

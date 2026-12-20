@@ -13,7 +13,7 @@ export function ClueCounter() {
   return (
     <Link
       href="/jeux"
-      className="label-mono inline-flex items-center gap-2 text-ink transition-opacity hover:opacity-70"
+      className="label-mono inline-flex items-center gap-2 rounded-full bg-cream px-3 py-2 text-ink transition-colors hover:bg-bubble"
     >
       <DiamondGlyph filled={hydrated && found.length > 0} size={12} />
       <span className="tabular-nums">{t("counter", { found: hydrated ? found.length : 0, total })}</span>

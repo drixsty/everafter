@@ -1,18 +1,31 @@
 "use client";
 
-import { useMemo, useReducer } from "react";
+import { useEffect, useMemo, useReducer, useState } from "react";
 import { useTranslations } from "next-intl";
+import { shuffle } from "@/shared/lib/shuffle";
 import { Button } from "@/shared/ui/button";
 import { MonoLabel } from "@/shared/ui/mono-label";
-import { quizQuestions } from "../data/questions";
-import { createQuizReducer, initialQuizState, rateScore } from "../domain/quiz";
+import { createQuizReducer, initialQuizState, rateScore, type QuizQuestion } from "../domain/quiz";
 import { QuizOption } from "./quiz-option";
 
-export function QuizGame() {
+interface QuizGameProps {
+  readonly questions: readonly QuizQuestion[];
+  readonly shuffleQuestions?: boolean;
+}
+
+/** Le quiz : les questions viennent de content/quiz.yaml, la mécanique du domaine. */
+export function QuizGame({ questions, shuffleQuestions = false }: QuizGameProps) {
   const t = useTranslations("games.quiz");
-  const reducer = useMemo(() => createQuizReducer(quizQuestions), []);
+  const [deck, setDeck] = useState(questions);
+  const reducer = useMemo(() => createQuizReducer(deck), [deck]);
   const [state, dispatch] = useReducer(reducer, initialQuizState);
-  const total = quizQuestions.length;
+  const total = deck.length;
+
+  useEffect(() => {
+    // Mélange côté navigateur uniquement, pour garder un rendu serveur stable.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (shuffleQuestions) setDeck(shuffle(questions));
+  }, [questions, shuffleQuestions]);
 
   if (state.phase === "intro") {
     return (
@@ -25,7 +38,7 @@ export function QuizGame() {
   if (state.phase === "done") {
     return (
       <div className="flex flex-col gap-4 animate-rise">
-        <span className="font-display text-8xl font-bold">{t("score", { score: state.score, total })}</span>
+        <span className="title-display text-8xl">{t("score", { score: state.score, total })}</span>
         <p className="text-zinc">{t(`results.${rateScore(state.score, total)}`)}</p>
         <Button variant="ghost" className="self-start" onClick={() => dispatch({ type: "restart" })}>
           {t("restart")}
@@ -34,8 +47,7 @@ export function QuizGame() {
     );
   }
 
-  const question = quizQuestions[state.current];
-  const options = t.raw(`questions.${question.id}.options`) as string[];
+  const question = deck[state.current];
   const answered = state.phase === "answered";
   const isLast = state.current === total - 1;
 
@@ -48,9 +60,9 @@ export function QuizGame() {
   return (
     <div key={question.id} className="flex flex-col gap-5 animate-rise">
       <MonoLabel>{t("progress", { current: state.current + 1, total })}</MonoLabel>
-      <h3 className="font-display text-3xl font-bold uppercase">{t(`questions.${question.id}.prompt`)}</h3>
-      <div className="grid gap-2 sm:grid-cols-2">
-        {options.map((label, index) => (
+      <h3 className="title-display text-3xl sm:text-4xl">{question.prompt}</h3>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {question.options.map((label, index) => (
           <QuizOption
             key={label}
             label={label}
@@ -65,7 +77,7 @@ export function QuizGame() {
         <div className="flex flex-col gap-3">
           <p className="text-zinc">
             <strong className="text-ink">{state.picked === question.correctIndex ? t("correct") : t("wrong")}</strong>{" "}
-            {t(`questions.${question.id}.explanation`)}
+            {question.explanation}
           </p>
           <Button className="self-start" onClick={() => dispatch({ type: "next" })}>
             {isLast ? t("finish") : t("next")}
