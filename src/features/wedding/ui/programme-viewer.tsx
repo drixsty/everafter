@@ -208,7 +208,7 @@ export function ProgrammeViewer({ days }: { readonly days: readonly WeddingDay[]
                 opacity: isActive ? 1 : 0.78,
               }}
               className={cn(
-                "absolute left-1/2 top-1/2 flex w-[300px] flex-col overflow-hidden rounded-3xl bg-paper ring-1 ring-ink/8 transition-all duration-500 ease-soft sm:min-h-[280px] sm:w-[480px] sm:flex-row",
+                "absolute left-1/2 top-1/2 flex w-[min(82vw,300px)] flex-col overflow-hidden rounded-3xl bg-paper ring-1 ring-ink/8 transition-all duration-500 ease-soft sm:min-h-[280px] sm:w-[480px] sm:flex-row",
                 isActive
                   ? "shadow-[0_24px_56px_-18px_rgba(17,19,24,0.24)]"
                   : "cursor-pointer shadow-[0_14px_32px_-16px_rgba(17,19,24,0.18)] hover:!opacity-95",

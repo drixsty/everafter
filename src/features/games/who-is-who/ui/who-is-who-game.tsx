@@ -202,7 +202,7 @@ export function WhoIsWhoGame() {
                 onClick={() => handlePick(choice)}
                 aria-pressed={selected}
                 className={cn(
-                  "flex min-h-12 cursor-pointer items-center justify-center rounded-full border px-4 text-sm font-medium transition-colors",
+                  "flex min-h-12 cursor-pointer items-center justify-center rounded-full border px-2 text-xs font-medium transition-colors sm:px-4 sm:text-sm",
                   selected
                     ? "border-cobalt bg-cobalt text-paper"
                     : "border-line bg-paper text-ink hover:border-cobalt hover:bg-ndop-soft/35",

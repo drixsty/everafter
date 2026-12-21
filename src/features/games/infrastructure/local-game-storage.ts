@@ -1,6 +1,7 @@
 "use client";
 
 import { parseGameAnswers, type SavedGameAnswers } from "../domain/game-answers";
+import type { GameAnswersStore } from "../ports/game-storage";
 import type { WhoAnswers } from "../who-is-who/domain/who-is-who";
 
 const STORAGE_KEY = "everafter.gameAnswers";
@@ -52,3 +53,16 @@ export function clearWhoAnswers(): void {
   const rest: SavedGameAnswers = current.quiz ? { quiz: current.quiz } : {};
   writeGameAnswers(parseGameAnswers(rest));
 }
+
+export const localGameStorage: GameAnswersStore = {
+  load: loadGameAnswers,
+  saveQuiz: saveQuizScore,
+  clearQuiz: clearQuizScore,
+  saveWho: saveWhoAnswers,
+  clearWho: clearWhoAnswers,
+  subscribe(listener) {
+    if (typeof window === "undefined") return () => {};
+    window.addEventListener(GAME_ANSWERS_EVENT, listener);
+    return () => window.removeEventListener(GAME_ANSWERS_EVENT, listener);
+  },
+};

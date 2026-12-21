@@ -49,6 +49,11 @@ export function SceneMenu() {
       <div
         onMouseEnter={() => setExpanded(true)}
         onMouseLeave={() => setExpanded(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget || (event.target as HTMLElement).closest("[data-menu-pill]")) {
+            setExpanded((value) => !value);
+          }
+        }}
         onFocus={(event) => {
           if (event.target.matches(":focus-visible")) setExpanded(true);
         }}
@@ -61,9 +66,10 @@ export function SceneMenu() {
       >
         {/* État discret au repos */}
         <div
+          data-menu-pill=""
           aria-hidden
           className={cn(
-            "soft-shadow flex h-8 cursor-default items-center gap-3 rounded-full bg-paper/90 px-3.5 ring-1 ring-ink/8 backdrop-blur-md transition-opacity duration-200",
+            "soft-shadow flex h-8 cursor-pointer items-center gap-3 rounded-full bg-paper/90 px-3.5 ring-1 ring-ink/8 backdrop-blur-md transition-opacity duration-200",
             expanded ? "opacity-0" : "opacity-100",
           )}
         >
@@ -219,7 +225,7 @@ export function SceneMenu() {
           aria-expanded={open}
           aria-controls="scene-sheet"
           aria-label={open ? t("close") : t("menu")}
-          className="flex h-8 w-8 items-center justify-center rounded-lg bg-cream text-ndop transition-colors hover:bg-champagne active:scale-95"
+          className="flex h-10 w-10 items-center justify-center rounded-lg bg-cream text-ndop transition-colors hover:bg-champagne active:scale-95"
         >
           <span aria-hidden className="flex flex-col gap-1.5">
             <span className={cn("block h-[1.5px] w-4 rounded-full bg-current transition-transform duration-200", open && "translate-y-[3.75px] rotate-45")} />

@@ -28,26 +28,26 @@ export function InvitationRow({ guest, dayId, dayLabel, seatLabel, needsSeat, in
         <form action={issueInvitationAction}>
           <input type="hidden" name="guestId" value={guest.id} />
           <input type="hidden" name="dayId" value={dayId} />
-          <button disabled={blocked} className={buttonClasses(invitation ? "ghost" : "ink", "min-h-9 px-4 text-xs")}>
+          <button disabled={blocked} className={buttonClasses(invitation ? "ghost" : "ink", "min-h-10 px-4 text-xs sm:min-h-9")}>
             {invitation ? t("regenerate") : t("generate")}
           </button>
         </form>
         {invitation ? (
           <>
-            <a href={invitation.url} target="_blank" rel="noreferrer" className={buttonClasses("ghost", "min-h-9 px-4 text-xs")}>
+            <a href={invitation.url} target="_blank" rel="noreferrer" className={buttonClasses("ghost", "min-h-10 px-4 text-xs sm:min-h-9")}>
               {t("open")}
             </a>
             <a
               href={whatsappLink(guest.phone, t("message", { name: guest.name, day: dayLabel, url: invitation.url }))}
               target="_blank"
               rel="noreferrer"
-              className={buttonClasses("ndop", "min-h-9 px-4 text-xs")}
+              className={buttonClasses("ndop", "min-h-10 px-4 text-xs sm:min-h-9")}
             >
               {t("whatsapp")}
             </a>
             <form action={revokeInvitationAction}>
               <input type="hidden" name="invitationId" value={invitation.id} />
-              <button className={buttonClasses("ghost", "min-h-9 px-4 text-xs text-terre hover:border-terre hover:bg-terre hover:text-paper")}>
+              <button className={buttonClasses("ghost", "min-h-10 px-4 text-xs text-terre hover:border-terre hover:bg-terre hover:text-paper sm:min-h-9")}>
                 {t("revoke")}
               </button>
             </form>

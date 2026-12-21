@@ -183,7 +183,6 @@
     "time": "Time",
     "venue": "Venue",
     "dress": "Dress code",
-    "addToCalendar": "Add to calendar",
     "rainNote": "Each day has a covered venue in case of rain. April opens the rainy season gently in Douala, with frequent sunshine.",
     "days": {
       "dot": {
@@ -207,7 +206,6 @@
     "chapter": "04",
     "title": "Travel and stay",
     "lead": "Travelling from abroad? Start with your e-visa and yellow fever vaccine first.",
-    "checklistTitle": "Essential preparations",
     "checklist": {
       "visa": "Apply for your e-visa online (passport valid 6 months, return ticket, proof of stay)",
       "letter": "Request an invitation letter inside the RSVP form",
@@ -538,7 +536,7 @@
       "whatsapp": "Send via WhatsApp",
       "open": "View",
       "missingSeat": "Assign a seat first.",
-      "message": "Hello {name}, here is your invitation for {day}: {url}"
+      "message": "Hello {name}, here is your invitation ({day}): {url}"
     },
     "days": {
       "dot": "Dowry",
@@ -608,12 +606,6 @@
         "title": "Info",
         "body": "Travel, visa, traditions, gifts, FAQ and contacts.",
         "cta": "Browse"
-      },
-      "rsvp": {
-        "kicker": "Attendance",
-        "title": "RSVP",
-        "body": "Confirm your attendance in two minutes.",
-        "cta": "Reply"
       }
     },
     "taglines": {
@@ -621,8 +613,7 @@
       "programme": "Three days, dress codes and timings",
       "album": "Photos and memories to browse",
       "infos": "Practical info, travel, visa and traditions",
-      "jeux": "Clues, quiz and who is most likely",
-      "rsvp": "Confirm your attendance"
+      "jeux": "Clues, quiz and who is most likely"
     }
   }
 }

@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { couple } from "@/config/wedding";
+import { couple, weddingDays } from "@/config/wedding";
 import { countSavedWhoAnswers } from "@/features/games/domain/game-answers";
 import { whoPromptIds, type WhoChoice } from "@/features/games/who-is-who/domain/who-is-who";
 import { fullName, type Guest } from "../domain/guest";
@@ -8,7 +8,7 @@ import { StatusBadge } from "./status-badge";
 
 export function GuestList({ guests }: { readonly guests: readonly Guest[] }) {
   const t = useTranslations("admin.rsvp");
-  const tCommon = useTranslations("common");
+  const tDays = useTranslations("admin.days");
   const tWho = useTranslations("games.whoIsWho");
 
   const choiceLabel = (choice: WhoChoice): string => {
@@ -54,7 +54,15 @@ export function GuestList({ guests }: { readonly guests: readonly Guest[] }) {
               </div>
 
               <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
-                {guest.partySize} · {guest.days.map((day) => tCommon("day", { number: day })).join(" · ")} · {guest.phone}
+                {guest.partySize} ·{" "}
+                {guest.days
+                  .map((dayId) => {
+                    const code = weddingDays.find((d) => d.id === dayId)?.code;
+                    return code ? tDays(code) : null;
+                  })
+                  .filter(Boolean)
+                  .join(" · ")}{" "}
+                · {guest.phone}
               </p>
 
               {guest.message ? (

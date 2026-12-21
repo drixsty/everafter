@@ -1,30 +1,12 @@
 "use client";
 
-import Image from "next/image";
-import {
-  useEffect,
-  useRef,
-  useState,
-  useTransition,
-  type ChangeEvent,
-  type DragEvent,
-  type FormEvent,
-} from "react";
+import { useState, useTransition, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/shared/lib/cn";
 import { uploadGuestPhotoAction, type UploadPhotoState } from "../actions/album-actions";
-import {
-  albumCategories,
-  MAX_BATCH_PHOTOS,
-  validatePhotoFile,
-  type AlbumCategory,
-} from "../domain/album-photo";
-
-interface QueuedPhoto {
-  readonly key: string;
-  readonly file: File;
-  readonly previewUrl: string;
-}
+import { albumCategories, type AlbumCategory } from "../domain/album-photo";
+import { PhotoDropzone } from "./photo-dropzone";
+import { usePhotoQueue } from "./use-photo-queue";
 
 const folderDotClass: Record<AlbumCategory, string> = {
   couple: "bg-cobalt",
@@ -35,12 +17,7 @@ const folderDotClass: Record<AlbumCategory, string> = {
 
 const initialState: UploadPhotoState = { status: "idle" };
 
-/**
- * Tiroir latéral de dépôt multi-photos au style studio épuré (Blobs) :
- * — Sélection multiple + glisser-déposer (jusqu'à 10 images).
- * — Grille d'aperçus avec retrait individuel avant envoi.
- * — Choix du dossier en pastilles interactives (pré-sélectionné).
- */
+/** Tiroir latéral de dépôt multi-photos au style studio épuré (Blobs). */
 export function GuestUploadForm({
   onClose,
   defaultCategory = "guests",
@@ -50,88 +27,27 @@ export function GuestUploadForm({
 }) {
   const t = useTranslations("album.upload");
   const tFilters = useTranslations("album.filters");
+  const { queue, errorCode, setErrorCode, addFiles, removeItem, clearQueue } = usePhotoQueue();
   const [state, setState] = useState<UploadPhotoState>(initialState);
   const [pending, startTransition] = useTransition();
-  const [queue, setQueue] = useState<readonly QueuedPhoto[]>([]);
   const [category, setCategory] = useState<AlbumCategory>(defaultCategory);
   const [title, setTitle] = useState("");
   const [author, setAuthor] = useState("");
-  const [dragging, setDragging] = useState(false);
-  const [clientError, setClientError] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const urlsRef = useRef<string[]>([]);
+  const [emptyError, setEmptyError] = useState(false);
 
-  useEffect(() => {
-    const urls = urlsRef.current;
-    return () => {
-      urls.forEach((url) => URL.revokeObjectURL(url));
-    };
-  }, []);
-
-  const addFiles = (list: FileList | File[]) => {
-    setClientError(null);
+  const handleAddFiles = (files: FileList | File[]) => {
+    setEmptyError(false);
     setState(initialState);
-    const incoming = Array.from(list);
-    if (incoming.length === 0) return;
-
-    setQueue((prev) => {
-      const next = [...prev];
-      for (const file of incoming) {
-        if (next.length >= MAX_BATCH_PHOTOS) {
-          setClientError(t("errors.tooMany"));
-          break;
-        }
-        const err = validatePhotoFile(file);
-        if (err) {
-          setClientError(t(`errors.${err}`));
-          continue;
-        }
-        const key = `${file.name}-${file.size}-${file.lastModified}`;
-        if (next.some((item) => item.key === key)) continue;
-        const previewUrl = URL.createObjectURL(file);
-        urlsRef.current.push(previewUrl);
-        next.push({ key, file, previewUrl });
-      }
-      return next;
-    });
-  };
-
-  const onFileChange = (event: ChangeEvent<HTMLInputElement>) => {
-    if (event.target.files) addFiles(event.target.files);
-    event.target.value = "";
-  };
-
-  const onDrop = (event: DragEvent<HTMLLabelElement>) => {
-    event.preventDefault();
-    setDragging(false);
-    if (event.dataTransfer.files) addFiles(event.dataTransfer.files);
-  };
-
-  const removeItem = (key: string) => {
-    setQueue((prev) => {
-      const target = prev.find((item) => item.key === key);
-      if (target) {
-        URL.revokeObjectURL(target.previewUrl);
-        urlsRef.current = urlsRef.current.filter((u) => u !== target.previewUrl);
-      }
-      return prev.filter((item) => item.key !== key);
-    });
-    setClientError(null);
-  };
-
-  const clearQueue = () => {
-    queue.forEach((item) => URL.revokeObjectURL(item.previewUrl));
-    urlsRef.current = [];
-    setQueue([]);
+    addFiles(files);
   };
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     if (queue.length === 0) {
-      setClientError(t("errors.required"));
+      setEmptyError(true);
       return;
     }
-    setClientError(null);
+    setEmptyError(false);
     const formData = new FormData();
     for (const item of queue) formData.append("files", item.file);
     formData.set("title", title);
@@ -147,9 +63,16 @@ export function GuestUploadForm({
 
   const resetForMore = () => {
     setState(initialState);
-    setClientError(null);
+    setErrorCode(null);
+    setEmptyError(false);
     setTitle("");
   };
+
+  const clientError = emptyError
+    ? t("errors.required")
+    : errorCode
+      ? t(`errors.${errorCode}`)
+      : null;
 
   const header = (
     <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-5 sm:px-7">
@@ -166,7 +89,7 @@ export function GuestUploadForm({
           type="button"
           onClick={onClose}
           aria-label={t("close")}
-          className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-ecru text-sm text-ink transition-colors hover:bg-ink hover:text-paper"
+          className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-ecru text-sm text-ink transition-colors hover:bg-ink hover:text-paper sm:h-9 sm:w-9"
         >
           ×
         </button>
@@ -222,76 +145,7 @@ export function GuestUploadForm({
       {header}
 
       <div className="flex flex-1 flex-col gap-5 overflow-y-auto px-6 py-5 sm:px-7">
-        {/* Zone de dépôt multiple (clic + glisser-déposer) */}
-        <label
-          onDragOver={(event) => {
-            event.preventDefault();
-            setDragging(true);
-          }}
-          onDragLeave={() => setDragging(false)}
-          onDrop={onDrop}
-          className={cn(
-            "group relative flex cursor-pointer flex-col items-center justify-center gap-2.5 rounded-2xl border border-dashed px-4 py-6 text-center transition-all duration-200",
-            dragging
-              ? "border-cobalt bg-ndop-soft/55"
-              : "border-ink/18 bg-cream hover:border-cobalt/70 hover:bg-ndop-soft/30",
-          )}
-        >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-paper text-lg font-medium text-ink shadow-sm ring-1 ring-ink/6 transition-colors group-hover:bg-cobalt group-hover:text-paper">
-            +
-          </span>
-          <span className="text-sm font-semibold tracking-[-0.01em] text-ink">
-            {queue.length > 0 ? t("addMore") : t("pickFile")}
-          </span>
-          <span className="text-[11px] text-muted">{t("formats")}</span>
-          <input
-            ref={inputRef}
-            type="file"
-            name="files"
-            accept="image/jpeg,image/png,image/webp"
-            multiple
-            onChange={onFileChange}
-            className="sr-only"
-          />
-        </label>
-
-        {/* Aperçus des photos sélectionnées */}
-        {queue.length > 0 ? (
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-zinc">
-                {t("selectedCount", { count: queue.length })}
-              </span>
-              <span className="text-[11px] tabular-nums text-muted">
-                {queue.length} / {MAX_BATCH_PHOTOS}
-              </span>
-            </div>
-            <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
-              {queue.map((item) => (
-                <div
-                  key={item.key}
-                  className="group/thumb relative aspect-square overflow-hidden rounded-xl bg-ecru ring-1 ring-ink/8 animate-rise"
-                >
-                  <Image
-                    src={item.previewUrl}
-                    alt={item.file.name}
-                    fill
-                    unoptimized
-                    className="object-cover"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => removeItem(item.key)}
-                    aria-label={t("remove")}
-                    className="absolute right-1.5 top-1.5 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-ink/80 text-xs text-paper backdrop-blur-sm transition-colors hover:bg-terre"
-                  >
-                    ×
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-        ) : null}
+        <PhotoDropzone queue={queue} onAddFiles={handleAddFiles} onRemove={removeItem} />
 
         {/* Choix du dossier en pastilles interactives */}
         <div className="flex flex-col gap-2">
@@ -339,7 +193,7 @@ export function GuestUploadForm({
               value={title}
               onChange={(event) => setTitle(event.target.value)}
               maxLength={120}
-              className="min-h-10 rounded-xl border border-line bg-paper px-3.5 text-sm text-ink outline-none transition-colors hover:border-ink/25 focus:border-cobalt focus:ring-2 focus:ring-cobalt/12"
+              className="min-h-11 rounded-xl border border-line bg-paper px-3.5 text-sm text-ink outline-none transition-colors hover:border-ink/25 focus:border-cobalt focus:ring-2 focus:ring-cobalt/12"
             />
           </div>
           <div className="flex flex-col gap-1.5">
@@ -352,7 +206,7 @@ export function GuestUploadForm({
               value={author}
               onChange={(event) => setAuthor(event.target.value)}
               maxLength={80}
-              className="min-h-10 rounded-xl border border-line bg-paper px-3.5 text-sm text-ink outline-none transition-colors hover:border-ink/25 focus:border-cobalt focus:ring-2 focus:ring-cobalt/12"
+              className="min-h-11 rounded-xl border border-line bg-paper px-3.5 text-sm text-ink outline-none transition-colors hover:border-ink/25 focus:border-cobalt focus:ring-2 focus:ring-cobalt/12"
             />
           </div>
         </div>
@@ -370,7 +224,6 @@ export function GuestUploadForm({
         ) : null}
       </div>
 
-      {/* Pied fixe avec compteur et boutons pilules */}
       <div className="flex items-center justify-between gap-2.5 border-t border-line bg-cream/60 px-6 py-4 sm:px-7">
         {onClose ? (
           <button

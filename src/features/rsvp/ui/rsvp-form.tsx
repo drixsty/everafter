@@ -1,14 +1,10 @@
 "use client";
 
-import { useActionState, useEffect, useId, useState } from "react";
+import { useActionState, useId, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { weddingDays } from "@/config/wedding";
-import {
-  countSavedWhoAnswers,
-  hasGameAnswers,
-  type SavedGameAnswers,
-} from "@/features/games/domain/game-answers";
-import { GAME_ANSWERS_EVENT, loadGameAnswers } from "@/features/games/infrastructure/local-game-storage";
+import { countSavedWhoAnswers, hasGameAnswers } from "@/features/games/domain/game-answers";
+import { useGameAnswers } from "@/features/games/ui/use-game-answers";
 import { whoPromptIds } from "@/features/games/who-is-who/domain/who-is-who";
 import { Button } from "@/shared/ui/button";
 import { CheckField } from "@/shared/ui/form/check-field";
@@ -26,15 +22,8 @@ export function RsvpForm({ onClose }: { readonly onClose?: () => void } = {}) {
   const locale = useLocale();
   const idPrefix = useId();
   const [state, formAction, pending] = useActionState(submitRsvpAction, initialState);
-  const [gameAnswers, setGameAnswers] = useState<SavedGameAnswers | null>(null);
+  const gameAnswers = useGameAnswers();
   const [attachGames, setAttachGames] = useState(true);
-
-  useEffect(() => {
-    const sync = () => setGameAnswers(loadGameAnswers());
-    sync();
-    window.addEventListener(GAME_ANSWERS_EVENT, sync);
-    return () => window.removeEventListener(GAME_ANSWERS_EVENT, sync);
-  }, []);
 
   if (state.status === "success") return <RsvpSuccess summary={state.summary} onClose={onClose} />;
 

@@ -183,7 +183,6 @@
     "time": "Horaire",
     "venue": "Lieu",
     "dress": "Tenue",
-    "addToCalendar": "Ajouter au calendrier",
     "rainNote": "Chaque journée dispose d'un espace couvert en cas d'averse. En avril, la saison des pluies s'installe doucement à Douala, avec des éclaircies fréquentes.",
     "days": {
       "dot": {
@@ -207,7 +206,6 @@
     "chapter": "04",
     "title": "Voyage et séjour",
     "lead": "Si vous venez de l'étranger, commencez par le visa et le vaccin contre la fièvre jaune.",
-    "checklistTitle": "Préparatifs essentiels",
     "checklist": {
       "visa": "Demander l'e-visa en ligne (passeport valide 6 mois, billet retour, justificatif d'hébergement)",
       "letter": "Demander une lettre d'invitation dans le formulaire RSVP",
@@ -538,7 +536,7 @@
       "whatsapp": "Envoyer par WhatsApp",
       "open": "Voir",
       "missingSeat": "Attribuez d'abord une place.",
-      "message": "Bonjour {name}, voici votre invitation pour le {day} : {url}"
+      "message": "Bonjour {name}, voici votre invitation ({day}) : {url}"
     },
     "days": {
       "dot": "La dot",
@@ -608,12 +606,6 @@
         "title": "Infos",
         "body": "Voyage, visa, traditions, cadeaux, FAQ et contacts.",
         "cta": "Consulter"
-      },
-      "rsvp": {
-        "kicker": "Présence",
-        "title": "RSVP",
-        "body": "Confirmez votre venue en deux minutes.",
-        "cta": "Répondre"
       }
     },
     "taglines": {
@@ -621,8 +613,7 @@
       "programme": "Trois jours, les tenues et les horaires",
       "album": "Les photos et souvenirs à parcourir",
       "infos": "Pratique, voyage, visa et traditions",
-      "jeux": "Indices, quiz et qui des deux ?",
-      "rsvp": "Confirmer votre présence"
+      "jeux": "Indices, quiz et qui des deux ?"
     }
   }
 }
