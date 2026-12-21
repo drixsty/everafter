@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { AdminBoundary } from "@/features/admin-shell/ui/admin-boundary";
+import { AdminPageHeader } from "@/features/admin-shell/ui/admin-page-header";
 import { createSupabaseAlbumAdminRepository } from "@/features/album/infrastructure/supabase-album-repository";
 import { AdminAlbumManager } from "@/features/album/ui/admin-album-manager";
 import { createSupabaseServerClient } from "@/shared/supabase/server";
@@ -11,7 +12,7 @@ async function AdminAlbumContent() {
 
   return (
     <>
-      <h1 className="title-display text-5xl">{t("nav.album")}</h1>
+      <AdminPageHeader index="05" title={t("nav.album")} />
       <AdminAlbumManager photos={photos} />
     </>
   );

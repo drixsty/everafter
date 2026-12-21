@@ -28,11 +28,11 @@ export function LoginForm({ next }: { readonly next?: string }) {
       <TextField name="email" type="email" label={t("email")} autoComplete="email" required />
       <TextField name="password" type="password" label={t("password")} autoComplete="current-password" required />
       {message ? (
-        <p role="alert" className="text-sm text-terre">
+        <p role="alert" className="rounded-xl bg-terre/8 px-3.5 py-2 text-xs font-medium text-terre">
           {message}
         </p>
       ) : null}
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" variant="ndop" disabled={pending} className="mt-1 min-h-11 w-full">
         {t("submit")}
       </Button>
     </form>

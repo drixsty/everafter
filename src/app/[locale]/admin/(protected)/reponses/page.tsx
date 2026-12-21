@@ -1,4 +1,5 @@
 import { AdminBoundary } from "@/features/admin-shell/ui/admin-boundary";
+import { AdminPageHeader } from "@/features/admin-shell/ui/admin-page-header";
 import { getTranslations } from "next-intl/server";
 import { createSupabaseGuestDirectory } from "@/features/guests/infrastructure/supabase-guest-directory";
 import { GuestList } from "@/features/guests/ui/guest-list";
@@ -10,8 +11,10 @@ async function RepliesPageContent() {
 
   return (
     <>
-      <h1 className="title-display text-6xl">{t("rsvp")}</h1>
-      <GuestList guests={guests} />
+      <AdminPageHeader index="02" title={t("rsvp")} />
+      <section className="soft-shadow rounded-[24px] bg-paper p-5 ring-1 ring-ink/8 sm:p-7">
+        <GuestList guests={guests} />
+      </section>
     </>
   );
 }

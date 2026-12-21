@@ -13,7 +13,8 @@ interface AssignSeatFormProps {
 }
 
 const initialState: SeatingFormState = { error: null };
-const selectClasses = "min-h-11 border border-line bg-white px-3";
+const fieldClasses =
+  "min-h-11 rounded-xl border border-line bg-paper px-3.5 text-sm text-ink outline-none transition-colors hover:border-ink/25 focus:border-cobalt focus:ring-2 focus:ring-cobalt/12";
 
 export function AssignSeatForm({ dayId, tables, guests }: AssignSeatFormProps) {
   const t = useTranslations("admin.seating");
@@ -21,11 +22,11 @@ export function AssignSeatForm({ dayId, tables, guests }: AssignSeatFormProps) {
   const message = state.error === "full" ? t("full") : state.error === "taken" ? t("taken") : state.error;
 
   return (
-    <form action={formAction} className="grid gap-4 sm:grid-cols-[1fr_1fr_100px_auto] sm:items-end">
+    <form action={formAction} className="grid gap-4 sm:grid-cols-[1fr_1fr_110px_auto] sm:items-end">
       <input type="hidden" name="dayId" value={dayId} />
-      <label className="flex flex-col gap-2">
-        <span className="label-mono text-ink">{t("guest")}</span>
-        <select name="guestId" required className={selectClasses}>
+      <label className="flex flex-col gap-1.5">
+        <span className="text-xs font-medium text-ink">{t("guest")}</span>
+        <select name="guestId" required className={fieldClasses}>
           {guests.map((guest) => (
             <option key={guest.id} value={guest.id}>
               {guest.name}
@@ -33,9 +34,9 @@ export function AssignSeatForm({ dayId, tables, guests }: AssignSeatFormProps) {
           ))}
         </select>
       </label>
-      <label className="flex flex-col gap-2">
-        <span className="label-mono text-ink">{t("table")}</span>
-        <select name="tableId" required className={selectClasses}>
+      <label className="flex flex-col gap-1.5">
+        <span className="text-xs font-medium text-ink">{t("table")}</span>
+        <select name="tableId" required className={fieldClasses}>
           {tables.map((table) => (
             <option key={table.id} value={table.id}>
               {table.label}
@@ -43,14 +44,14 @@ export function AssignSeatForm({ dayId, tables, guests }: AssignSeatFormProps) {
           ))}
         </select>
       </label>
-      <label className="flex flex-col gap-2">
-        <span className="label-mono text-ink">{t("seat")}</span>
-        <input name="seatNumber" type="number" min={1} className={selectClasses} />
+      <label className="flex flex-col gap-1.5">
+        <span className="text-xs font-medium text-ink">{t("seat")}</span>
+        <input name="seatNumber" type="number" min={1} className={fieldClasses} />
       </label>
-      <Button type="submit" variant="ndop" disabled={pending || guests.length === 0 || tables.length === 0}>
+      <Button type="submit" variant="ndop" disabled={pending || guests.length === 0 || tables.length === 0} className="min-h-11">
         {t("assign")}
       </Button>
-      {message ? <p className="text-sm text-terre sm:col-span-4">{message}</p> : null}
+      {message ? <p className="text-xs font-medium text-terre sm:col-span-4">{message}</p> : null}
     </form>
   );
 }

@@ -1,4 +1,5 @@
 import { AdminBoundary } from "@/features/admin-shell/ui/admin-boundary";
+import { AdminPageHeader } from "@/features/admin-shell/ui/admin-page-header";
 import { getTranslations } from "next-intl/server";
 import { resolveDay } from "@/features/admin-shell/domain/day-param";
 import { DayTabs } from "@/features/admin-shell/ui/day-tabs";
@@ -31,8 +32,11 @@ async function SeatingPageContent({ searchParams }: SeatingPageProps) {
 
   return (
     <>
-      <h1 className="title-display text-6xl">{t("nav.seating")}</h1>
-      <DayTabs pathname="/admin/places" current={day.id} />
+      <AdminPageHeader
+        index="03"
+        title={t("nav.seating")}
+        aside={<DayTabs pathname="/admin/places" current={day.id} />}
+      />
       {day.hasSeating ? (
         <>
           <Section title={t("seating.assign")}>
@@ -42,7 +46,7 @@ async function SeatingPageContent({ searchParams }: SeatingPageProps) {
               guests={attending.map((guest) => ({ id: guest.id, name: fullName(guest) }))}
             />
           </Section>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {tables.map((table) => (
               <TableCard
                 key={table.id}
@@ -58,7 +62,9 @@ async function SeatingPageContent({ searchParams }: SeatingPageProps) {
           </Section>
         </>
       ) : (
-        <p className="text-zinc">{t("seating.noSeating")}</p>
+        <p className="rounded-[24px] border border-dashed border-line bg-paper/70 p-8 text-sm text-zinc">
+          {t("seating.noSeating")}
+        </p>
       )}
     </>
   );

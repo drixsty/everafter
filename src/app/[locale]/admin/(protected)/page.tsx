@@ -1,4 +1,5 @@
 import { AdminBoundary } from "@/features/admin-shell/ui/admin-boundary";
+import { AdminPageHeader } from "@/features/admin-shell/ui/admin-page-header";
 import { getTranslations } from "next-intl/server";
 import { countArrivals } from "@/features/access-control/infrastructure/supabase-arrivals";
 import { summarize } from "@/features/guests/domain/guest";
@@ -16,9 +17,9 @@ async function DashboardPageContent() {
 
   return (
     <>
-      <h1 className="title-display text-6xl">{t("nav.dashboard")}</h1>
+      <AdminPageHeader index="01" title={t("nav.dashboard")} />
       <StatsGrid stats={summarize(guests)} arrivals={arrivals} />
-      <Section title={t("dashboard.pending")}>
+      <Section title={t("dashboard.pending")} shot="RSVP">
         <GuestList guests={pending} />
       </Section>
     </>

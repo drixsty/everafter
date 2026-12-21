@@ -11,20 +11,24 @@ interface DayTabsProps {
 export async function DayTabs({ pathname, current }: DayTabsProps) {
   const t = await getTranslations("admin.days");
   return (
-    <nav className="flex flex-wrap gap-px bg-line">
-      {weddingDays.map((day) => (
-        <Link
-          key={day.id}
-          href={{ pathname, query: { jour: day.id } }}
-          aria-current={day.id === current ? "page" : undefined}
-          className={cn(
-            "label-mono px-4 py-3",
-            day.id === current ? "bg-ink text-snow" : "bg-white text-ink hover:bg-snow",
-          )}
-        >
-          {t(day.code)}
-        </Link>
-      ))}
+    <nav className="no-scrollbar inline-flex max-w-full items-center gap-1 overflow-x-auto self-start rounded-full bg-ecru p-1 ring-1 ring-ink/6">
+      {weddingDays.map((day) => {
+        const active = day.id === current;
+        return (
+          <Link
+            key={day.id}
+            href={{ pathname, query: { jour: day.id } }}
+            aria-current={active ? "page" : undefined}
+            className={cn(
+              "inline-flex min-h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-xs font-medium transition-all duration-200",
+              active ? "bg-ink text-paper shadow-sm" : "text-zinc hover:text-ink",
+            )}
+          >
+            {active ? <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-cobalt" /> : null}
+            <span>{t(day.code)}</span>
+          </Link>
+        );
+      })}
     </nav>
   );
 }
