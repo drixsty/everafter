@@ -47,7 +47,7 @@ export function InfosTabs() {
         <div
           role="tablist"
           aria-label={tInfos("title")}
-          className="no-scrollbar inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full bg-ecru p-1 ring-1 ring-ink/6"
+          className="grid w-full grid-cols-3 items-center gap-1 rounded-full bg-ecru p-1 ring-1 ring-ink/6 sm:inline-flex sm:w-auto"
         >
           {tabIds.map((id) => {
             const active = tab === id;
@@ -59,7 +59,7 @@ export function InfosTabs() {
                 aria-selected={active}
                 onClick={() => select(id)}
                 className={cn(
-                  "inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-xs font-medium transition-all duration-200 sm:px-5 sm:text-sm",
+                  "inline-flex min-h-9 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-full px-2 text-[11px] font-medium transition-all duration-200 sm:gap-2 sm:px-5 sm:text-sm",
                   active
                     ? "bg-paper text-ink shadow-sm"
                     : "text-zinc hover:text-ink",
@@ -68,11 +68,11 @@ export function InfosTabs() {
                 <span
                   aria-hidden
                   className={cn(
-                    "h-1.5 w-1.5 rounded-full transition-colors",
-                    active ? "bg-cobalt" : "bg-transparent",
+                    "h-1.5 w-1.5 shrink-0 rounded-full transition-colors",
+                    active ? "bg-cobalt" : "hidden sm:block sm:bg-transparent",
                   )}
                 />
-                <span>{tInfos(`tabs.${id}`)}</span>
+                <span className="truncate whitespace-nowrap">{tInfos(`tabs.${id}`)}</span>
               </button>
             );
           })}

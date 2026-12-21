@@ -1,6 +1,7 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { weddingDays } from "@/config/wedding";
+import { couple, weddingDays } from "@/config/wedding";
 import { LoadingFrame } from "@/features/admin-shell/ui/loading-frame";
 import { invitationPath } from "@/features/invitations/domain/invitation";
 import { qrcodeRenderer } from "@/features/invitations/infrastructure/qrcode-renderer";
@@ -17,6 +18,14 @@ import { createSupabaseServerClient } from "@/shared/supabase/server";
  */
 export const instant = false;
 
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("invitation");
+  return {
+    title: `${t("title")} · ${couple.first} & ${couple.second}`,
+    description: t("personal"),
+  };
+}
+
 interface InvitationPageProps {
   readonly params: Promise<{ locale: string; token: string }>;
 }
@@ -30,18 +39,34 @@ async function Ticket({ params }: InvitationPageProps) {
     : null;
   const day = weddingDays.find((item) => item.id === view?.dayId);
 
-  if (!view || view.revoked || !day) return <p className="text-zinc">{t("invitation.notFound")}</p>;
+  if (!view || view.revoked || !day) {
+    return (
+      <p className="rounded-[24px] bg-white/8 px-6 py-4 text-center text-sm text-paper/85 ring-1 ring-white/15">
+        {t("invitation.notFound")}
+      </p>
+    );
+  }
 
   const qrSvg = await qrcodeRenderer.toSvg(`${siteUrl()}${getPathname({ href: invitationPath(token), locale })}`);
-  return <InvitationTicket view={view} dayLabel={t(`admin.days.${day.code}`)} qrSvg={qrSvg} />;
+  return <InvitationTicket view={view} dayLabel={t(`wedding.days.${day.code}`)} qrSvg={qrSvg} />;
 }
 
 export default function InvitationPage({ params }: InvitationPageProps) {
   return (
-    <main className="flex flex-1 items-center justify-center bg-ink p-6">
-      <Suspense fallback={<LoadingFrame />}>
-        <Ticket params={params} />
-      </Suspense>
+    <main className="relative flex min-h-dvh flex-1 items-center justify-center overflow-hidden bg-midnight p-6">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 65% 55% at 18% 20%, rgba(39,85,230,0.18), transparent 65%), radial-gradient(ellipse 55% 45% at 86% 84%, rgba(199,109,69,0.12), transparent 65%)",
+        }}
+      />
+      <div className="relative z-10 flex w-full justify-center">
+        <Suspense fallback={<LoadingFrame />}>
+          <Ticket params={params} />
+        </Suspense>
+      </div>
     </main>
   );
 }

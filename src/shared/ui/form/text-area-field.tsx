@@ -28,7 +28,7 @@ export function TextAreaField({
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         className={cn(
-          "h-28 resize-none rounded-xl border bg-paper px-4 py-3 text-sm leading-relaxed text-ink outline-none transition-colors focus:border-cobalt focus:ring-2 focus:ring-cobalt/12",
+          "h-28 resize-none rounded-2xl border bg-paper px-4 py-3 text-sm leading-relaxed text-ink outline-none transition-colors focus:border-cobalt focus:ring-2 focus:ring-cobalt/12",
           error ? "border-terre" : "border-line hover:border-ink/25",
         )}
         {...rest}

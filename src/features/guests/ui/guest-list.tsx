@@ -8,7 +8,7 @@ import { StatusBadge } from "./status-badge";
 
 export function GuestList({ guests }: { readonly guests: readonly Guest[] }) {
   const t = useTranslations("admin.rsvp");
-  const tDays = useTranslations("admin.days");
+  const tDays = useTranslations("wedding.days");
   const tWho = useTranslations("games.whoIsWho");
 
   const choiceLabel = (choice: WhoChoice): string => {
@@ -19,7 +19,7 @@ export function GuestList({ guests }: { readonly guests: readonly Guest[] }) {
 
   if (guests.length === 0) {
     return (
-      <p className="rounded-[20px] border border-dashed border-line bg-ecru/40 px-5 py-8 text-center text-sm text-muted">
+      <p className="rounded-[24px] border border-dashed border-line bg-ecru/40 px-5 py-8 text-center text-sm text-muted">
         {t("empty")}
       </p>
     );

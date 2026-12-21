@@ -14,7 +14,7 @@ interface AssignSeatFormProps {
 
 const initialState: SeatingFormState = { error: null };
 const fieldClasses =
-  "min-h-11 rounded-xl border border-line bg-paper px-3.5 text-sm text-ink outline-none transition-colors hover:border-ink/25 focus:border-cobalt focus:ring-2 focus:ring-cobalt/12";
+  "min-h-11 rounded-2xl border border-line bg-paper px-3.5 text-sm text-ink outline-none transition-colors hover:border-ink/25 focus:border-cobalt focus:ring-2 focus:ring-cobalt/12";
 
 export function AssignSeatForm({ dayId, tables, guests }: AssignSeatFormProps) {
   const t = useTranslations("admin.seating");

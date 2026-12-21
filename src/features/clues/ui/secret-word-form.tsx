@@ -41,7 +41,7 @@ export function SecretWordForm() {
           onChange={(event) => setAttempt(event.target.value)}
           placeholder={t("secretPlaceholder")}
           autoComplete="off"
-          className="min-h-11 flex-1 rounded-xl border border-line bg-paper px-4 font-mono text-sm uppercase tracking-[0.18em] text-ink outline-none transition-colors hover:border-ink/25 focus:border-cobalt focus:ring-2 focus:ring-cobalt/12"
+          className="min-h-11 flex-1 rounded-2xl border border-line bg-paper px-4 font-mono text-sm uppercase tracking-[0.18em] text-ink outline-none transition-colors hover:border-ink/25 focus:border-cobalt focus:ring-2 focus:ring-cobalt/12"
         />
         <button
           type="submit"

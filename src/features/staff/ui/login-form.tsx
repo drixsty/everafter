@@ -28,7 +28,7 @@ export function LoginForm({ next }: { readonly next?: string }) {
       <TextField name="email" type="email" label={t("email")} autoComplete="email" required />
       <TextField name="password" type="password" label={t("password")} autoComplete="current-password" required />
       {message ? (
-        <p role="alert" className="rounded-xl bg-terre/8 px-3.5 py-2 text-xs font-medium text-terre">
+        <p role="alert" className="rounded-2xl bg-terre/8 px-3.5 py-2 text-xs font-medium text-terre">
           {message}
         </p>
       ) : null}

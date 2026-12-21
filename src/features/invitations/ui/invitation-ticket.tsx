@@ -2,7 +2,6 @@ import { getTranslations } from "next-intl/server";
 import { invitationTemplate, type TemplateZone } from "@/config/invitation-template";
 import { couple } from "@/config/wedding";
 import { Ligne } from "@/shared/ui/ligne";
-import { MonoLabel } from "@/shared/ui/mono-label";
 import type { InvitationView } from "../domain/invitation";
 
 interface InvitationTicketProps {
@@ -25,10 +24,19 @@ export async function InvitationTicket({ view, dayLabel, qrSvg }: InvitationTick
 
   if (background) {
     return (
-      <div className="relative w-full max-w-sm bg-cover bg-center" style={{ aspectRatio, backgroundImage: `url(${background})` }}>
-        <p className="absolute text-center font-serif text-2xl" style={zoneStyle(zones.guest)}>{view.guestName}</p>
-        <p className="absolute text-center font-mono text-xs uppercase" style={zoneStyle(zones.day)}>{dayLabel}</p>
-        <p className="absolute text-center font-mono text-xs uppercase" style={zoneStyle(zones.seat)}>{seat}</p>
+      <div
+        className="relative w-full max-w-sm overflow-hidden rounded-[24px] bg-cover bg-center shadow-2xl"
+        style={{ aspectRatio, backgroundImage: `url(${background})` }}
+      >
+        <p className="absolute text-center text-2xl font-bold tracking-[-0.02em]" style={zoneStyle(zones.guest)}>
+          {view.guestName}
+        </p>
+        <p className="absolute text-center font-mono text-xs uppercase" style={zoneStyle(zones.day)}>
+          {dayLabel}
+        </p>
+        <p className="absolute text-center font-mono text-xs uppercase" style={zoneStyle(zones.seat)}>
+          {seat}
+        </p>
         <div className="absolute" style={zoneStyle(zones.qr)}>
           <QrImage svg={qrSvg} />
         </div>
@@ -37,30 +45,41 @@ export async function InvitationTicket({ view, dayLabel, qrSvg }: InvitationTick
   }
 
   return (
-    <article className="flex w-full max-w-sm flex-col gap-6 border border-ink bg-ecru p-8" style={{ aspectRatio }}>
+    <article
+      className="flex w-full max-w-sm flex-col gap-5 rounded-[24px] bg-paper p-7 text-ink shadow-[0_28px_70px_-24px_rgba(0,0,0,0.55)] ring-1 ring-white/10"
+      style={{ aspectRatio }}
+    >
       <div className="flex items-center justify-between">
-        <MonoLabel className="text-ink">{t("title")}</MonoLabel>
-        <span className="font-serif text-lg text-ndop">{couple.initials}</span>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-ecru px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-zinc">
+          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-cobalt" />
+          <span>{t("title")}</span>
+        </span>
+        <span className="text-sm font-bold tracking-[-0.02em] text-ink">{couple.initials}</span>
       </div>
+
       <div className="flex flex-col gap-1">
-        <MonoLabel>{t("guest")}</MonoLabel>
-        <p className="font-serif text-3xl">{view.guestName}</p>
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">{t("guest")}</span>
+        <p className="title-display text-3xl text-ink">{view.guestName}</p>
       </div>
-      <Ligne tone="ndop" />
-      <dl className="grid grid-cols-2 gap-3">
-        <div>
-          <dt className="label-mono">{t("day")}</dt>
-          <dd className="font-display text-xl font-bold uppercase">{dayLabel}</dd>
+
+      <Ligne tone="ink" />
+
+      <dl className="grid grid-cols-2 gap-4">
+        <div className="flex flex-col gap-0.5">
+          <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{t("day")}</dt>
+          <dd className="text-sm font-semibold text-ink">{dayLabel}</dd>
         </div>
-        <div>
-          <dt className="label-mono">{t("table")}</dt>
-          <dd className="font-display text-xl font-bold uppercase">{seat}</dd>
+        <div className="flex flex-col gap-0.5">
+          <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{t("table")}</dt>
+          <dd className="text-sm font-semibold text-ink">{seat}</dd>
         </div>
       </dl>
-      <div className="mx-auto w-40">
+
+      <div className="mx-auto w-44 rounded-2xl bg-cream p-3 ring-1 ring-ink/8">
         <QrImage svg={qrSvg} />
       </div>
-      <p className="text-center text-xs text-muted">{t("personal")}</p>
+
+      <p className="mt-auto text-center text-xs leading-relaxed text-zinc">{t("personal")}</p>
     </article>
   );
 }

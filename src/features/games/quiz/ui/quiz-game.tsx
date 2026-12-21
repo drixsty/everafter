@@ -103,7 +103,7 @@ export function QuizGame({ questions, shuffleQuestions = false, clue }: QuizGame
           {question.prompt}
         </h3>
 
-        <div className="mx-auto grid w-full max-w-xl gap-2 sm:grid-cols-2">
+        <div className="mx-auto grid w-full max-w-xl grid-cols-2 gap-2 sm:gap-2.5">
           {question.options.map((label, index) => (
             <QuizOption
               key={label}

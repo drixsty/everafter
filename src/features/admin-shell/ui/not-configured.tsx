@@ -13,7 +13,7 @@ export async function NotConfigured({ tone = "light" }: NotConfiguredProps) {
     <p
       role="status"
       className={cn(
-        "flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-xs leading-snug ring-1",
+        "flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-xs leading-snug ring-1",
         isDark
           ? "bg-gold/12 text-champagne/95 ring-gold/30"
           : "bg-champagne/70 text-bronze ring-gold/25",

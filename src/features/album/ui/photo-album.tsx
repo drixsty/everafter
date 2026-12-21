@@ -140,7 +140,7 @@ export function PhotoAlbum({ photos }: { readonly photos: readonly PublicAlbumPh
                   {/* Coque arrière du dossier */}
                   <span
                     aria-hidden
-                    className="absolute inset-x-0 bottom-0 top-5 rounded-[22px] bg-ecru ring-1 ring-ink/8"
+                    className="absolute inset-x-0 bottom-0 top-5 rounded-[24px] bg-ecru ring-1 ring-ink/8"
                   />
 
                   {/* Photos (ou feuillets vides) qui dépassent à l'ouverture */}
@@ -151,7 +151,7 @@ export function PhotoAlbum({ photos }: { readonly photos: readonly PublicAlbumPh
                     {previews.length > 0 ? (
                       <>
                         {previews[1] ? (
-                          <span className="absolute bottom-1 right-2 h-24 w-[62%] rotate-3 overflow-hidden rounded-xl bg-paper shadow-md ring-1 ring-ink/8 transition-transform duration-300 ease-soft group-hover:-translate-y-2.5 group-hover:rotate-6">
+                          <span className="absolute bottom-1 right-2 h-24 w-[62%] rotate-3 overflow-hidden rounded-2xl bg-paper shadow-md ring-1 ring-ink/8 transition-transform duration-300 ease-soft group-hover:-translate-y-2.5 group-hover:rotate-6">
                             <Image
                               src={previews[1].url}
                               alt=""
@@ -162,7 +162,7 @@ export function PhotoAlbum({ photos }: { readonly photos: readonly PublicAlbumPh
                             />
                           </span>
                         ) : null}
-                        <span className="absolute bottom-2 left-2 h-24 w-[68%] -rotate-2 overflow-hidden rounded-xl bg-paper shadow-md ring-1 ring-ink/8 transition-transform duration-300 ease-soft group-hover:-translate-y-3 group-hover:-rotate-4">
+                        <span className="absolute bottom-2 left-2 h-24 w-[68%] -rotate-2 overflow-hidden rounded-2xl bg-paper shadow-md ring-1 ring-ink/8 transition-transform duration-300 ease-soft group-hover:-translate-y-3 group-hover:-rotate-4">
                           <Image
                             src={previews[0].url}
                             alt=""
@@ -175,14 +175,14 @@ export function PhotoAlbum({ photos }: { readonly photos: readonly PublicAlbumPh
                       </>
                     ) : (
                       <>
-                        <span className="absolute bottom-1 right-2 h-20 w-[64%] rotate-3 rounded-xl bg-paper/75 shadow-sm ring-1 ring-ink/6 transition-transform duration-300 ease-soft group-hover:-translate-y-2 group-hover:rotate-5" />
-                        <span className="absolute bottom-2 left-2 h-20 w-[68%] -rotate-2 rounded-xl bg-paper shadow-sm ring-1 ring-ink/6 transition-transform duration-300 ease-soft group-hover:-translate-y-2.5 group-hover:-rotate-3" />
+                        <span className="absolute bottom-1 right-2 h-20 w-[64%] rotate-3 rounded-2xl bg-paper/75 shadow-sm ring-1 ring-ink/6 transition-transform duration-300 ease-soft group-hover:-translate-y-2 group-hover:rotate-5" />
+                        <span className="absolute bottom-2 left-2 h-20 w-[68%] -rotate-2 rounded-2xl bg-paper shadow-sm ring-1 ring-ink/6 transition-transform duration-300 ease-soft group-hover:-translate-y-2.5 group-hover:-rotate-3" />
                       </>
                     )}
                   </span>
 
                   {/* Face avant du dossier */}
-                  <span className="soft-shadow relative z-10 flex flex-col justify-between gap-4 rounded-[22px] bg-paper p-5 ring-1 ring-ink/8 transition-transform duration-300 ease-soft group-hover:translate-y-0.5">
+                  <span className="soft-shadow relative z-10 flex flex-col justify-between gap-4 rounded-[24px] bg-paper p-5 ring-1 ring-ink/8 transition-transform duration-300 ease-soft group-hover:translate-y-0.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className={cn("h-2.5 w-2.5 rounded-full", folderDotClass[cat])} />
                       <span className="text-[11px] font-medium tabular-nums text-muted">
@@ -241,7 +241,7 @@ export function PhotoAlbum({ photos }: { readonly photos: readonly PublicAlbumPh
                   setUploadOpen(false);
                   setActiveIndex(idx);
                 }}
-                className="group soft-shadow relative aspect-[3/4] cursor-pointer overflow-hidden rounded-[20px] bg-ecru text-left ring-1 ring-ink/6 transition-shadow hover:shadow-md"
+                className="group soft-shadow relative aspect-[3/4] cursor-pointer overflow-hidden rounded-[24px] bg-ecru text-left ring-1 ring-ink/6 transition-shadow hover:shadow-md"
               >
                 <Image
                   src={photo.url}
@@ -280,7 +280,7 @@ export function PhotoAlbum({ photos }: { readonly photos: readonly PublicAlbumPh
             onClick={() => setUploadOpen(false)}
             className="fixed inset-0 bg-midnight/40 backdrop-blur-[2px] animate-backdrop-in"
           />
-          <aside className="relative z-10 flex h-full w-full max-w-xl flex-col overflow-hidden bg-paper shadow-2xl ring-1 ring-ink/10 animate-drawer-in sm:m-3 sm:h-[calc(100dvh-1.5rem)] sm:rounded-[28px]">
+          <aside className="relative z-10 flex h-full w-full max-w-xl flex-col overflow-hidden bg-paper shadow-2xl ring-1 ring-ink/10 animate-drawer-in sm:m-3 sm:h-[calc(100dvh-1.5rem)] sm:rounded-[24px]">
             <GuestUploadForm
               onClose={() => setUploadOpen(false)}
               defaultCategory={openFolder ?? "guests"}
@@ -300,7 +300,7 @@ export function PhotoAlbum({ photos }: { readonly photos: readonly PublicAlbumPh
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="card-shadow flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl bg-ink text-white ring-1 ring-white/10 lg:max-w-4xl lg:flex-row"
+            className="card-shadow flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-[24px] bg-ink text-white ring-1 ring-white/10 lg:max-w-4xl lg:flex-row"
           >
             <div className="relative aspect-[4/5] max-h-[72dvh] w-full bg-midnight lg:aspect-auto lg:min-h-[540px] lg:flex-1">
               <Image

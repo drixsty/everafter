@@ -13,7 +13,7 @@ interface RsvpSuccessProps {
 /** Confirmation visuelle rassurante avec récapitulatif de la demande enregistrée. */
 export function RsvpSuccess({ summary, onClose }: RsvpSuccessProps) {
   const t = useTranslations("rsvp.success");
-  const tDays = useTranslations("admin.days");
+  const tDays = useTranslations("wedding.days");
   const tGames = useTranslations("rsvp.gamesSummary");
   const tNav = useTranslations("nav");
 
@@ -55,7 +55,7 @@ export function RsvpSuccess({ summary, onClose }: RsvpSuccessProps) {
       </div>
 
       {/* Récapitulatif compact de la demande enregistrée */}
-      <dl className="grid w-full max-w-md gap-3 rounded-[20px] bg-ecru/70 p-5 text-left text-xs">
+      <dl className="grid w-full max-w-md gap-3 rounded-[24px] bg-ecru/70 p-5 text-left text-xs">
         <div className="flex items-baseline justify-between gap-4 border-b border-line pb-2.5">
           <dt className="text-muted">{t("guest")}</dt>
           <dd className="font-semibold text-ink">

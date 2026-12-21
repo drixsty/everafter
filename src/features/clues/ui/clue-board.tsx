@@ -32,27 +32,27 @@ export function ClueBoard() {
         </span>
       </div>
 
-      <div className="flex min-h-[220px] flex-col justify-center gap-6">
-        <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
+      <div className="flex min-h-[180px] flex-col justify-center gap-5 sm:min-h-[220px] sm:gap-6">
+        <ol className="grid grid-cols-4 gap-2 sm:gap-2.5 lg:grid-cols-8">
           {clueCatalog.map((clue, index) => {
             const isFound = found.includes(clue.id);
             return (
               <li
                 key={clue.id}
                 className={cn(
-                  "flex min-h-[104px] flex-col justify-between rounded-2xl p-3 transition-colors",
+                  "flex min-h-[82px] flex-col justify-between rounded-2xl p-2.5 transition-colors sm:min-h-[104px] sm:p-3",
                   isFound
                     ? "bg-cobalt text-paper"
                     : "border border-line bg-ecru/55 text-muted",
                 )}
               >
-                <span className={cn("font-mono text-[9px] tracking-[0.12em]", isFound ? "text-paper/75" : "text-muted")}>
+                <span className={cn("font-mono text-[9px] tracking-[0.1em]", isFound ? "text-paper/75" : "text-muted")}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className={cn("title-display text-center text-3xl", isFound ? "text-paper" : "text-ink/25")}>
+                <span className={cn("title-display text-center text-2xl sm:text-3xl", isFound ? "text-paper" : "text-ink/25")}>
                   {isFound ? letterFor(clue, secret) : "◇"}
                 </span>
-                <span className={cn("truncate text-[9px] font-medium", isFound ? "text-paper/85" : "text-muted")}>
+                <span className={cn("truncate text-[9px] font-medium leading-tight", isFound ? "text-paper/85" : "text-muted")}>
                   {isFound ? t(`items.${clue.id}.title`) : placeOf(clue.id)}
                 </span>
               </li>

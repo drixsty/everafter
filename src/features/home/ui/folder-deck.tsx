@@ -135,18 +135,18 @@ export function FolderDeck() {
           </span>
           <span
             aria-hidden
-            className="absolute inset-x-0 bottom-0 top-7 rounded-[26px] bg-midnight/55 backdrop-blur-md transition-colors duration-500 ease-soft group-hover:bg-midnight lg:top-8"
+            className="absolute inset-x-0 bottom-0 top-7 rounded-[24px] bg-midnight/55 backdrop-blur-md transition-colors duration-500 ease-soft group-hover:bg-midnight lg:top-8"
           />
 
           <span aria-hidden className="pointer-events-none absolute inset-x-6 bottom-16 top-2 opacity-80 transition-opacity duration-500 group-hover:opacity-100 sm:inset-x-8">
-            <span className="absolute inset-x-8 bottom-0 top-4 -rotate-3 rounded-xl bg-ecru/90 shadow-md transition-transform duration-500 ease-soft group-hover:-translate-y-6 group-hover:-rotate-6" />
-            <span className="absolute inset-x-6 bottom-0 top-1.5 rotate-2 overflow-hidden rounded-xl bg-paper shadow-md transition-transform duration-500 ease-soft group-hover:-translate-y-9 group-hover:rotate-5">
+            <span className="absolute inset-x-8 bottom-0 top-4 -rotate-3 rounded-2xl bg-ecru/90 shadow-md transition-transform duration-500 ease-soft group-hover:-translate-y-6 group-hover:-rotate-6" />
+            <span className="absolute inset-x-6 bottom-0 top-1.5 rotate-2 overflow-hidden rounded-2xl bg-paper shadow-md transition-transform duration-500 ease-soft group-hover:-translate-y-9 group-hover:rotate-5">
               <Image src="/media/cards/traditions.jpg" alt="" fill priority sizes="300px" className="object-cover object-top" />
             </span>
-            <span className="absolute inset-x-4 bottom-0 top-5 rounded-xl bg-paper/90 shadow-sm transition-transform duration-500 ease-soft group-hover:-translate-y-4" />
+            <span className="absolute inset-x-4 bottom-0 top-5 rounded-2xl bg-paper/90 shadow-sm transition-transform duration-500 ease-soft group-hover:-translate-y-4" />
           </span>
 
-          <span className="folio-shadow relative z-10 flex h-[212px] w-full flex-col items-center justify-center overflow-hidden rounded-[26px] border border-white/15 bg-gradient-to-br from-cobalt/45 via-ndop/60 to-midnight/68 text-paper backdrop-blur-md transition-all duration-500 ease-soft group-hover:translate-y-1 group-hover:from-cobalt/88 group-hover:via-ndop/92 group-hover:to-midnight sm:h-[248px] lg:h-[276px]">
+          <span className="folio-shadow relative z-10 flex h-[212px] w-full flex-col items-center justify-center overflow-hidden rounded-[24px] border border-white/15 bg-gradient-to-br from-cobalt/45 via-ndop/60 to-midnight/68 text-paper backdrop-blur-md transition-all duration-500 ease-soft group-hover:translate-y-1 group-hover:from-cobalt/88 group-hover:via-ndop/92 group-hover:to-midnight sm:h-[248px] lg:h-[276px]">
             <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.09]" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <pattern id="folio-ndop" width="44" height="44" patternUnits="userSpaceOnUse">

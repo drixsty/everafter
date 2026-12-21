@@ -17,7 +17,7 @@ export function QuizOption({ label, index, state, disabled, onPick }: QuizOption
       disabled={disabled}
       onClick={() => onPick(index)}
       className={cn(
-        "flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border px-4 py-2.5 text-left text-sm transition-colors disabled:cursor-default",
+        "flex min-h-12 cursor-pointer items-center gap-2 rounded-full border px-3 py-2.5 text-left text-xs leading-snug transition-colors disabled:cursor-default sm:min-h-[52px] sm:gap-3 sm:px-4 sm:text-sm",
         state === "idle" && "border-line bg-paper text-ink hover:border-cobalt hover:bg-ndop-soft/35",
         state === "right" && "border-sage bg-sage/10 text-ink",
         state === "wrong" && "border-terre bg-terre/10 text-terre line-through",

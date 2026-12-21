@@ -46,7 +46,7 @@ export function AdminAlbumManager({ photos }: { readonly photos: readonly AdminA
         <div className="grid gap-4 md:grid-cols-[1.2fr_1fr_180px] md:items-end">
           <label className="flex cursor-pointer flex-col gap-1.5">
             <span className="text-xs font-medium text-ink">{t("file")}</span>
-            <span className="flex min-h-11 items-center truncate rounded-xl border border-dashed border-ink/20 bg-ecru/45 px-4 text-xs font-medium text-zinc transition-colors hover:border-cobalt hover:text-ink">
+            <span className="flex min-h-11 items-center truncate rounded-2xl border border-dashed border-ink/20 bg-ecru/45 px-4 text-xs font-medium text-zinc transition-colors hover:border-cobalt hover:text-ink">
               {fileName ?? t("pickFile")}
             </span>
             <input
@@ -64,7 +64,7 @@ export function AdminAlbumManager({ photos }: { readonly photos: readonly AdminA
             <input
               name="title"
               maxLength={120}
-              className="min-h-11 rounded-xl border border-line bg-paper px-4 text-sm text-ink outline-none transition-colors hover:border-ink/25 focus:border-cobalt focus:ring-2 focus:ring-cobalt/12"
+              className="min-h-11 rounded-2xl border border-line bg-paper px-4 text-sm text-ink outline-none transition-colors hover:border-ink/25 focus:border-cobalt focus:ring-2 focus:ring-cobalt/12"
             />
           </label>
 
@@ -73,7 +73,7 @@ export function AdminAlbumManager({ photos }: { readonly photos: readonly AdminA
             <select
               name="category"
               defaultValue="couple"
-              className="min-h-11 rounded-xl border border-line bg-paper px-3.5 text-sm text-ink outline-none transition-colors hover:border-ink/25 focus:border-cobalt focus:ring-2 focus:ring-cobalt/12"
+              className="min-h-11 rounded-2xl border border-line bg-paper px-3.5 text-sm text-ink outline-none transition-colors hover:border-ink/25 focus:border-cobalt focus:ring-2 focus:ring-cobalt/12"
             >
               {albumCategories.map((cat) => (
                 <option key={cat} value={cat}>
@@ -164,8 +164,8 @@ export function AdminAlbumManager({ photos }: { readonly photos: readonly AdminA
                     <input type="hidden" name="storagePath" value={photo.storagePath} />
                     <Button
                       type="submit"
-                      variant="ghost"
-                      className="min-h-9 border-terre/30 px-4 text-xs text-terre hover:border-terre hover:bg-terre hover:text-paper"
+                      variant="danger"
+                      className="min-h-9 px-4 text-xs"
                     >
                       {t("delete")}
                     </Button>

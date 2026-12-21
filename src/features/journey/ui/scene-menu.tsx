@@ -34,8 +34,6 @@ export function SceneMenu() {
   const activeScene = scenes[activeIdx] ?? scenes[0];
   const progressRatio = scenes.length > 1 ? activeIdx / (scenes.length - 1) : 1;
 
-  const elapsedBefore = scenes.slice(0, activeIdx).reduce((sum, s) => sum + s.runtime, 0);
-
   return (
     <header
       style={{ viewTransitionName: "scene-header" }}
@@ -185,25 +183,22 @@ export function SceneMenu() {
         </div>
       </div>
 
-      {/* ─── Mobile : barre fine compacte + tiroir photo ─── */}
-      <div className="soft-shadow pointer-events-auto mx-auto flex h-12 max-w-6xl items-center justify-between gap-3 rounded-xl bg-paper/92 px-2.5 ring-1 ring-ink/8 backdrop-blur-xl md:hidden">
+      {/* ─── Mobile : barre fine compacte + tiroir photo (charte Blobs unifiée) ─── */}
+      <div className="soft-shadow pointer-events-auto mx-auto flex h-12 max-w-6xl items-center justify-between gap-3 rounded-full bg-paper/94 px-2.5 ring-1 ring-ink/8 backdrop-blur-xl md:hidden">
         <SceneLink
           href="/"
           direction="back"
           aria-label={t("home")}
-          className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-ndop px-2.5 font-serif text-xs font-medium tracking-[0.08em] text-champagne"
+          className="flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-ink px-3 text-xs font-semibold tracking-[-0.01em] text-paper"
         >
-          <span aria-hidden className="text-[7px] opacity-80">◀</span>
+          <span aria-hidden className="text-[8px] opacity-80">◀</span>
           <span>{couple.initials}</span>
         </SceneLink>
 
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex items-baseline justify-between gap-2">
-            <span className="truncate font-serif text-[15px] font-medium text-ndop">
+            <span className="truncate text-xs font-semibold text-ink">
               {String(activeScene.number).padStart(2, "0")} · {t(activeScene.key)}
-            </span>
-            <span className="shrink-0 font-mono text-[9px] tabular-nums text-muted">
-              {formatTimecode(elapsedBefore)}
             </span>
           </div>
           <div className="grid grid-cols-5 gap-1" aria-hidden>
@@ -212,7 +207,7 @@ export function SceneMenu() {
                 key={scene.key}
                 className={cn(
                   "h-1 rounded-full transition-colors",
-                  idx === activeIdx ? "bg-gold" : idx < activeIdx ? "bg-ndop" : "bg-line",
+                  idx === activeIdx ? "bg-cobalt" : idx < activeIdx ? "bg-ink" : "bg-line",
                 )}
               />
             ))}
@@ -225,7 +220,7 @@ export function SceneMenu() {
           aria-expanded={open}
           aria-controls="scene-sheet"
           aria-label={open ? t("close") : t("menu")}
-          className="flex h-10 w-10 items-center justify-center rounded-lg bg-cream text-ndop transition-colors hover:bg-champagne active:scale-95"
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-ecru text-ink transition-colors hover:bg-ink hover:text-paper active:scale-95"
         >
           <span aria-hidden className="flex flex-col gap-1.5">
             <span className={cn("block h-[1.5px] w-4 rounded-full bg-current transition-transform duration-200", open && "translate-y-[3.75px] rotate-45")} />
@@ -245,7 +240,7 @@ export function SceneMenu() {
       {open ? (
         <nav
           id="scene-sheet"
-          className="card-shadow pointer-events-auto relative z-40 mx-auto mt-2 max-w-lg rounded-2xl bg-paper/97 p-3.5 ring-1 ring-ink/6 backdrop-blur-xl animate-unfold md:hidden"
+          className="card-shadow pointer-events-auto relative z-40 mx-auto mt-2 max-w-lg rounded-[24px] bg-paper/97 p-3.5 ring-1 ring-ink/8 backdrop-blur-xl animate-unfold md:hidden"
         >
           <ul className="grid grid-cols-2 gap-2.5">
             {scenes.map((scene, idx) => {
@@ -258,17 +253,17 @@ export function SceneMenu() {
                     onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "group relative flex h-[84px] flex-col justify-between overflow-hidden rounded-xl bg-ndop p-3 text-white active:scale-[0.98]",
-                      active && "ring-2 ring-gold ring-offset-2 ring-offset-paper",
+                      "group relative flex h-[84px] flex-col justify-between overflow-hidden rounded-2xl bg-ink p-3 text-paper active:scale-[0.98]",
+                      active && "ring-2 ring-cobalt ring-offset-2 ring-offset-paper",
                     )}
                   >
                     <SceneBackdrop sceneKey={scene.key} className="object-center" />
                     <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-midnight/88 via-midnight/45 to-midnight/20" />
-                    <span className="relative z-10 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.14em] text-champagne">
+                    <span className="relative z-10 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.14em] text-paper/85">
                       <span>{String(scene.number).padStart(2, "0")}</span>
                       <span className="opacity-80">{formatTimecode(scene.runtime)}</span>
                     </span>
-                    <span className="relative z-10 font-serif text-xl font-medium leading-none text-white">
+                    <span className="relative z-10 text-lg font-bold leading-none tracking-[-0.02em] text-paper">
                       {t(scene.key)}
                     </span>
                   </SceneLink>

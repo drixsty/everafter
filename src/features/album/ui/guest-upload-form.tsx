@@ -161,7 +161,7 @@ export function GuestUploadForm({
                   aria-checked={selected}
                   onClick={() => setCategory(cat)}
                   className={cn(
-                    "flex min-h-10 cursor-pointer items-center gap-2 rounded-xl px-3.5 text-left text-xs font-medium transition-all",
+                    "flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-4 text-left text-xs font-medium transition-all",
                     selected
                       ? "bg-ink text-paper shadow-sm"
                       : "bg-cream text-ink ring-1 ring-ink/8 hover:bg-ecru",
@@ -193,7 +193,7 @@ export function GuestUploadForm({
               value={title}
               onChange={(event) => setTitle(event.target.value)}
               maxLength={120}
-              className="min-h-11 rounded-xl border border-line bg-paper px-3.5 text-sm text-ink outline-none transition-colors hover:border-ink/25 focus:border-cobalt focus:ring-2 focus:ring-cobalt/12"
+              className="min-h-11 rounded-2xl border border-line bg-paper px-3.5 text-sm text-ink outline-none transition-colors hover:border-ink/25 focus:border-cobalt focus:ring-2 focus:ring-cobalt/12"
             />
           </div>
           <div className="flex flex-col gap-1.5">
@@ -206,7 +206,7 @@ export function GuestUploadForm({
               value={author}
               onChange={(event) => setAuthor(event.target.value)}
               maxLength={80}
-              className="min-h-11 rounded-xl border border-line bg-paper px-3.5 text-sm text-ink outline-none transition-colors hover:border-ink/25 focus:border-cobalt focus:ring-2 focus:ring-cobalt/12"
+              className="min-h-11 rounded-2xl border border-line bg-paper px-3.5 text-sm text-ink outline-none transition-colors hover:border-ink/25 focus:border-cobalt focus:ring-2 focus:ring-cobalt/12"
             />
           </div>
         </div>

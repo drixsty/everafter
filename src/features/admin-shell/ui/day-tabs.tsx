@@ -9,7 +9,7 @@ interface DayTabsProps {
 }
 
 export async function DayTabs({ pathname, current }: DayTabsProps) {
-  const t = await getTranslations("admin.days");
+  const t = await getTranslations("wedding.days");
   return (
     <nav className="no-scrollbar inline-flex max-w-full items-center gap-1 overflow-x-auto self-start rounded-full bg-ecru p-1 ring-1 ring-ink/6">
       {weddingDays.map((day) => {

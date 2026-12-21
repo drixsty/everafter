@@ -78,7 +78,7 @@ export function RsvpDrawerProvider({ children }: { readonly children: ReactNode 
             className="fixed inset-0 bg-midnight/40 backdrop-blur-[2px] animate-backdrop-in"
           />
 
-          <aside className="relative z-10 flex h-full w-full max-w-3xl flex-col overflow-hidden bg-paper shadow-2xl ring-1 ring-ink/10 animate-drawer-in sm:m-3 sm:h-[calc(100dvh-1.5rem)] sm:rounded-[28px]">
+          <aside className="relative z-10 flex h-full w-full max-w-3xl flex-col overflow-hidden bg-paper shadow-2xl ring-1 ring-ink/10 animate-drawer-in sm:m-3 sm:h-[calc(100dvh-1.5rem)] sm:rounded-[24px]">
             {/* En-tête identique à la sidebar de dépôt d'image */}
             <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-5 sm:px-7">
               <div className="flex min-w-0 flex-col gap-1.5">

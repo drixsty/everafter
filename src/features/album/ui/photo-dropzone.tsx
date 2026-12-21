@@ -45,7 +45,7 @@ export function PhotoDropzone({ queue, onAddFiles, onRemove }: PhotoDropzoneProp
             : "border-ink/18 bg-cream hover:border-cobalt/70 hover:bg-ndop-soft/30",
         )}
       >
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-paper text-lg font-medium text-ink shadow-sm ring-1 ring-ink/6 transition-colors group-hover:bg-cobalt group-hover:text-paper">
+        <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-paper text-lg font-medium text-ink shadow-sm ring-1 ring-ink/6 transition-colors group-hover:bg-cobalt group-hover:text-paper">
           +
         </span>
         <span className="text-sm font-semibold tracking-[-0.01em] text-ink">
@@ -76,7 +76,7 @@ export function PhotoDropzone({ queue, onAddFiles, onRemove }: PhotoDropzoneProp
             {queue.map((item) => (
               <div
                 key={item.key}
-                className="group/thumb relative aspect-square overflow-hidden rounded-xl bg-ecru ring-1 ring-ink/8 animate-rise"
+                className="group/thumb relative aspect-square overflow-hidden rounded-2xl bg-ecru ring-1 ring-ink/8 animate-rise"
               >
                 <Image
                   src={item.previewUrl}

@@ -38,18 +38,9 @@
     "bonus": "À découvrir · {number}"
   },
   "home": {
-    "eyebrow": "Save the date · Avril 2027 · {city}",
-    "folderTab": "Dossier · 05 pièces",
-    "folderTitle": "Ouvrir l'invitation",
-    "folderMeta": "Histoire, programme, album, infos, RSVP",
     "openFolder": "Ouvrir le dossier",
     "closeFolder": "Refermer",
     "startJourney": "Lancer le parcours",
-    "video": {
-      "label": "Vidéo save the date",
-      "pause": "Mettre la vidéo en pause",
-      "play": "Lire la vidéo"
-    },
     "countdown": {
       "label": "Avant le jour 1",
       "dDay": "JJ",
@@ -70,35 +61,6 @@
     "prev": "Précédent",
     "next": "Chapitre suivant",
     "note": "Les anecdotes, dates et lieux personnels des mariés seront complétés avant l'envoi final.",
-    "questions": {
-      "q1": {
-        "prompt": "À votre avis, qui a fait le premier pas ?",
-        "options": {
-          "a": "Elle",
-          "b": "Lui",
-          "c": "Un peu des deux"
-        },
-        "reply": "La vraie réponse sera révélée par les mariés lors de la soirée !"
-      },
-      "q2": {
-        "prompt": "Quel moment attendez-vous le plus à Douala ?",
-        "options": {
-          "a": "La dot",
-          "b": "La mairie",
-          "c": "L'église et la fête"
-        },
-        "reply": "Chaque journée aura sa propre ambiance — nous avons hâte de les partager avec vous."
-      },
-      "q3": {
-        "prompt": "D'où nous rejoignez-vous en avril 2027 ?",
-        "options": {
-          "a": "Douala / Cameroun",
-          "b": "France / Europe",
-          "c": "Autre horizon"
-        },
-        "reply": "Quelle que soit la distance, pensez à confirmer votre venue dans le RSVP."
-      }
-    },
     "chapters": {
       "rencontre": {
         "short": "Rencontre",
@@ -206,14 +168,6 @@
     "chapter": "04",
     "title": "Voyage et séjour",
     "lead": "Si vous venez de l'étranger, commencez par le visa et le vaccin contre la fièvre jaune.",
-    "checklist": {
-      "visa": "Demander l'e-visa en ligne (passeport valide 6 mois, billet retour, justificatif d'hébergement)",
-      "letter": "Demander une lettre d'invitation dans le formulaire RSVP",
-      "vaccine": "Se faire vacciner contre la fièvre jaune (carnet international exigé)",
-      "malaria": "Consulter un médecin pour la prévention du paludisme",
-      "flights": "Réserver les vols vers l'aéroport de Douala",
-      "hotel": "Réserver votre hôtel"
-    },
     "sections": {
       "visa": {
         "title": "Visa",
@@ -399,7 +353,8 @@
           "title": "Jusqu'au bout",
           "story": "Merci d'avoir lu ces pages jusqu'à la dernière ligne."
         }
-      }
+      },
+      "shortTitle": "Indices"
     },
     "quiz": {
       "title": "Quiz des traditions",
@@ -418,7 +373,8 @@
         "perfect": "Sans faute. Vous êtes prêt pour Douala.",
         "good": "Très beau score. Un détour par Infos → Traditions complétera tout.",
         "low": "Direction Infos → Traditions pour découvrir toutes les réponses."
-      }
+      },
+      "shortTitle": "Quiz"
     },
     "whoIsWho": {
       "title": "Qui des deux ?",
@@ -443,7 +399,8 @@
         "criesFirst": "Qui va verser la première larme ?",
         "spendsMost": "Qui craque le plus vite en boutique ?",
         "keepsCalm": "Qui garde son sang-froid en toute situation ?"
-      }
+      },
+      "shortTitle": "Qui ?"
     }
   },
   "invitation": {
@@ -538,11 +495,6 @@
       "missingSeat": "Attribuez d'abord une place.",
       "message": "Bonjour {name}, voici votre invitation ({day}) : {url}"
     },
-    "days": {
-      "dot": "La dot",
-      "mairie": "Mairie",
-      "eglise-soiree": "Église et soirée"
-    },
     "notConfigured": "Supabase n'est pas configuré. Renseignez les variables d'environnement (voir le README)."
   },
   "scan": {
@@ -577,11 +529,6 @@
     "next": "Poursuivre",
     "end": "Fin du parcours",
     "backHome": "Revenir à l'accueil",
-    "player": {
-      "label": "Progression de lecture",
-      "scene": "CH {number}",
-      "remaining": "{time} restantes"
-    },
     "roles": {
       "story": {
         "kicker": "Récit",
@@ -614,6 +561,13 @@
       "album": "Les photos et souvenirs à parcourir",
       "infos": "Pratique, voyage, visa et traditions",
       "jeux": "Indices, quiz et qui des deux ?"
+    }
+  },
+  "wedding": {
+    "days": {
+      "dot": "La dot",
+      "mairie": "Mairie",
+      "eglise-soiree": "Église et soirée"
     }
   }
 }

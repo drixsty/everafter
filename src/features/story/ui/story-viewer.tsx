@@ -197,7 +197,7 @@ export function StoryViewer() {
             type="button"
             onClick={() => setIndex(prevIdx)}
             aria-label={t(`chapters.${chapterKeys[prevIdx]}.title`)}
-            className="group soft-shadow relative hidden h-[min(25dvh,184px)] cursor-pointer overflow-hidden rounded-[18px] bg-ecru sm:block lg:h-[min(27dvh,200px)]"
+            className="group soft-shadow relative hidden h-[min(25dvh,184px)] cursor-pointer overflow-hidden rounded-2xl bg-ecru sm:block lg:h-[min(27dvh,200px)]"
           >
             <Image
               src={chapterImage[chapterKeys[prevIdx]]}
@@ -215,7 +215,7 @@ export function StoryViewer() {
 
           <div
             key={`photo-${current}`}
-            className="card-shadow relative h-[min(36dvh,276px)] min-h-[210px] overflow-hidden rounded-[20px] bg-ink animate-unfold lg:h-[min(38dvh,296px)]"
+            className="card-shadow relative h-[min(36dvh,276px)] min-h-[210px] overflow-hidden rounded-[24px] bg-ink animate-unfold lg:h-[min(38dvh,296px)]"
           >
             <Image
               src={chapterImage[current]}
@@ -253,7 +253,7 @@ export function StoryViewer() {
             type="button"
             onClick={() => setIndex(nextIdx)}
             aria-label={t(`chapters.${chapterKeys[nextIdx]}.title`)}
-            className="group soft-shadow relative hidden h-[min(25dvh,184px)] cursor-pointer overflow-hidden rounded-[18px] bg-ecru sm:block lg:h-[min(27dvh,200px)]"
+            className="group soft-shadow relative hidden h-[min(25dvh,184px)] cursor-pointer overflow-hidden rounded-2xl bg-ecru sm:block lg:h-[min(27dvh,200px)]"
           >
             <Image
               src={chapterImage[chapterKeys[nextIdx]]}

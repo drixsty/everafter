@@ -180,8 +180,12 @@ export function ProgrammeViewer({ days }: { readonly days: readonly WeddingDay[]
         })}
       </nav>
 
-      {/* ─── Droite : éventail panoramique des 3 cartes (image à gauche, infos à droite) ─── */}
-      <div className="relative mx-auto flex h-[470px] w-full max-w-4xl items-center justify-center overflow-hidden sm:h-[312px] sm:overflow-visible">
+      {/* ─── Droite : éventail panoramique plein bord sur mobile (hors padding de page) ─── */}
+      <div
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        className="relative -mx-5 flex min-h-[480px] w-[calc(100%+2.5rem)] items-center justify-center overflow-x-clip py-3 sm:mx-auto sm:h-[312px] sm:min-h-0 sm:w-full sm:max-w-4xl sm:overflow-visible sm:py-0"
+      >
         {days.map((day, idx) => {
           const slot = slotOf(idx);
           const isActive = slot === 0;
@@ -205,32 +209,31 @@ export function ProgrammeViewer({ days }: { readonly days: readonly WeddingDay[]
               style={{
                 transform: fanTransform,
                 zIndex: isActive ? 20 : 10,
-                opacity: isActive ? 1 : 0.78,
               }}
               className={cn(
-                "absolute left-1/2 top-1/2 flex w-[min(82vw,300px)] flex-col overflow-hidden rounded-3xl bg-paper ring-1 ring-ink/8 transition-all duration-500 ease-soft sm:min-h-[280px] sm:w-[480px] sm:flex-row",
+                "absolute left-1/2 top-1/2 flex w-[min(74vw,290px)] flex-col overflow-hidden rounded-[24px] bg-paper ring-1 ring-ink/8 transition-all duration-500 ease-soft sm:min-h-[280px] sm:w-[480px] sm:flex-row",
                 isActive
-                  ? "shadow-[0_24px_56px_-18px_rgba(17,19,24,0.24)]"
-                  : "cursor-pointer shadow-[0_14px_32px_-16px_rgba(17,19,24,0.18)] hover:!opacity-95",
+                  ? "opacity-100 shadow-[0_24px_56px_-18px_rgba(17,19,24,0.24)]"
+                  : "cursor-pointer opacity-65 shadow-[0_14px_32px_-16px_rgba(17,19,24,0.18)] hover:opacity-95 sm:opacity-[0.78]",
               )}
             >
-              {/* Image à gauche (au-dessus sur très petit écran) */}
-              <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-ecru sm:aspect-auto sm:min-h-[280px] sm:w-44 sm:self-stretch">
+              {/* Image à gauche (bandeau compact au-dessus sur mobile) */}
+              <div className="relative aspect-[16/8.5] w-full shrink-0 overflow-hidden bg-ecru sm:aspect-auto sm:min-h-[280px] sm:w-44 sm:self-stretch">
                 <Image
                   src={dayImage[day.code]}
                   alt={title}
                   fill
                   priority={isActive}
-                  sizes="(max-width: 640px) 300px, 190px"
+                  sizes="(max-width: 640px) 340px, 190px"
                   className={cn(
-                    "object-cover object-center transition-all duration-500 ease-soft",
+                    "object-cover object-top transition-all duration-500 ease-soft",
                     !isActive && "grayscale-[20%]",
                   )}
                 />
               </div>
 
               {/* Contenu à droite */}
-              <div className="flex min-w-0 flex-1 flex-col gap-3 p-5 text-left">
+              <div className="flex min-w-0 flex-1 flex-col gap-2.5 p-4 text-left sm:gap-3 sm:p-5">
                 <div className="flex flex-col gap-0.5">
                   <h2 className="text-lg font-bold tracking-[-0.025em] text-ink sm:text-xl">
                     {title}
@@ -245,7 +248,7 @@ export function ProgrammeViewer({ days }: { readonly days: readonly WeddingDay[]
                 </p>
 
                 {/* Bandeau 3 colonnes façon fiche voyage (valeurs cobalt) */}
-                <dl className="grid grid-cols-3 gap-2 border-y border-line py-2.5">
+                <dl className="grid grid-cols-3 gap-2 border-y border-line py-2 sm:py-2.5">
                   <div className="flex flex-col gap-0.5">
                     <dt className="text-[10px] font-medium text-muted">
                       {tCommon("day", { number: day.id })}

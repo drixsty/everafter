@@ -18,7 +18,7 @@ const initialState: RsvpFormState = { status: "idle" };
 
 export function RsvpForm({ onClose }: { readonly onClose?: () => void } = {}) {
   const t = useTranslations("rsvp");
-  const tDays = useTranslations("admin.days");
+  const tDays = useTranslations("wedding.days");
   const locale = useLocale();
   const idPrefix = useId();
   const [state, formAction, pending] = useActionState(submitRsvpAction, initialState);

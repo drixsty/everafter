@@ -49,7 +49,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
 
         {!isSupabaseConfigured() ? <NotConfigured tone="dark" /> : null}
 
-        <div className="rounded-[28px] bg-paper p-6 text-ink shadow-[0_28px_70px_-24px_rgba(0,0,0,0.55)] ring-1 ring-white/10 sm:p-8">
+        <div className="rounded-[24px] bg-paper p-6 text-ink shadow-[0_28px_70px_-24px_rgba(0,0,0,0.55)] ring-1 ring-white/10 sm:p-8">
           <Suspense fallback={<LoginForm />}>
             <LoginWithNext searchParams={searchParams} />
           </Suspense>

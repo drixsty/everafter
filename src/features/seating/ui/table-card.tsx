@@ -32,8 +32,8 @@ export function TableCard({ table, seated }: TableCardProps) {
               key={index}
               className={
                 name
-                  ? "flex items-center gap-1.5 truncate rounded-xl bg-ink px-2.5 py-1.5 font-medium text-paper"
-                  : "flex items-center gap-1.5 rounded-xl bg-ecru/70 px-2.5 py-1.5 text-muted"
+                  ? "flex items-center gap-1.5 truncate rounded-2xl bg-ink px-2.5 py-1.5 font-medium text-paper"
+                  : "flex items-center gap-1.5 rounded-2xl bg-ecru/70 px-2.5 py-1.5 text-muted"
               }
             >
               <span className="font-mono text-[10px] opacity-65">{String(index + 1).padStart(2, "0")}</span>

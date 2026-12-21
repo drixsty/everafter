@@ -47,7 +47,7 @@ export function InvitationRow({ guest, dayId, dayLabel, seatLabel, needsSeat, in
             </a>
             <form action={revokeInvitationAction}>
               <input type="hidden" name="invitationId" value={invitation.id} />
-              <button className={buttonClasses("ghost", "min-h-10 px-4 text-xs text-terre hover:border-terre hover:bg-terre hover:text-paper sm:min-h-9")}>
+              <button className={buttonClasses("danger", "min-h-10 px-4 text-xs sm:min-h-9")}>
                 {t("revoke")}
               </button>
             </form>

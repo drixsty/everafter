@@ -19,6 +19,7 @@ interface InvitationsPageProps {
 
 async function InvitationsPageContent({ searchParams }: InvitationsPageProps) {
   const t = await getTranslations("admin");
+  const tDays = await getTranslations("wedding.days");
   const tInvitation = await getTranslations("invitation");
   const locale = await getLocale();
   const day = resolveDay((await searchParams).jour);
@@ -56,7 +57,7 @@ async function InvitationsPageContent({ searchParams }: InvitationsPageProps) {
                 key={guest.id}
                 guest={{ id: guest.id, name: fullName(guest), phone: guest.phone }}
                 dayId={day.id}
-                dayLabel={t(`days.${day.code}`)}
+                dayLabel={tDays(day.code)}
                 seatLabel={seatLabel(guest.id)}
                 needsSeat={day.hasSeating}
                 invitation={invitation ? { id: invitation.id, url: urlFor(invitation.token) } : null}

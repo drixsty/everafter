@@ -38,18 +38,9 @@
     "bonus": "To explore · {number}"
   },
   "home": {
-    "eyebrow": "Save the date · April 2027 · {city}",
-    "folderTab": "Folio · 05 items",
-    "folderTitle": "Open the invitation",
-    "folderMeta": "Story, schedule, album, info, RSVP",
     "openFolder": "Open folder",
     "closeFolder": "Close",
     "startJourney": "Start the journey",
-    "video": {
-      "label": "Save the date video",
-      "pause": "Pause the video",
-      "play": "Play the video"
-    },
     "countdown": {
       "label": "Until day 1",
       "dDay": "D-Day",
@@ -70,35 +61,6 @@
     "prev": "Previous",
     "next": "Next chapter",
     "note": "The couple's personal dates, locations and memories will be added before the final launch.",
-    "questions": {
-      "q1": {
-        "prompt": "Who do you think made the first move?",
-        "options": {
-          "a": "Her",
-          "b": "Him",
-          "c": "A bit of both"
-        },
-        "reply": "The true answer will be revealed by the couple at the reception!"
-      },
-      "q2": {
-        "prompt": "Which moment are you most excited for in Douala?",
-        "options": {
-          "a": "The dowry",
-          "b": "City hall",
-          "c": "Church and party"
-        },
-        "reply": "Each day has its own spirit — we cannot wait to share them with you."
-      },
-      "q3": {
-        "prompt": "Where will you be travelling from in April 2027?",
-        "options": {
-          "a": "Douala / Cameroon",
-          "b": "France / Europe",
-          "c": "Somewhere else"
-        },
-        "reply": "Wherever you come from, remember to confirm your attendance in the RSVP."
-      }
-    },
     "chapters": {
       "rencontre": {
         "short": "First met",
@@ -206,14 +168,6 @@
     "chapter": "04",
     "title": "Travel and stay",
     "lead": "Travelling from abroad? Start with your e-visa and yellow fever vaccine first.",
-    "checklist": {
-      "visa": "Apply for your e-visa online (passport valid 6 months, return ticket, proof of stay)",
-      "letter": "Request an invitation letter inside the RSVP form",
-      "vaccine": "Get the yellow fever vaccine (international certificate required)",
-      "malaria": "Check with a doctor about malaria prevention",
-      "flights": "Book flights to Douala airport",
-      "hotel": "Book your hotel"
-    },
     "sections": {
       "visa": {
         "title": "Visa",
@@ -399,7 +353,8 @@
           "title": "All the way",
           "story": "Thank you for reading all the way to the very last line."
         }
-      }
+      },
+      "shortTitle": "Clues"
     },
     "quiz": {
       "title": "Traditions quiz",
@@ -418,7 +373,8 @@
         "perfect": "Flawless. You're ready for Douala.",
         "good": "Lovely score. Visit Info → Traditions for the rest.",
         "low": "Head to Info → Traditions to discover all the answers."
-      }
+      },
+      "shortTitle": "Quiz"
     },
     "whoIsWho": {
       "title": "Who is most likely?",
@@ -443,7 +399,8 @@
         "criesFirst": "Who will shed the first tear?",
         "spendsMost": "Who shops the fastest?",
         "keepsCalm": "Who stays calm in any situation?"
-      }
+      },
+      "shortTitle": "Who?"
     }
   },
   "invitation": {
@@ -538,11 +495,6 @@
       "missingSeat": "Assign a seat first.",
       "message": "Hello {name}, here is your invitation ({day}): {url}"
     },
-    "days": {
-      "dot": "Dowry",
-      "mairie": "City hall",
-      "eglise-soiree": "Church and party"
-    },
     "notConfigured": "Supabase is not configured. Set the environment variables (see the README)."
   },
   "scan": {
@@ -577,11 +529,6 @@
     "next": "Continue",
     "end": "End of path",
     "backHome": "Back to home",
-    "player": {
-      "label": "Reading progress",
-      "scene": "CH {number}",
-      "remaining": "{time} left"
-    },
     "roles": {
       "story": {
         "kicker": "Story",
@@ -614,6 +561,13 @@
       "album": "Photos and memories to browse",
       "infos": "Practical info, travel, visa and traditions",
       "jeux": "Clues, quiz and who is most likely"
+    }
+  },
+  "wedding": {
+    "days": {
+      "dot": "Dowry",
+      "mairie": "City hall",
+      "eglise-soiree": "Church and party"
     }
   }
 }

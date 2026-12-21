@@ -15,7 +15,7 @@ export default async function ProgrammePage() {
     <Scene sceneKey="programme" hero={<SceneHero sceneKey="programme" title={t("title")} lead={t("lead")} />}>
       <ProgrammeViewer days={weddingDays} />
 
-      <aside className="soft-shadow flex items-center justify-between gap-4 rounded-[20px] bg-paper px-6 py-4 ring-1 ring-ink/6">
+      <aside className="soft-shadow flex items-center justify-between gap-4 rounded-[24px] bg-paper px-6 py-4 ring-1 ring-ink/6">
         <p className="text-xs text-zinc sm:text-sm">{t("rainNote")}</p>
         <HiddenClue id="programme" className="shrink-0" />
       </aside>

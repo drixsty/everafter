@@ -119,7 +119,7 @@ export function RoleCard({ role, order, open, onHoverScene }: RoleCardProps) {
           </div>
 
           {/* Cadre photo net et doux */}
-          <div className="relative aspect-[5/3.5] w-full overflow-hidden rounded-[16px] bg-ecru ring-1 ring-ink/5">
+          <div className="relative aspect-[5/3.5] w-full overflow-hidden rounded-2xl bg-ecru ring-1 ring-ink/5">
             <SceneBackdrop
               sceneKey={scene.key}
               className="object-top transition-transform duration-500 ease-soft group-hover:scale-[1.05]"
