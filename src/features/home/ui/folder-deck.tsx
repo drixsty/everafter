@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { useRef, useState, type PointerEvent } from "react";
 import { useTranslations } from "next-intl";
-import { city, couple, weddingStartsAt } from "@/config/wedding";
+import { city, couple, saveTheDate, weddingStartsAt } from "@/config/wedding";
 import { roles } from "@/features/journey/domain/roles";
-import { sceneOf, type SceneKey } from "@/features/journey/domain/scenes";
+import { type SceneKey } from "@/features/journey/domain/scenes";
 import { sceneImage } from "@/features/journey/ui/scene-color";
 import { SceneLink } from "@/features/journey/ui/scene-link";
 import { Countdown } from "@/features/wedding/ui/countdown";
@@ -20,6 +20,7 @@ import { RoleCard } from "./role-card";
  */
 export function FolderDeck() {
   const t = useTranslations("home");
+  const tCommon = useTranslations("common");
   const [open, setOpen] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
   const [hoveredScene, setHoveredScene] = useState<SceneKey | null>(null);
@@ -74,14 +75,34 @@ export function FolderDeck() {
 
   return (
     <div className="relative flex h-full w-full items-center justify-center">
-      <div aria-hidden className="pointer-events-none fixed inset-8 hidden rounded-[32px] border border-ndop/6 lg:block" />
+      {/* Vidéo save the date en fond continu, retournée de 90° car enregistrée en vertical (1080×1920) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 overflow-hidden bg-midnight"
+      >
+        <video
+          src={saveTheDate.src}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          className="absolute left-1/2 top-1/2 h-[100vw] w-[100dvh] max-w-none -translate-x-1/2 -translate-y-1/2 -rotate-90 object-cover"
+        />
+        <div
+          className={cn(
+            "absolute inset-0 transition-all duration-700 ease-soft",
+            open ? "bg-cream/38 backdrop-blur-[2px]" : "bg-midnight/18",
+          )}
+        />
+      </div>
 
       {/* Fond photo ambiant réactif au survol d'une carte sur desktop */}
       <div
         aria-hidden
         className={cn(
-          "pointer-events-none fixed inset-0 hidden transition-opacity duration-700 ease-soft lg:block",
-          open && ambientSrc ? "opacity-[0.14]" : "opacity-0",
+          "pointer-events-none absolute inset-0 hidden transition-opacity duration-700 ease-soft lg:block",
+          open && ambientSrc ? "opacity-[0.10]" : "opacity-0",
         )}
       >
         {ambientSrc ? (
@@ -108,21 +129,24 @@ export function FolderDeck() {
         >
           <span
             aria-hidden
-            className="absolute left-8 top-0 flex h-8 items-center rounded-t-xl bg-midnight px-5 font-serif text-sm tracking-[0.14em] text-champagne/90 lg:h-9"
+            className="absolute left-8 top-0 flex h-8 items-center rounded-t-xl bg-midnight/60 px-5 text-xs font-semibold tracking-[0.12em] text-paper/85 backdrop-blur-md transition-colors duration-500 ease-soft group-hover:bg-midnight lg:h-9"
           >
             {couple.initials}
           </span>
-          <span aria-hidden className="absolute inset-x-0 bottom-0 top-7 rounded-[26px] bg-midnight lg:top-8" />
+          <span
+            aria-hidden
+            className="absolute inset-x-0 bottom-0 top-7 rounded-[26px] bg-midnight/55 backdrop-blur-md transition-colors duration-500 ease-soft group-hover:bg-midnight lg:top-8"
+          />
 
-          <span aria-hidden className="pointer-events-none absolute inset-x-6 bottom-16 top-2 sm:inset-x-8">
-            <span className="absolute inset-x-8 bottom-0 top-4 -rotate-3 rounded-xl bg-ecru shadow-md transition-transform duration-500 ease-soft group-hover:-translate-y-6 group-hover:-rotate-6" />
+          <span aria-hidden className="pointer-events-none absolute inset-x-6 bottom-16 top-2 opacity-80 transition-opacity duration-500 group-hover:opacity-100 sm:inset-x-8">
+            <span className="absolute inset-x-8 bottom-0 top-4 -rotate-3 rounded-xl bg-ecru/90 shadow-md transition-transform duration-500 ease-soft group-hover:-translate-y-6 group-hover:-rotate-6" />
             <span className="absolute inset-x-6 bottom-0 top-1.5 rotate-2 overflow-hidden rounded-xl bg-paper shadow-md transition-transform duration-500 ease-soft group-hover:-translate-y-9 group-hover:rotate-5">
               <Image src="/media/cards/traditions.jpg" alt="" fill priority sizes="300px" className="object-cover object-top" />
             </span>
-            <span className="absolute inset-x-4 bottom-0 top-5 rounded-xl bg-paper shadow-sm transition-transform duration-500 ease-soft group-hover:-translate-y-4" />
+            <span className="absolute inset-x-4 bottom-0 top-5 rounded-xl bg-paper/90 shadow-sm transition-transform duration-500 ease-soft group-hover:-translate-y-4" />
           </span>
 
-          <span className="folio-shadow relative z-10 flex h-[212px] w-full flex-col items-center justify-center overflow-hidden rounded-[26px] bg-gradient-to-br from-cobalt via-ndop to-midnight text-champagne transition-transform duration-500 ease-soft group-hover:translate-y-1 sm:h-[248px] lg:h-[276px]">
+          <span className="folio-shadow relative z-10 flex h-[212px] w-full flex-col items-center justify-center overflow-hidden rounded-[26px] border border-white/15 bg-gradient-to-br from-cobalt/45 via-ndop/60 to-midnight/68 text-paper backdrop-blur-md transition-all duration-500 ease-soft group-hover:translate-y-1 group-hover:from-cobalt/88 group-hover:via-ndop/92 group-hover:to-midnight sm:h-[248px] lg:h-[276px]">
             <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.09]" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <pattern id="folio-ndop" width="44" height="44" patternUnits="userSpaceOnUse">
@@ -143,12 +167,12 @@ export function FolderDeck() {
               aria-hidden
               className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-gold/70 to-transparent"
             />
-            <span className="relative z-10 flex h-20 w-20 items-center justify-center rounded-full border border-champagne/40 bg-gradient-to-br from-[#cf8e6e] via-gold to-bronze text-midnight shadow-[0_12px_28px_rgba(0,0,0,0.38),inset_0_1px_1px_rgba(255,255,255,0.45)] transition-transform duration-500 ease-soft group-hover:scale-105 sm:h-24 sm:w-24 lg:h-28 lg:w-28">
-              <span className="font-serif text-xl font-semibold tracking-[0.1em] sm:text-2xl lg:text-3xl">
+            <span className="relative z-10 flex h-20 w-20 items-center justify-center rounded-full border border-white/25 bg-cobalt text-paper shadow-[0_12px_28px_rgba(39,85,230,0.42),inset_0_1px_1px_rgba(255,255,255,0.35)] transition-transform duration-500 ease-soft group-hover:scale-105 sm:h-24 sm:w-24 lg:h-28 lg:w-28">
+              <span className="text-xl font-bold tracking-[-0.02em] sm:text-2xl lg:text-3xl">
                 {couple.initials}
               </span>
             </span>
-            <span className="absolute bottom-5 flex items-center gap-1.5 font-serif text-sm tracking-[0.06em] text-champagne/85 transition-colors group-hover:text-champagne lg:bottom-6 lg:text-base">
+            <span className="absolute bottom-5 flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.12em] text-paper/85 transition-colors group-hover:text-paper lg:bottom-6">
               <span>{t("openFolder")}</span>
               <span aria-hidden className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
             </span>
@@ -156,88 +180,62 @@ export function FolderDeck() {
         </button>
       </div>
 
-      {/* ─── État 2 : timeline unifiée (prénoms + décompte JJ + connecteurs + 5 cartes) ─── */}
+      {/* ─── État 2 : header éditorial + fil tendu + 4 badges suspendus compacts ─── */}
       <div
         aria-hidden={!open}
         className={cn(
-          "absolute inset-0 z-20 flex h-dvh w-full flex-col items-center justify-between overflow-hidden px-0 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] transition-all duration-700 ease-soft md:justify-center md:px-6 md:py-5",
+          "absolute inset-0 z-20 flex h-dvh w-full flex-col items-center justify-between overflow-hidden px-0 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] transition-all duration-700 ease-soft md:px-8 md:py-5 lg:px-12 lg:py-6",
           open ? "pointer-events-auto opacity-100" : "pointer-events-none translate-y-5 opacity-0",
         )}
       >
+        {/* En-tête asymétrique : noms à gauche, décompte à droite */}
         <div
           className={cn(
-            "flex shrink-0 flex-col items-center gap-3 px-4 text-center transition-all duration-600 ease-soft md:w-full md:max-w-[1260px] md:px-0",
+            "flex w-full shrink-0 flex-col items-center gap-2.5 px-4 text-center transition-all duration-600 ease-soft md:max-w-[1120px] md:flex-row md:items-end md:justify-between md:px-0 md:text-left",
             open ? "translate-y-0 opacity-100 delay-75" : "translate-y-3 opacity-0",
           )}
         >
-          {/* En-tête éditorial des mariés */}
-          <div className="flex flex-col items-center gap-1.5">
-            <span className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.26em] text-muted sm:text-[10px]">
-              <span aria-hidden className="h-px w-6 bg-gold/60 sm:w-10" />
+          <div className="flex flex-col items-center gap-1 md:items-start">
+            <span className="inline-flex items-center gap-2 rounded-full bg-paper/85 px-3 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-zinc shadow-sm ring-1 ring-ink/8 backdrop-blur-md">
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-cobalt" />
               <span>{city} · 04.2027</span>
-              <span aria-hidden className="h-px w-6 bg-gold/60 sm:w-10" />
             </span>
 
-            <h1 className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-serif text-4xl font-normal tracking-[0.04em] text-ndop sm:gap-x-5 sm:text-5xl lg:text-6xl xl:text-[4.25rem]">
-              <span>{couple.first}</span>
-              <span aria-hidden className="relative flex h-9 w-9 items-center justify-center sm:h-11 sm:w-11 lg:h-12 lg:w-12">
-                <span className="absolute inset-0 rotate-45 rounded-[3px] border border-gold/55 bg-champagne/40" />
-                <span className="relative font-serif text-2xl italic font-light text-gold sm:text-3xl">&amp;</span>
+            <h1 className="title-display flex flex-wrap items-center justify-center gap-x-2 text-3xl leading-[0.98] sm:text-4xl md:justify-start lg:text-[3rem]">
+              <span className="text-ink drop-shadow-[0_1px_12px_rgba(255,255,255,0.75)]">{couple.first}</span>
+              <span className="text-cobalt drop-shadow-[0_1px_12px_rgba(255,255,255,0.75)]">
+                &amp; {couple.second}
               </span>
-              <span>{couple.second}</span>
             </h1>
           </div>
 
-          <Countdown target={weddingStartsAt} tone="light" />
+          <Countdown target={weddingStartsAt} tone="light" className="md:max-w-[372px] lg:max-w-[408px]" />
         </div>
 
-        {/* Connecteurs verticaux reliant la timeline aux 5 cartes de navigation (desktop) */}
-        <div className="flex w-full flex-col items-center gap-2.5 md:max-w-[1260px] md:gap-0">
-          <div aria-hidden className="hidden w-full grid-cols-5 gap-3 px-1 md:grid lg:gap-4">
-            {roles.map((role) => {
-              const scene = sceneOf(role.path[0]);
-              const active = hoveredScene === scene.key;
-              return (
-                <div key={role.id} className="flex flex-col items-center">
-                  <span
-                    className={cn(
-                      "h-4 w-[1.5px] transition-colors duration-300",
-                      active ? "bg-gold" : "bg-ndop/25",
-                    )}
-                  />
-                  <span
-                    className={cn(
-                      "flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] transition-all duration-300",
-                      active
-                        ? "bg-gold text-midnight shadow-sm"
-                        : "bg-paper text-muted ring-1 ring-line",
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        "h-1.5 w-1.5 rounded-full",
-                        active ? "bg-midnight" : "bg-ndop/50",
-                      )}
-                    />
-                    {String(scene.number).padStart(2, "0")}
-                  </span>
-                  <span
-                    className={cn(
-                      "h-3 w-[1.5px] transition-colors duration-300",
-                      active ? "bg-gold" : "bg-ndop/25",
-                    )}
-                  />
-                </div>
-              );
-            })}
-          </div>
+        {/* Fil tendu courbe dégradé + 4 cartes badges alignées exactement sur la courbe (desktop) */}
+        <div className="relative flex w-full shrink-0 flex-col items-center justify-center md:max-w-[1120px]">
+          <svg
+            aria-hidden
+            viewBox="0 0 1200 32"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute -inset-x-6 top-0 hidden h-8 w-[calc(100%+3rem)] md:block"
+          >
+            <defs>
+              <linearGradient id="home-wire-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#111318" stopOpacity="0" />
+                <stop offset="10%" stopColor="#111318" stopOpacity="0.28" />
+                <stop offset="90%" stopColor="#111318" stopOpacity="0.28" />
+                <stop offset="100%" stopColor="#111318" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path d="M0 4 Q600 32 1200 4" fill="none" stroke="url(#home-wire-gradient)" strokeWidth="1.35" />
+          </svg>
 
-          {/* Cartes menu : carrousel snap mobile / grille 5 colonnes alignée sous la timeline desktop */}
           <div
             ref={scrollerRef}
             onScroll={handleScroll}
             onPointerLeave={() => setHoveredScene(null)}
-            className="group/deck no-scrollbar flex w-full snap-x snap-mandatory gap-4 overflow-x-auto px-[14vw] py-2 sm:px-[24vw] md:grid md:grid-cols-5 md:gap-3 md:overflow-visible md:px-1 md:py-0 lg:gap-4"
+            className="group/deck no-scrollbar flex w-full snap-x snap-mandatory items-start gap-4 overflow-x-auto px-[13vw] py-2 sm:px-[27vw] md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-2 md:pb-2 md:pt-[6px] lg:gap-7"
           >
             {roles.map((role, index) => (
               <RoleCard
@@ -252,7 +250,7 @@ export function FolderDeck() {
           </div>
 
           {/* Indicateurs de pagination mobile */}
-          <div className="flex items-center gap-1.5 md:hidden" role="tablist" aria-label={t("openFolder")}>
+          <div className="mt-2 flex items-center gap-1.5 md:hidden" role="tablist" aria-label={t("openFolder")}>
             {roles.map((role, index) => (
               <button
                 key={role.id}
@@ -264,16 +262,17 @@ export function FolderDeck() {
                 onClick={() => scrollToSlide(index)}
                 className={cn(
                   "h-1.5 rounded-full transition-all duration-300",
-                  activeSlide === index ? "w-6 bg-ndop" : "w-1.5 bg-ndop/25",
+                  activeSlide === index ? "w-6 bg-cobalt" : "w-1.5 bg-ink/25",
                 )}
               />
             ))}
           </div>
         </div>
 
+        {/* Actions basses minimalistes (toujours entièrement visibles dans le viewport) */}
         <div
           className={cn(
-            "flex w-full max-w-xs shrink-0 items-center justify-center gap-3 px-4 transition-all duration-600 ease-soft md:mt-5 md:w-auto md:max-w-none",
+            "flex w-full max-w-md shrink-0 flex-wrap items-center justify-center gap-2.5 px-4 transition-all duration-600 ease-soft md:w-full md:max-w-[1120px] md:justify-between md:px-0",
             open ? "translate-y-0 opacity-100 delay-200" : "translate-y-2 opacity-0",
           )}
         >
@@ -284,18 +283,30 @@ export function FolderDeck() {
               setHoveredScene(null);
               setOpen(false);
             }}
-            className="inline-flex min-h-10 items-center rounded-full bg-paper px-5 text-xs font-medium text-zinc shadow-sm ring-1 ring-ink/10 transition-colors hover:text-ndop hover:ring-ndop/30 active:scale-[0.98]"
+            className="inline-flex min-h-9 cursor-pointer items-center rounded-full bg-paper/90 px-5 text-xs font-medium text-zinc shadow-sm ring-1 ring-ink/10 backdrop-blur-md transition-colors hover:bg-paper hover:text-ink"
           >
             {t("closeFolder")}
           </button>
-          <SceneLink
-            href="/histoire"
-            tabIndex={open ? 0 : -1}
-            className="group inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full bg-ndop px-7 text-xs font-medium text-paper shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-cobalt active:scale-[0.98] md:flex-initial"
-          >
-            <span>{t("startJourney")}</span>
-            <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-1">→</span>
-          </SceneLink>
+
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <SceneLink
+              href="/histoire"
+              tabIndex={open ? 0 : -1}
+              className="group inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-paper/92 px-5 text-xs font-medium text-ink shadow-sm ring-1 ring-ink/10 backdrop-blur-md transition-colors hover:bg-paper"
+            >
+              <span>{t("startJourney")}</span>
+              <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+            </SceneLink>
+            <SceneLink
+              href="/rsvp"
+              tabIndex={open ? 0 : -1}
+              className="group inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-cobalt px-6 text-xs font-semibold text-paper shadow-[0_10px_28px_-8px_rgba(39,85,230,0.65)] transition-colors hover:bg-ink active:scale-[0.98]"
+            >
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-paper/90" />
+              <span>{tCommon("confirmPresence")}</span>
+              <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+            </SceneLink>
+          </div>
         </div>
       </div>
     </div>

@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { couple } from "@/config/wedding";
+import { SceneLink } from "@/features/journey/ui/scene-link";
 import { cn } from "@/shared/lib/cn";
+import { clearWhoAnswers, loadGameAnswers, saveWhoAnswers } from "../../infrastructure/local-game-storage";
 import {
   answerWho,
   buildWhoSummary,
@@ -26,7 +28,19 @@ export function WhoIsWhoGame() {
   const total = whoPromptIds.length;
   const currentId = whoPromptIds[state.index];
   const currentAnswer = state.answers[currentId];
-  const progressPct = ((state.finished ? total : state.index) / total) * 100;
+
+  useEffect(() => {
+    const saved = loadGameAnswers()?.whoIsWho;
+    if (!saved) return;
+    const answeredCount = whoPromptIds.filter((id) => saved[id] !== undefined).length;
+    if (answeredCount === 0) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setState({
+      answers: saved,
+      index: answeredCount >= total ? total - 1 : answeredCount,
+      finished: answeredCount >= total,
+    });
+  }, [total]);
 
   const choiceLabel = (choice: WhoChoice): string => {
     if (choice === "first") return couple.first;
@@ -63,35 +77,36 @@ export function WhoIsWhoGame() {
 
   const handleRestart = () => {
     setCopied(false);
+    clearWhoAnswers();
     setState(createWhoState());
   };
 
+  const handlePick = (choice: WhoChoice) => {
+    setState((prev) => {
+      const next = answerWho(prev, currentId, choice);
+      saveWhoAnswers(next.answers);
+      return next;
+    });
+  };
+
   const header = (
-    <div className="flex flex-col gap-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-muted sm:text-sm">{t("lead")}</p>
-        <div className="flex shrink-0 items-center gap-3">
-          {!state.finished ? (
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-              {t("progress", { current: state.index + 1, total })}
-            </span>
-          ) : null}
-          {!state.finished && state.index > 0 ? (
-            <button
-              type="button"
-              onClick={() => setState((prev) => previousWho(prev))}
-              className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted underline underline-offset-4 hover:text-ndop"
-            >
-              ← {t("prev")}
-            </button>
-          ) : null}
-        </div>
-      </div>
-      <div className="h-[2px] w-full overflow-hidden bg-line">
-        <div
-          className="h-full bg-ndop transition-all duration-300 ease-soft"
-          style={{ width: `${progressPct}%` }}
-        />
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <p className="text-xs text-muted sm:text-sm">{t("lead")}</p>
+      <div className="flex shrink-0 items-center gap-3">
+        {!state.finished ? (
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            {t("progress", { current: state.index + 1, total })}
+          </span>
+        ) : null}
+        {!state.finished && state.index > 0 ? (
+          <button
+            type="button"
+            onClick={() => setState((prev) => previousWho(prev))}
+            className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted underline underline-offset-4 hover:text-ndop"
+          >
+            ← {t("prev")}
+          </button>
+        ) : null}
       </div>
     </div>
   );
@@ -109,11 +124,12 @@ export function WhoIsWhoGame() {
             <p className="max-w-md text-xs text-zinc sm:text-sm">
               {t("resultNote", { first: couple.first, second: couple.second })}
             </p>
+            <p className="mt-1 text-[11px] font-medium text-cobalt">{t("savedHint")}</p>
           </div>
 
           <div className="mx-auto flex w-full max-w-xl flex-col gap-2">
-            <div className="flex h-[3px] w-full overflow-hidden bg-line">
-              <span className="h-full bg-ndop transition-all" style={{ width: pct(counts.first) }} />
+            <div className="flex h-[4px] w-full overflow-hidden rounded-full bg-line">
+              <span className="h-full bg-cobalt transition-all" style={{ width: pct(counts.first) }} />
               <span className="h-full bg-gold transition-all" style={{ width: pct(counts.both) }} />
               <span className="h-full bg-sage transition-all" style={{ width: pct(counts.second) }} />
             </div>
@@ -140,17 +156,25 @@ export function WhoIsWhoGame() {
           </dl>
 
           <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <SceneLink
+              href="/rsvp"
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-cobalt px-6 text-xs font-semibold text-paper shadow-[0_8px_20px_-6px_rgba(39,85,230,0.45)] transition-colors hover:bg-ink"
+            >
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-paper/90" />
+              <span>{t("saveToRsvp")}</span>
+              <span aria-hidden>→</span>
+            </SceneLink>
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex min-h-9 items-center justify-center rounded-md bg-ndop px-5 text-xs font-medium text-paper transition-colors hover:bg-cobalt"
+              className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full bg-ink px-5 text-xs font-medium text-paper transition-colors hover:bg-cobalt"
             >
               {copied ? t("copied") : t("copy")}
             </button>
             <button
               type="button"
               onClick={handleRestart}
-              className="inline-flex min-h-9 items-center justify-center rounded-md border border-line bg-paper px-5 text-xs font-medium text-ink transition-colors hover:border-ndop hover:bg-cream/50"
+              className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full bg-paper px-5 text-xs font-medium text-ink ring-1 ring-ink/12 transition-colors hover:bg-ecru"
             >
               {t("restart")}
             </button>
@@ -175,13 +199,13 @@ export function WhoIsWhoGame() {
               <button
                 key={choice}
                 type="button"
-                onClick={() => setState((prev) => answerWho(prev, currentId, choice))}
+                onClick={() => handlePick(choice)}
                 aria-pressed={selected}
                 className={cn(
-                  "flex min-h-11 cursor-pointer items-center justify-center rounded-md border px-3 text-sm font-medium transition-colors",
+                  "flex min-h-12 cursor-pointer items-center justify-center rounded-full border px-4 text-sm font-medium transition-colors",
                   selected
-                    ? "border-ndop bg-ndop text-paper"
-                    : "border-line bg-paper text-ink hover:border-ndop hover:bg-cream/50",
+                    ? "border-cobalt bg-cobalt text-paper"
+                    : "border-line bg-paper text-ink hover:border-cobalt hover:bg-ndop-soft/35",
                 )}
               >
                 {choiceLabel(choice)}

@@ -17,7 +17,7 @@ describe("parcours", () => {
 
   it("propose la scène suivante du profil, puis la fin du parcours", () => {
     expect(nextScene("histoire", "story")).toBe("programme");
-    expect(nextScene("rsvp", "story")).toBeNull();
+    expect(nextScene("jeux", "story")).toBeNull();
     expect(nextScene("histoire", null)).toBe("programme");
   });
 });

@@ -146,25 +146,33 @@
       "guests": "Invités"
     },
     "upload": {
-      "cta": "Déposer une photo",
+      "cta": "Déposer des photos",
       "close": "Fermer",
-      "title": "Partager une photo",
-      "hint": "Elle sera visible dans la galerie dès validation par les administrateurs.",
-      "pickFile": "Choisir une image (JPEG, PNG ou WebP)",
-      "formats": "Max. 5 Mo",
-      "photoTitle": "Légende (facultatif)",
+      "eyebrow": "Galerie participative",
+      "title": "Partager des photos",
+      "hint": "Vos images apparaîtront dans l'album dès validation par les mariés.",
+      "pickFile": "Cliquez ou glissez vos photos ici",
+      "addMore": "Ajouter d'autres photos",
+      "selectedCount": "{count} sélectionnée(s)",
+      "remove": "Retirer la photo",
+      "formats": "JPEG, PNG ou WebP · Max. 5 Mo / photo · 10 max.",
+      "photoTitle": "Légende commune (facultatif)",
       "author": "Votre nom (facultatif)",
-      "category": "Catégorie",
-      "submit": "Envoyer la photo",
+      "category": "Dossier de destination",
+      "submit": "Envoyer",
+      "submitCount": "Envoyer ({count})",
       "sending": "Envoi…",
-      "successTitle": "Photo déposée.",
-      "successBody": "Merci. Votre image sera visible dans la galerie après validation.",
+      "uploadMore": "Déposer d'autres",
+      "successTitle": "{count} photo(s) déposée(s).",
+      "successBody": "Merci. Elles seront visibles dans la galerie après validation.",
+      "partialWarning": "{failed} fichier(s) n'ont pas pu être envoyés (format ou taille).",
       "errors": {
-        "required": "Veuillez sélectionner une image.",
+        "required": "Veuillez sélectionner au moins une image.",
         "invalidType": "Format non supporté (JPEG, PNG ou WebP uniquement).",
         "tooLarge": "Le fichier dépasse la limite de 5 Mo.",
+        "tooMany": "Maximum 10 photos par envoi.",
         "unavailable": "Le dépôt sera disponible dès que Supabase sera configuré.",
-        "server": "Impossible d'envoyer la photo. Réessayez dans un instant."
+        "server": "Impossible d'envoyer les photos. Réessayez dans un instant."
       }
     }
   },
@@ -308,13 +316,26 @@
       "days": "À quelles journées serez-vous présent(e) ?",
       "visaLetter": "J'ai besoin d'une lettre d'invitation pour mon visa",
       "dietary": "Allergies ou préférences alimentaires",
-      "message": "Un mot pour les mariés (facultatif)"
+      "message": "Un mot pour les mariés (facultatif)",
+      "includeGames": "Joindre mes réponses aux jeux"
+    },
+    "gamesSummary": {
+      "quiz": "Quiz : {score}/{total}",
+      "whoIsWho": "Qui des deux ? : {count}/{total}"
     },
     "submit": "Envoyer ma réponse",
     "sending": "Envoi en cours…",
     "success": {
+      "badge": "Demande enregistrée",
       "title": "Merci beaucoup.",
-      "body": "Votre réponse est bien enregistrée. Vous recevrez votre invitation par WhatsApp ou par e-mail après validation."
+      "titleNamed": "Merci {name}.",
+      "body": "Votre réponse est bien enregistrée. Vous recevrez votre invitation nominative par WhatsApp ou par e-mail après validation.",
+      "guest": "Invité",
+      "partySize": "Personnes",
+      "people": "{count, plural, one {# personne} other {# personnes}}",
+      "phone": "WhatsApp",
+      "days": "Journées choisies",
+      "visa": "Lettre visa demandée"
     },
     "errors": {
       "required": "Merci de renseigner ce champ.",
@@ -390,6 +411,8 @@
       "finish": "Voir mon score",
       "score": "{score}/{total}",
       "restart": "Rejouer",
+      "saveToRsvp": "Joindre au RSVP",
+      "savedHint": "Score prêt à être joint à votre RSVP.",
       "correct": "Bonne réponse.",
       "wrong": "Pas tout à fait.",
       "progress": "Question {current}/{total}",
@@ -409,6 +432,8 @@
       "resultNote": "Les vraies réponses de {first} et {second} seront dévoilées en direct à Douala.",
       "copy": "Copier mon pronostic",
       "copied": "Pronostic copié",
+      "saveToRsvp": "Joindre au RSVP",
+      "savedHint": "Réponses sauvegardées pour votre RSVP.",
       "restart": "Recommencer",
       "shareHeading": "Mon pronostic — {first} et {second}",
       "prompts": {
@@ -489,7 +514,10 @@
         "declined": "Déclinée"
       },
       "visa": "Lettre visa",
-      "filter": "Filtrer"
+      "filter": "Filtrer",
+      "games": "Réponses aux jeux",
+      "quizScore": "Quiz {score}/{total}",
+      "whoIsWhoCount": "Qui des deux ? ({count})"
     },
     "seating": {
       "addTable": "Ajouter une table",
@@ -513,9 +541,9 @@
       "message": "Bonjour {name}, voici votre invitation pour le {day} : {url}"
     },
     "days": {
-      "dot": "Jour 1 · La dot",
-      "mairie": "Jour 2 · Mairie",
-      "eglise-soiree": "Jour 3 · Église et soirée"
+      "dot": "La dot",
+      "mairie": "Mairie",
+      "eglise-soiree": "Église et soirée"
     },
     "notConfigured": "Supabase n'est pas configuré. Renseignez les variables d'environnement (voir le README)."
   },

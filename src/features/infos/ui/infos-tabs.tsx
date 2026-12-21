@@ -4,9 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { HiddenClue } from "@/features/clues/ui/hidden-clue";
 import { NdopBand } from "@/features/studio/ui/ndop-band";
-import { TravelChecklist } from "@/features/voyage/ui/travel-checklist";
 import { cn } from "@/shared/lib/cn";
-import { MonoLabel } from "@/shared/ui/mono-label";
 
 const tabIds = ["pratique", "voyage", "traditions"] as const;
 type TabId = (typeof tabIds)[number];
@@ -21,12 +19,13 @@ const readHash = (): TabId => {
   return tabIds.includes(hash as TabId) ? (hash as TabId) : "pratique";
 };
 
-/** Feuillet Infos compact et unifié avec Programme et Jeux (3 onglets en ligne). */
+/** Page Infos : sélecteur en pilules centré + contenu ouvert directement sur le fond (sans timeline ni cadre englobant). */
 export function InfosTabs() {
   const tInfos = useTranslations("infos");
   const tVoyage = useTranslations("voyage");
   const tTrad = useTranslations("traditions");
   const [tab, setTab] = useState<TabId>("pratique");
+  const [openFaq, setOpenFaq] = useState<(typeof faqKeys)[number] | null>(null);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -42,56 +41,62 @@ export function InfosTabs() {
   };
 
   return (
-    <div className="soft-shadow w-full overflow-hidden rounded-2xl bg-paper ring-1 ring-ink/6">
-      <div
-        role="tablist"
-        aria-label={tInfos("title")}
-        className="grid grid-cols-3 divide-x divide-line border-b border-line bg-cream/45"
-      >
-        {tabIds.map((id, idx) => {
-          const active = tab === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => select(id)}
-              className={cn(
-                "relative flex cursor-pointer items-center justify-center gap-2 px-3 py-3.5 text-center transition-colors sm:px-5 sm:py-4",
-                active ? "bg-paper text-ndop" : "text-muted hover:bg-paper/65 hover:text-ink",
-              )}
-            >
-              {active ? (
-                <span aria-hidden className="absolute inset-x-0 bottom-0 h-[2.5px] bg-ndop" />
-              ) : null}
-              <span
+    <div className="flex w-full flex-col gap-7">
+      {/* ─── Sélecteur en pilules centré (mobile & desktop) ─── */}
+      <div className="flex justify-center">
+        <div
+          role="tablist"
+          aria-label={tInfos("title")}
+          className="no-scrollbar inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full bg-ecru p-1 ring-1 ring-ink/6"
+        >
+          {tabIds.map((id) => {
+            const active = tab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => select(id)}
                 className={cn(
-                  "hidden font-mono text-[10px] uppercase tracking-[0.12em] sm:inline",
-                  active ? "text-gold" : "text-muted/70",
+                  "inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-xs font-medium transition-all duration-200 sm:px-5 sm:text-sm",
+                  active
+                    ? "bg-paper text-ink shadow-sm"
+                    : "text-zinc hover:text-ink",
                 )}
               >
-                0{idx + 1}
-              </span>
-              <span className="truncate font-serif text-base font-medium sm:text-lg">
-                {tInfos(`tabs.${id}`)}
-              </span>
-            </button>
-          );
-        })}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "h-1.5 w-1.5 rounded-full transition-colors",
+                    active ? "bg-cobalt" : "bg-transparent",
+                  )}
+                />
+                <span>{tInfos(`tabs.${id}`)}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <div key={tab} role="tabpanel" className="p-6 animate-rise sm:p-8">
+      {/* ─── Contenu ouvert directement sur le fond ─── */}
+      <div key={tab} role="tabpanel" className="min-w-0 animate-rise">
         {tab === "pratique" ? (
-          <div className="grid gap-6 md:grid-cols-[1fr_1.4fr] md:items-start">
-            <div className="flex flex-col gap-5">
+          <div className="grid gap-8 md:grid-cols-[1fr_1.35fr] md:items-start">
+            <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-1.5 border-b border-line pb-5">
-                <span className="label-mono text-gold">{tInfos("gifts.title")}</span>
+                <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-bronze">
+                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-gold" />
+                  <span>{tInfos("gifts.title")}</span>
+                </span>
                 <p className="text-sm leading-relaxed text-zinc">{tInfos("gifts.body")}</p>
               </div>
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="label-mono text-ndop">{tInfos("contactTitle")}</span>
+                  <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink">
+                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-cobalt" />
+                    <span>{tInfos("contactTitle")}</span>
+                  </span>
                   <HiddenClue id="infos" />
                 </div>
                 <p className="text-sm leading-relaxed text-zinc">{tInfos("contactBody")}</p>
@@ -99,17 +104,54 @@ export function InfosTabs() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <span className="label-mono pb-1">{tInfos("faqTitle")}</span>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">
+                {tInfos("faqTitle")}
+              </span>
               <div className="divide-y divide-line border-y border-line">
-                {faqKeys.map((key) => (
-                  <details key={key} className="group py-3">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-ink">
-                      <span>{tInfos(`faq.${key}.q`)}</span>
-                      <span className="font-mono text-xs text-muted transition-transform group-open:rotate-45">+</span>
-                    </summary>
-                    <p className="pt-2 text-xs leading-relaxed text-zinc sm:text-sm">{tInfos(`faq.${key}.a`)}</p>
-                  </details>
-                ))}
+                {faqKeys.map((key) => {
+                  const isOpen = openFaq === key;
+                  const panelId = `faq-panel-${key}`;
+                  return (
+                    <div key={key} className="py-1">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => setOpenFaq((curr) => (curr === key ? null : key))}
+                        className="flex w-full cursor-pointer items-center justify-between gap-4 py-2.5 text-left text-sm font-semibold text-ink transition-colors hover:text-cobalt"
+                      >
+                        <span>{tInfos(`faq.${key}.q`)}</span>
+                        <span
+                          aria-hidden
+                          className={cn(
+                            "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-medium transition-all duration-300 ease-soft",
+                            isOpen
+                              ? "rotate-45 bg-ink text-paper"
+                              : "bg-ecru text-ink",
+                          )}
+                        >
+                          +
+                        </span>
+                      </button>
+
+                      <div
+                        id={panelId}
+                        role="region"
+                        aria-hidden={!isOpen}
+                        className={cn(
+                          "grid transition-[grid-template-rows,opacity] duration-300 ease-soft",
+                          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                        )}
+                      >
+                        <div className="overflow-hidden">
+                          <p className="pb-3 pt-0.5 text-sm leading-relaxed text-zinc">
+                            {tInfos(`faq.${key}.a`)}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -117,25 +159,22 @@ export function InfosTabs() {
 
         {tab === "voyage" ? (
           <div className="flex flex-col gap-6">
-            <div className="grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:items-start">
-              <TravelChecklist />
-              <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
-                {voyageKeys.map((key) => (
-                  <article key={key} className="flex flex-col gap-1 border-b border-line pb-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-serif text-xl font-medium text-ndop">
-                        {tVoyage(`sections.${key}.title`)}
-                      </h3>
-                      {key === "money" ? <HiddenClue id="voyage" /> : null}
-                    </div>
-                    <p className="text-xs leading-relaxed text-zinc">{tVoyage(`sections.${key}.body`)}</p>
-                  </article>
-                ))}
-              </div>
+            <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+              {voyageKeys.map((key) => (
+                <article key={key} className="flex flex-col gap-1 border-b border-line pb-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-base font-semibold tracking-[-0.02em] text-ink">
+                      {tVoyage(`sections.${key}.title`)}
+                    </h3>
+                    {key === "money" ? <HiddenClue id="voyage" /> : null}
+                  </div>
+                  <p className="text-xs leading-relaxed text-zinc sm:text-[13px]">
+                    {tVoyage(`sections.${key}.body`)}
+                  </p>
+                </article>
+              ))}
             </div>
-            <MonoLabel as="p" className="text-center">
-              {tVoyage("officialSource")}
-            </MonoLabel>
+            <p className="text-center text-xs text-muted">{tVoyage("officialSource")}</p>
           </div>
         ) : null}
 
@@ -145,10 +184,12 @@ export function InfosTabs() {
             <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
               {traditionKeys.map((key) => (
                 <article key={key} className="flex flex-col gap-1.5 border-b border-line pb-4">
-                  <h3 className="font-serif text-2xl font-medium text-ndop">
+                  <h3 className="text-lg font-semibold tracking-[-0.02em] text-ink">
                     {tTrad(`sections.${key}.title`)}
                   </h3>
-                  <p className="text-sm leading-relaxed text-zinc">{tTrad(`sections.${key}.body`)}</p>
+                  <p className="text-sm leading-relaxed text-zinc">
+                    {tTrad(`sections.${key}.body`)}
+                  </p>
                 </article>
               ))}
             </div>

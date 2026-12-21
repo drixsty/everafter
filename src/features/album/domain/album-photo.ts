@@ -5,6 +5,7 @@ export type AlbumCategory = (typeof albumCategories)[number];
 export type AlbumSource = "guest" | "admin";
 
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+export const MAX_BATCH_PHOTOS = 10;
 export const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 
 export interface PublicAlbumPhoto {

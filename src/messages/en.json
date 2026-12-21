@@ -146,25 +146,33 @@
       "guests": "Guests"
     },
     "upload": {
-      "cta": "Upload a photo",
+      "cta": "Upload photos",
       "close": "Close",
-      "title": "Share a photo",
-      "hint": "It will appear in the gallery once approved by the administrators.",
-      "pickFile": "Choose an image (JPEG, PNG or WebP)",
-      "formats": "Max. 5 MB",
-      "photoTitle": "Caption (optional)",
+      "eyebrow": "Shared gallery",
+      "title": "Share photos",
+      "hint": "Your images will appear in the album once approved by the couple.",
+      "pickFile": "Click or drag photos here",
+      "addMore": "Add more photos",
+      "selectedCount": "{count} selected",
+      "remove": "Remove photo",
+      "formats": "JPEG, PNG or WebP · Max. 5 MB / photo · Up to 10",
+      "photoTitle": "Shared caption (optional)",
       "author": "Your name (optional)",
-      "category": "Category",
-      "submit": "Submit photo",
+      "category": "Destination folder",
+      "submit": "Upload",
+      "submitCount": "Upload ({count})",
       "sending": "Uploading…",
-      "successTitle": "Photo uploaded.",
-      "successBody": "Thank you. Your photo will be visible in the gallery once approved.",
+      "uploadMore": "Upload more",
+      "successTitle": "{count} photo(s) uploaded.",
+      "successBody": "Thank you. They will be visible in the gallery once approved.",
+      "partialWarning": "{failed} file(s) could not be uploaded (format or size).",
       "errors": {
-        "required": "Please select an image.",
+        "required": "Please select at least one image.",
         "invalidType": "Unsupported format (JPEG, PNG or WebP only).",
         "tooLarge": "File exceeds the 5 MB limit.",
+        "tooMany": "Maximum 10 photos per upload.",
         "unavailable": "Uploads will be available once Supabase is configured.",
-        "server": "Could not upload the photo. Please try again shortly."
+        "server": "Could not upload the photos. Please try again shortly."
       }
     }
   },
@@ -308,13 +316,26 @@
       "days": "Which days will you attend?",
       "visaLetter": "I need an invitation letter for my visa",
       "dietary": "Allergies or dietary preferences",
-      "message": "A note for the couple (optional)"
+      "message": "A note for the couple (optional)",
+      "includeGames": "Attach my game answers"
+    },
+    "gamesSummary": {
+      "quiz": "Quiz: {score}/{total}",
+      "whoIsWho": "Who is most likely?: {count}/{total}"
     },
     "submit": "Send my reply",
     "sending": "Sending…",
     "success": {
+      "badge": "Request received",
       "title": "Thank you so much.",
-      "body": "Your reply is safely saved. Your invitation will arrive by WhatsApp or email once approved."
+      "titleNamed": "Thank you, {name}.",
+      "body": "Your reply is safely saved. Your personal invitation will arrive by WhatsApp or email once approved.",
+      "guest": "Guest",
+      "partySize": "Guests",
+      "people": "{count, plural, one {# guest} other {# guests}}",
+      "phone": "WhatsApp",
+      "days": "Selected days",
+      "visa": "Visa letter requested"
     },
     "errors": {
       "required": "Please fill in this field.",
@@ -390,6 +411,8 @@
       "finish": "See my score",
       "score": "{score}/{total}",
       "restart": "Play again",
+      "saveToRsvp": "Attach to RSVP",
+      "savedHint": "Score ready to be attached to your RSVP.",
       "correct": "Spot on.",
       "wrong": "Not quite.",
       "progress": "Question {current}/{total}",
@@ -409,6 +432,8 @@
       "resultNote": "{first} and {second}'s true answers will be revealed live in Douala.",
       "copy": "Copy my picks",
       "copied": "Picks copied",
+      "saveToRsvp": "Attach to RSVP",
+      "savedHint": "Answers saved for your RSVP.",
       "restart": "Start over",
       "shareHeading": "My picks — {first} & {second}",
       "prompts": {
@@ -489,7 +514,10 @@
         "declined": "Declined"
       },
       "visa": "Visa letter",
-      "filter": "Filter"
+      "filter": "Filter",
+      "games": "Game answers",
+      "quizScore": "Quiz {score}/{total}",
+      "whoIsWhoCount": "Who is most likely? ({count})"
     },
     "seating": {
       "addTable": "Add a table",
@@ -513,9 +541,9 @@
       "message": "Hello {name}, here is your invitation for {day}: {url}"
     },
     "days": {
-      "dot": "Day 1 · Dowry",
-      "mairie": "Day 2 · City hall",
-      "eglise-soiree": "Day 3 · Church and party"
+      "dot": "Dowry",
+      "mairie": "City hall",
+      "eglise-soiree": "Church and party"
     },
     "notConfigured": "Supabase is not configured. Set the environment variables (see the README)."
   },

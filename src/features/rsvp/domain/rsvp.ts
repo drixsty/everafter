@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { gameAnswersSchema } from "@/features/games/domain/game-answers";
 
 /** Codes d'erreur = clés de traduction sous rsvp.errors. */
 export type RsvpErrorCode = "required" | "email" | "phone" | "days" | "partySize";
@@ -19,6 +20,7 @@ export const rsvpSchema = z.object({
   dietary: z.string().trim().max(300).optional(),
   message: z.string().trim().max(1000).optional(),
   locale: z.enum(["fr", "en"]),
+  gameAnswers: gameAnswersSchema.nullable().optional(),
 });
 
 export type RsvpInput = z.infer<typeof rsvpSchema>;

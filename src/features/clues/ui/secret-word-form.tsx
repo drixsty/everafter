@@ -19,12 +19,12 @@ export function SecretWordForm() {
 
   if (verdict === "right") {
     return (
-      <div className="flex flex-col gap-3 rounded-xl bg-ndop p-6 text-paper animate-rise">
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne/90">
+      <div className="flex flex-col gap-3 rounded-2xl bg-cobalt p-6 text-paper animate-rise">
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/80">
           {t("secretRight")}
         </span>
         <Ligne tone="snow" className="opacity-30" />
-        <p className="font-serif text-2xl italic text-champagne sm:text-3xl">{t("reward")}</p>
+        <p className="title-display text-2xl text-paper sm:text-3xl">{t("reward")}</p>
       </div>
     );
   }
@@ -41,11 +41,11 @@ export function SecretWordForm() {
           onChange={(event) => setAttempt(event.target.value)}
           placeholder={t("secretPlaceholder")}
           autoComplete="off"
-          className="min-h-10 flex-1 rounded-md border border-line bg-paper px-3.5 font-mono text-sm uppercase tracking-[0.18em] text-ink outline-none transition-colors hover:border-ink/35 focus:border-ink"
+          className="min-h-11 flex-1 rounded-xl border border-line bg-paper px-4 font-mono text-sm uppercase tracking-[0.18em] text-ink outline-none transition-colors hover:border-ink/25 focus:border-cobalt focus:ring-2 focus:ring-cobalt/12"
         />
         <button
           type="submit"
-          className="inline-flex min-h-10 items-center justify-center rounded-md bg-ndop px-5 text-[13px] font-medium text-paper transition-colors hover:bg-cobalt"
+          className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-ink px-6 text-[13px] font-medium text-paper transition-colors hover:bg-cobalt"
         >
           {t("secretSubmit")}
         </button>

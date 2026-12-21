@@ -26,5 +26,4 @@ export const sceneImage: Record<SceneKey, string | null> = {
   album: "/media/cards/voyage.jpg",
   infos: "/media/cards/infos.jpg",
   jeux: null,
-  rsvp: "/media/cards/rsvp.jpg",
 };

@@ -1,4 +1,5 @@
 import "server-only";
+import { parseGameAnswers } from "@/features/games/domain/game-answers";
 import type { Database } from "@/shared/supabase/database.types";
 import type { ServerSupabase } from "@/shared/supabase/server";
 import type { Guest } from "../domain/guest";
@@ -16,6 +17,7 @@ const toGuest = (row: GuestRow, days: readonly number[]): Guest => ({
   needsVisaLetter: row.needs_visa_letter,
   dietary: row.dietary,
   message: row.message,
+  gameAnswers: parseGameAnswers(row.game_answers),
   status: row.status,
   days,
   createdAt: row.created_at,

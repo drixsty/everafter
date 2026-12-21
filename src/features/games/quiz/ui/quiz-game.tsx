@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useReducer, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { SceneLink } from "@/features/journey/ui/scene-link";
 import { shuffle } from "@/shared/lib/shuffle";
+import { clearQuizScore, saveQuizScore } from "../../infrastructure/local-game-storage";
 import { createQuizReducer, initialQuizState, rateScore, type QuizQuestion } from "../domain/quiz";
 import { QuizOption } from "./quiz-option";
 
@@ -26,27 +28,22 @@ export function QuizGame({ questions, shuffleQuestions = false, clue }: QuizGame
     if (shuffleQuestions) setDeck(shuffle(questions));
   }, [questions, shuffleQuestions]);
 
-  const progressPct =
-    state.phase === "done" ? 100 : ((state.current + (state.phase === "answered" ? 1 : 0)) / total) * 100;
+  useEffect(() => {
+    if (state.phase === "done") {
+      saveQuizScore(state.score, total);
+    }
+  }, [state.phase, state.score, total]);
 
   const header = (
-    <div className="flex flex-col gap-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-muted sm:text-sm">{t("lead")}</p>
-        <div className="flex shrink-0 items-center gap-3">
-          {state.phase !== "done" ? (
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-              {t("progress", { current: state.current + 1, total })}
-            </span>
-          ) : null}
-          {clue}
-        </div>
-      </div>
-      <div className="h-[2px] w-full overflow-hidden bg-line">
-        <div
-          className="h-full bg-ndop transition-all duration-300 ease-soft"
-          style={{ width: `${progressPct}%` }}
-        />
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <p className="text-xs text-muted sm:text-sm">{t("lead")}</p>
+      <div className="flex shrink-0 items-center gap-3">
+        {state.phase !== "done" ? (
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            {t("progress", { current: state.current + 1, total })}
+          </span>
+        ) : null}
+        {clue}
       </div>
     </div>
   );
@@ -62,13 +59,27 @@ export function QuizGame({ questions, shuffleQuestions = false, clue }: QuizGame
           <p className="max-w-md text-sm text-zinc">
             {t(`results.${rateScore(state.score, total)}`)}
           </p>
-          <button
-            type="button"
-            onClick={() => dispatch({ type: "restart" })}
-            className="mt-2 inline-flex min-h-9 items-center justify-center rounded-md bg-ndop px-5 text-xs font-medium text-paper transition-colors hover:bg-cobalt"
-          >
-            {t("restart")}
-          </button>
+          <p className="text-[11px] font-medium text-cobalt">{t("savedHint")}</p>
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-2.5">
+            <SceneLink
+              href="/rsvp"
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-cobalt px-6 text-xs font-semibold text-paper shadow-[0_8px_20px_-6px_rgba(39,85,230,0.45)] transition-colors hover:bg-ink"
+            >
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-paper/90" />
+              <span>{t("saveToRsvp")}</span>
+              <span aria-hidden>→</span>
+            </SceneLink>
+            <button
+              type="button"
+              onClick={() => {
+                clearQuizScore();
+                dispatch({ type: "restart" });
+              }}
+              className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full bg-paper px-6 text-xs font-medium text-ink ring-1 ring-ink/12 transition-colors hover:bg-ecru"
+            >
+              {t("restart")}
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -116,7 +127,7 @@ export function QuizGame({ questions, shuffleQuestions = false, clue }: QuizGame
             <button
               type="button"
               onClick={() => dispatch({ type: "next" })}
-              className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-md bg-ndop px-4 text-xs font-medium text-paper transition-colors hover:bg-cobalt"
+              className="inline-flex min-h-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-ink px-5 text-xs font-medium text-paper transition-colors hover:bg-cobalt"
             >
               {isLast ? t("finish") : t("next")}
             </button>

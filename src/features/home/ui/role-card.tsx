@@ -1,13 +1,13 @@
 "use client";
 
-import { ViewTransition, type CSSProperties, type PointerEvent } from "react";
+import { type CSSProperties, type PointerEvent } from "react";
 import { useTranslations } from "next-intl";
-import { cn } from "@/shared/lib/cn";
 import type { Role } from "@/features/journey/domain/roles";
-import { morphName, sceneOf, type SceneKey } from "@/features/journey/domain/scenes";
+import { sceneOf, type SceneKey } from "@/features/journey/domain/scenes";
 import { useJourney } from "@/features/journey/ui/journey-provider";
 import { SceneBackdrop } from "@/features/journey/ui/scene-backdrop";
 import { SceneLink } from "@/features/journey/ui/scene-link";
+import { cn } from "@/shared/lib/cn";
 
 interface RoleCardProps {
   readonly role: Role;
@@ -17,21 +17,37 @@ interface RoleCardProps {
   readonly onHoverScene?: (key: SceneKey | null) => void;
 }
 
+/** Inclinaisons subtiles, cordons équilibrés et ancrage exact sur la courbe parabolique pour 4 cartes. */
+const hangingStyles = [
+  { tilt: "-rotate-[1.6deg]", cord: "h-4 lg:h-5", wireOffset: "md:mt-[2px]" },
+  { tilt: "rotate-[1.2deg]", cord: "h-7 lg:h-8", wireOffset: "md:mt-[9px]" },
+  { tilt: "-rotate-[1deg]", cord: "h-5 lg:h-6", wireOffset: "md:mt-[9px]" },
+  { tilt: "rotate-[1.5deg]", cord: "h-6 lg:h-7", wireOffset: "md:mt-[2px]" },
+] as const;
+
+const dotColorClass: Record<SceneKey, string> = {
+  histoire: "bg-cobalt",
+  programme: "bg-gold",
+  album: "bg-sage",
+  infos: "bg-slate-accent",
+  jeux: "bg-ink",
+};
+
 /**
- * Carte chapitre intégrée à la timeline d'accueil :
- * — Mobile : carrousel centré au pouce.
- * — Desktop : colonne alignée sous son marqueur de timeline (01 → 05),
- *   avec reflet curseur et focus-dimming des cartes voisines.
+ * Carte badge suspendue alignée sur la charte Blobs :
+ * — Coins doux `rounded-[24px]`, typographie Inter unifiée, pastille couleur discrète.
+ * — Cordon fin ancré sur le fil dégradé, photo nette sans texte superposé, flèche circulaire ↗.
  */
 export function RoleCard({ role, order, open, onHoverScene }: RoleCardProps) {
   const t = useTranslations("journey.roles");
   const { choose } = useJourney();
   const scene = sceneOf(role.path[0]);
+  const hang = hangingStyles[order % hangingStyles.length];
 
-  const delay = open ? `${80 + order * 55}ms` : "0ms";
+  const delay = open ? `${70 + order * 55}ms` : "0ms";
   const style = { transitionDelay: delay } as CSSProperties;
 
-  const onPointerMove = (event: PointerEvent<HTMLAnchorElement>) => {
+  const onPointerMove = (event: PointerEvent<HTMLElement>) => {
     if (event.pointerType !== "mouse") return;
     const rect = event.currentTarget.getBoundingClientRect();
     const mx = ((event.clientX - rect.left) / rect.width) * 100;
@@ -41,65 +57,99 @@ export function RoleCard({ role, order, open, onHoverScene }: RoleCardProps) {
   };
 
   return (
-    <SceneLink
-      href={scene.href}
-      onClick={() => choose(role.id)}
-      onPointerEnter={() => onHoverScene?.(scene.key)}
-      onPointerMove={onPointerMove}
-      onFocus={() => onHoverScene?.(scene.key)}
-      onBlur={() => onHoverScene?.(null)}
-      tabIndex={open ? 0 : -1}
+    <div
       style={style}
       className={cn(
-        "group relative w-[72vw] max-w-[270px] shrink-0 snap-center sm:w-[52vw] md:w-full md:max-w-none",
-        "transition-all duration-500 ease-soft active:scale-[0.98]",
-        "md:group-hover/deck:[&:not(:hover)]:scale-[0.98] md:group-hover/deck:[&:not(:hover)]:opacity-68",
-        open
-          ? "translate-y-0 opacity-100 md:hover:-translate-y-1.5"
-          : "pointer-events-none translate-y-14 scale-95 opacity-0",
+        "flex w-[74vw] max-w-[268px] shrink-0 snap-center flex-col items-center sm:w-[46vw] md:w-full md:max-w-none",
+        hang.wireOffset,
+        "transition-all duration-600 ease-soft",
+        open ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-10 opacity-0",
       )}
     >
-      <ViewTransition name={morphName(scene.key)} share="morph" default="none">
-        <article className="card-shadow relative flex h-[min(52dvh,360px)] min-h-[250px] w-full flex-col justify-between overflow-hidden rounded-[22px] bg-ndop p-4 text-white ring-1 ring-white/25 transition-all duration-300 group-hover:ring-gold/80 md:h-[min(46dvh,320px)] md:min-h-[220px] lg:p-5">
-          <SceneBackdrop sceneKey={scene.key} className="object-top group-hover:scale-[1.06] group-hover:brightness-[1.14]" />
+      {/* Cordon vertical ancré sur le fil tendu (desktop) */}
+      <div aria-hidden className="hidden flex-col items-center md:flex">
+        <span className="h-2 w-2 rounded-full bg-paper shadow-sm ring-2 ring-ink/35" />
+        <span className={cn("w-px bg-gradient-to-b from-ink/35 to-ink/15", hang.cord)} />
+        <span className="z-10 -mb-2 flex h-3.5 w-2.5 items-end justify-center rounded-full bg-paper shadow-sm ring-1 ring-ink/20">
+          <span className="mb-0.5 h-1 w-1 rounded-full bg-ink/40" />
+        </span>
+      </div>
 
-          <div
+      <SceneLink
+        href={scene.href}
+        onClick={() => choose(role.id)}
+        onPointerEnter={() => onHoverScene?.(scene.key)}
+        onPointerMove={onPointerMove}
+        onFocus={() => onHoverScene?.(scene.key)}
+        onBlur={() => onHoverScene?.(null)}
+        tabIndex={open ? 0 : -1}
+        className={cn(
+          "group relative block w-full origin-top transition-all duration-400 ease-soft active:scale-[0.98]",
+          "md:group-hover/deck:[&:not(:hover)]:opacity-80",
+          hang.tilt,
+          "md:hover:z-20 md:hover:-translate-y-1.5 md:hover:rotate-0",
+        )}
+      >
+        <article className="relative flex w-full flex-col gap-2.5 overflow-hidden rounded-[24px] bg-paper/94 p-3 pt-4 shadow-[0_14px_34px_-16px_rgba(17,19,24,0.22)] ring-1 ring-ink/8 backdrop-blur-md transition-all duration-300 group-hover:bg-paper group-hover:shadow-[0_24px_46px_-18px_rgba(17,19,24,0.3)] group-hover:ring-cobalt/30">
+          {/* Encoche du badge en haut au centre */}
+          <span
             aria-hidden
-            className="absolute inset-0 bg-gradient-to-t from-midnight/90 via-midnight/32 to-midnight/12 transition-opacity duration-500 ease-soft group-hover:opacity-62"
+            className="absolute left-1/2 top-2 h-1 w-7 -translate-x-1/2 rounded-full bg-ecru ring-1 ring-ink/10"
           />
 
-          <div
+          {/* Reflet satiné discret au passage de la souris */}
+          <span
             aria-hidden
-            className="pointer-events-none absolute inset-0 hidden opacity-0 transition-opacity duration-400 lg:block lg:group-hover:opacity-100"
+            className="pointer-events-none absolute inset-0 z-20 hidden opacity-0 transition-opacity duration-400 lg:block lg:group-hover:opacity-100"
             style={{
               background:
-                "radial-gradient(240px circle at var(--mx, 50%) var(--my, 35%), rgba(239,227,202,0.28), transparent 68%)",
+                "radial-gradient(220px circle at var(--mx, 50%) var(--my, 30%), rgba(255,255,255,0.45), transparent 70%)",
             }}
           />
 
-          <span className="relative z-10 flex items-center justify-between gap-2">
-            <span className="rounded-full bg-white/18 px-3 py-1 text-[10px] font-medium tracking-[0.06em] text-white/95 backdrop-blur-md transition-colors group-hover:bg-white/32 group-hover:text-white">
-              {t(`${role.id}.kicker`)}
+          {/* En-tête micro : pastille couleur + catégorie + numéro */}
+          <div className="flex items-center justify-between gap-2 px-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-muted">
+            <span className="inline-flex min-w-0 items-center gap-1.5">
+              <span aria-hidden className={cn("h-1.5 w-1.5 shrink-0 rounded-full", dotColorClass[scene.key])} />
+              <span className="truncate">{t(`${role.id}.kicker`)}</span>
             </span>
-            <span className="font-mono text-[10px] text-champagne/90 md:hidden">
+            <span className="shrink-0 tabular-nums text-ink/45">
               {String(scene.number).padStart(2, "0")}
             </span>
-          </span>
+          </div>
 
-          <div className="relative z-10 flex flex-col gap-1.5">
-            <h2 className="title-display text-[28px] leading-tight text-white/92 drop-shadow-sm transition-all duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_14px_rgba(255,255,255,0.34)] md:text-[24px] lg:text-[28px]">
+          {/* Cadre photo net et doux */}
+          <div className="relative aspect-[5/3.5] w-full overflow-hidden rounded-[16px] bg-ecru ring-1 ring-ink/5">
+            <SceneBackdrop
+              sceneKey={scene.key}
+              className="object-top transition-transform duration-500 ease-soft group-hover:scale-[1.05]"
+            />
+          </div>
+
+          {/* Titre et sous-titre */}
+          <div className="flex flex-col gap-0.5 px-1 text-left">
+            <h2 className="truncate text-[16px] font-bold leading-tight tracking-[-0.025em] text-ink lg:text-[17px]">
               {t(`${role.id}.title`)}
             </h2>
-            <p className="line-clamp-2 text-[12px] leading-snug text-white/80 transition-colors group-hover:text-white md:text-[11px] lg:text-[12px]">
+            <p className="line-clamp-1 text-[11px] leading-snug text-zinc">
               {t(`${role.id}.body`)}
             </p>
-            <span className="mt-2 flex items-center justify-between rounded-full bg-white/22 px-3.5 py-2 text-[11px] font-medium text-white backdrop-blur-md transition-all duration-300 group-hover:bg-white group-hover:text-ndop md:py-1.5">
-              <span>{t(`${role.id}.cta`)}</span>
-              <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </div>
+
+          {/* Pied épuré sans trait de séparation */}
+          <div className="flex items-center justify-between gap-2 px-1 pb-0.5 pt-1">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.09em] text-zinc transition-colors group-hover:text-ink">
+              {t(`${role.id}.cta`)}
+            </span>
+            <span
+              aria-hidden
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-[11px] text-paper transition-all duration-300 group-hover:bg-cobalt group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            >
+              ↗
             </span>
           </div>
         </article>
-      </ViewTransition>
-    </SceneLink>
+      </SceneLink>
+    </div>
   );
 }

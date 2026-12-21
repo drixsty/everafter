@@ -16,12 +16,14 @@ const isActive = (pathname: string, scene: Scene) => pathname === scene.href;
 /**
  * Menu supérieur façon timeline de film :
  * — Desktop : pilule discrète au repos, déployée au survol et réduite dès que la souris quitte le menu.
- * — Mobile : barre compacte 6 segments + tiroir photo.
+ * — Mobile : barre compacte 5 segments + tiroir photo avec bouton RSVP.
  */
 export function SceneMenu() {
   const t = useTranslations("nav");
+  const tCommon = useTranslations("common");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   if (pathname === "/") return null;
 
@@ -32,49 +34,74 @@ export function SceneMenu() {
   const activeScene = scenes[activeIdx] ?? scenes[0];
   const progressRatio = scenes.length > 1 ? activeIdx / (scenes.length - 1) : 1;
 
-  const totalRuntime = scenes.reduce((sum, s) => sum + s.runtime, 0);
   const elapsedBefore = scenes.slice(0, activeIdx).reduce((sum, s) => sum + s.runtime, 0);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-2 sm:px-6 sm:pt-2.5">
+    <header
+      style={{ viewTransitionName: "scene-header" }}
+      className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-2 sm:px-6 sm:pt-2.5"
+    >
       <a href="#content" className="pointer-events-auto sr-only focus:not-sr-only">
         {t("skip")}
       </a>
 
-      {/* ─── Desktop : pilule discrète au repos, déployée uniquement au survol (ou navigation clavier) ─── */}
-      <div className="group pointer-events-auto relative mx-auto hidden w-fit justify-center md:flex">
+      {/* ─── Desktop : pilule discrète au repos, déployée au survol et réduite dès que la souris quitte ─── */}
+      <div
+        onMouseEnter={() => setExpanded(true)}
+        onMouseLeave={() => setExpanded(false)}
+        onFocus={(event) => {
+          if (event.target.matches(":focus-visible")) setExpanded(true);
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setExpanded(false);
+          }
+        }}
+        className="pointer-events-auto relative mx-auto hidden w-fit justify-center md:flex"
+      >
         {/* État discret au repos */}
         <div
           aria-hidden
-          className="soft-shadow flex h-8 cursor-default items-center gap-3 rounded-full bg-paper/82 px-3.5 ring-1 ring-ink/10 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-0 group-has-[:focus-visible]:opacity-0"
+          className={cn(
+            "soft-shadow flex h-8 cursor-default items-center gap-3 rounded-full bg-paper/90 px-3.5 ring-1 ring-ink/8 backdrop-blur-md transition-opacity duration-200",
+            expanded ? "opacity-0" : "opacity-100",
+          )}
         >
-          <span className="font-serif text-xs font-medium tracking-[0.08em] text-ndop">
+          <span className="text-xs font-semibold tracking-[-0.02em] text-ink">
             {couple.initials}
           </span>
           <span className="h-3 w-px bg-line" />
-          <div className="grid w-16 grid-cols-6 gap-0.5">
+          <div className="grid w-14 grid-cols-5 gap-0.5">
             {scenes.map((scene, idx) => (
               <span
                 key={scene.key}
                 className={cn(
                   "h-[2px] rounded-full",
-                  idx === activeIdx ? "bg-gold" : idx < activeIdx ? "bg-ndop" : "bg-line",
+                  idx === activeIdx ? "bg-cobalt" : idx < activeIdx ? "bg-ink" : "bg-line",
                 )}
               />
             ))}
           </div>
-          <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-zinc">
+          <span className="text-[11px] font-medium text-zinc">
             {String(activeScene.number).padStart(2, "0")} · {t(activeScene.key)}
           </span>
         </div>
 
         {/* Barre complète ouverte au survol et refermée dès que la souris sort */}
-        <div className="soft-shadow pointer-events-none absolute left-1/2 top-0 flex h-[60px] w-[min(calc(100vw-3rem),70rem)] -translate-x-1/2 -translate-y-1.5 items-center justify-between gap-4 rounded-2xl bg-paper/95 px-4 opacity-0 ring-1 ring-ink/10 backdrop-blur-xl transition-all duration-250 ease-soft group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:pointer-events-auto group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100">
+        <div
+          className={cn(
+            "soft-shadow absolute left-1/2 top-0 flex h-[60px] w-[min(calc(100vw-3rem),72rem)] -translate-x-1/2 items-center justify-between gap-4 rounded-full bg-paper/96 px-4 ring-1 ring-ink/8 backdrop-blur-xl transition-all duration-250 ease-soft",
+            expanded
+              ? "pointer-events-auto translate-y-0 opacity-100"
+              : "pointer-events-none -translate-y-1.5 opacity-0",
+          )}
+        >
           <SceneLink
             href="/"
             direction="back"
             aria-label={t("home")}
-            className="flex h-9 shrink-0 items-center gap-2 rounded-lg bg-ndop px-3 font-serif text-sm font-medium tracking-[0.08em] text-champagne transition-colors hover:bg-cobalt"
+            onClick={() => setExpanded(false)}
+            className="flex h-9 shrink-0 items-center gap-2 rounded-full bg-ink px-3.5 text-xs font-semibold tracking-[-0.01em] text-paper transition-colors hover:bg-cobalt"
           >
             <span aria-hidden className="text-[8px] opacity-80">◀</span>
             <span>{couple.initials}</span>
@@ -84,21 +111,16 @@ export function SceneMenu() {
             <div
               aria-hidden
               className="pointer-events-none absolute top-[11px] h-[2px]"
-              style={{ left: "8.333%", right: "8.333%" }}
+              style={{ left: "10%", right: "10%" }}
             >
-              <div className="absolute inset-x-0 -top-[3px] flex justify-between opacity-25">
-                {Array.from({ length: 31 }, (_, i) => (
-                  <span key={i} className={cn("w-px bg-ink", i % 6 === 0 ? "h-2.5" : "h-1.5")} />
-                ))}
-              </div>
               <span className="absolute inset-0 rounded-full bg-line" />
               <span
-                className="absolute inset-y-0 left-0 rounded-full bg-ndop transition-all duration-500 ease-soft"
+                className="absolute inset-y-0 left-0 rounded-full bg-cobalt transition-all duration-500 ease-soft"
                 style={{ width: `${Math.round(progressRatio * 100)}%` }}
               />
             </div>
 
-            <div className="relative z-10 grid grid-cols-6">
+            <div className="relative z-10 grid grid-cols-5">
               {scenes.map((scene, idx) => {
                 const active = isActive(pathname, scene);
                 const passed = idx < activeIdx;
@@ -109,42 +131,33 @@ export function SceneMenu() {
                     aria-current={active ? "page" : undefined}
                     className="group/item relative flex flex-col items-center gap-1 py-1 focus-visible:outline-offset-2"
                   >
-                    {active ? (
-                      <span
-                        aria-hidden
-                        className="pointer-events-none absolute -top-0.5 left-1/2 h-5 w-[1.5px] -translate-x-1/2 bg-gold"
-                      />
-                    ) : null}
-
                     <span className="relative flex h-4 items-center justify-center">
                       <span
                         className={cn(
                           "block rounded-full transition-all duration-250 ease-soft",
                           active
-                            ? "h-3 w-3 bg-gold ring-4 ring-gold/25"
+                            ? "h-3 w-3 bg-cobalt ring-4 ring-cobalt/20"
                             : passed
-                              ? "h-2.5 w-2.5 bg-ndop group-hover/item:scale-125"
-                              : "h-2.5 w-2.5 bg-paper ring-2 ring-ink/35 group-hover/item:scale-125 group-hover/item:ring-ndop",
+                              ? "h-2.5 w-2.5 bg-ink group-hover/item:scale-125"
+                              : "h-2.5 w-2.5 bg-paper ring-2 ring-ink/25 group-hover/item:scale-125 group-hover/item:ring-cobalt",
                         )}
                       />
                     </span>
 
                     <span
                       className={cn(
-                        "flex items-baseline gap-1 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.06em] transition-colors",
+                        "flex items-baseline gap-1 whitespace-nowrap text-[11px] transition-colors",
                         active
-                          ? "font-semibold text-ndop"
+                          ? "font-semibold text-ink"
                           : passed
-                            ? "text-zinc group-hover/item:text-ndop"
+                            ? "font-medium text-zinc group-hover/item:text-ink"
                             : "text-muted group-hover/item:text-ink",
                       )}
                     >
-                      <span className={active ? "text-gold" : "opacity-65"}>
+                      <span className={cn("font-mono text-[9px]", active ? "text-cobalt" : "opacity-65")}>
                         {String(scene.number).padStart(2, "0")}
                       </span>
-                      <span className="font-sans text-[11px] normal-case tracking-normal">
-                        {t(scene.key)}
-                      </span>
+                      <span>{t(scene.key)}</span>
                     </span>
                   </SceneLink>
                 );
@@ -153,10 +166,15 @@ export function SceneMenu() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
-            <span className="hidden rounded-md bg-cream px-2.5 py-1.5 font-mono text-[10px] tabular-nums text-zinc xl:inline">
-              {formatTimecode(elapsedBefore)} / {formatTimecode(totalRuntime)}
-            </span>
             <ClueCounter />
+            <SceneLink
+              href="/rsvp"
+              onClick={() => setExpanded(false)}
+              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-cobalt px-4 text-xs font-semibold text-paper shadow-[0_8px_20px_-6px_rgba(39,85,230,0.55)] transition-colors hover:bg-ink"
+            >
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-paper/90" />
+              <span>{tCommon("confirmPresence")}</span>
+            </SceneLink>
           </div>
         </div>
       </div>
@@ -182,7 +200,7 @@ export function SceneMenu() {
               {formatTimecode(elapsedBefore)}
             </span>
           </div>
-          <div className="grid grid-cols-6 gap-1" aria-hidden>
+          <div className="grid grid-cols-5 gap-1" aria-hidden>
             {scenes.map((scene, idx) => (
               <span
                 key={scene.key}
@@ -224,10 +242,11 @@ export function SceneMenu() {
           className="card-shadow pointer-events-auto relative z-40 mx-auto mt-2 max-w-lg rounded-2xl bg-paper/97 p-3.5 ring-1 ring-ink/6 backdrop-blur-xl animate-unfold md:hidden"
         >
           <ul className="grid grid-cols-2 gap-2.5">
-            {scenes.map((scene) => {
+            {scenes.map((scene, idx) => {
               const active = isActive(pathname, scene);
+              const isLastOdd = scenes.length % 2 === 1 && idx === scenes.length - 1;
               return (
-                <li key={scene.key}>
+                <li key={scene.key} className={cn(isLastOdd && "col-span-2")}>
                   <SceneLink
                     href={scene.href}
                     onClick={() => setOpen(false)}
@@ -251,8 +270,16 @@ export function SceneMenu() {
               );
             })}
           </ul>
-          <div className="mt-3 flex items-center justify-center border-t border-line px-1 pt-3">
+          <div className="mt-3 flex items-center justify-between gap-3 border-t border-line px-1 pt-3">
             <ClueCounter />
+            <SceneLink
+              href="/rsvp"
+              onClick={() => setOpen(false)}
+              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-cobalt px-5 text-xs font-semibold text-paper shadow-sm transition-colors hover:bg-ink"
+            >
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-paper/90" />
+              <span>{tCommon("confirmPresence")}</span>
+            </SceneLink>
           </div>
         </nav>
       ) : null}

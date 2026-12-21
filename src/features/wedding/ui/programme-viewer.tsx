@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type TouchEvent } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { city } from "@/config/wedding";
 import { SceneLink } from "@/features/journey/ui/scene-link";
@@ -14,200 +14,283 @@ const dayImage: Record<WeddingDay["code"], string> = {
   "eglise-soiree": "/media/cards/rsvp.jpg",
 };
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
-function toIcsDate(date: Date): string {
-  return (
-    `${date.getUTCFullYear()}${pad(date.getUTCMonth() + 1)}${pad(date.getUTCDate())}` +
-    `T${pad(date.getUTCHours())}${pad(date.getUTCMinutes())}00Z`
-  );
-}
-
-function downloadIcs(day: WeddingDay, title: string, description: string, venueLabel: string) {
-  const start = new Date(day.startsAt);
-  const end = new Date(start.getTime() + 4 * 60 * 60 * 1000);
-  const ics = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Everafter//Wedding//FR",
-    "BEGIN:VEVENT",
-    `UID:everafter-day-${day.id}@wedding`,
-    `DTSTAMP:${toIcsDate(new Date())}`,
-    `DTSTART:${toIcsDate(start)}`,
-    `DTEND:${toIcsDate(end)}`,
-    `SUMMARY:${title}`,
-    `DESCRIPTION:${description}`,
-    `LOCATION:${city} — ${venueLabel}`,
-    "END:VEVENT",
-    "END:VCALENDAR",
-  ].join("\r\n");
-
-  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `jour-${day.id}-${day.code}.ics`;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-}
-
 /**
- * Programme compact :
- * — En haut : les 3 cérémonies en ligne.
- * — En dessous : photo nette à gauche, détails mis à jour à droite.
+ * Programme :
+ * — Gauche : même timeline verticale pointillée que /histoire (horizontale sur mobile).
+ * — Droite : éventail panoramique des 3 cartes verticales superposées (comme la référence).
  */
 export function ProgrammeViewer({ days }: { readonly days: readonly WeddingDay[] }) {
   const t = useTranslations("programme");
   const tCommon = useTranslations("common");
   const format = useFormatter();
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(1 < days.length ? 1 : 0);
+  const touchStartX = useRef<number | null>(null);
 
   const total = days.length;
-  const activeDay = days[index];
-  const date = new Date(activeDay.startsAt);
+  const progressPct = total > 1 ? (index / (total - 1)) * 100 : 100;
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "ArrowRight") setIndex((i) => (i + 1) % total);
-      if (event.key === "ArrowLeft") setIndex((i) => (i - 1 + total) % total);
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+        setIndex((i) => (i + 1) % total);
+      }
+      if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        setIndex((i) => (i - 1 + total) % total);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [total]);
 
+  const onTouchStart = (event: TouchEvent) => {
+    touchStartX.current = event.touches[0]?.clientX ?? null;
+  };
+  const onTouchEnd = (event: TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const endX = event.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = endX - touchStartX.current;
+    if (Math.abs(delta) > 42) {
+      setIndex((i) => (delta < 0 ? (i + 1) % total : (i - 1 + total) % total));
+    }
+    touchStartX.current = null;
+  };
+
+  /** Position relative de chaque carte dans l'éventail (-1 gauche, 0 centre, +1 droite). */
+  const slotOf = (idx: number) => {
+    if (idx === index) return 0;
+    const next = (index + 1) % total;
+    return idx === next ? 1 : -1;
+  };
+
   return (
-    <div className="soft-shadow w-full max-w-5xl self-center overflow-hidden rounded-2xl bg-paper ring-1 ring-ink/6">
-      {/* 1. Les 3 cérémonies alignées sur une seule ligne en haut */}
-      <div
-        role="tablist"
-        aria-label={t("title")}
-        className="grid grid-cols-3 divide-x divide-line border-b border-line bg-cream/45"
-      >
+    <div
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+      className="grid w-full items-center gap-6 md:grid-cols-[200px_1fr] md:gap-8 lg:grid-cols-[224px_1fr] lg:gap-10"
+    >
+      {/* ─── Timeline horizontale compacte (mobile uniquement) ─── */}
+      <div className="relative mx-4 flex items-center justify-between pt-8 md:hidden">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-[21px] border-t border-dashed border-ink/25"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute bottom-[20px] left-0 h-[2px] rounded-full bg-cobalt transition-all duration-500 ease-soft"
+          style={{ width: `${progressPct}%` }}
+        />
         {days.map((day, idx) => {
           const active = idx === index;
-          const d = new Date(day.startsAt);
+          const passed = idx < index;
           return (
             <button
               key={day.id}
               type="button"
-              role="tab"
-              aria-selected={active}
               onClick={() => setIndex(idx)}
-              className={cn(
-                "relative flex cursor-pointer items-center justify-center gap-2.5 px-2.5 py-3.5 text-left transition-colors sm:gap-3.5 sm:px-5 sm:py-4",
-                active ? "bg-paper text-ndop" : "text-muted hover:bg-paper/65 hover:text-ink",
-              )}
+              aria-current={active ? "step" : undefined}
+              className="relative z-10 flex min-h-11 min-w-11 cursor-pointer items-center justify-center"
             >
-              {active ? (
-                <span aria-hidden className="absolute inset-x-0 bottom-0 h-[2.5px] bg-ndop" />
-              ) : null}
-
               <span
                 className={cn(
-                  "font-serif text-2xl font-normal leading-none tabular-nums sm:text-3xl",
-                  active ? "text-gold" : "text-ink/35",
+                  "absolute bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-bold tabular-nums transition-colors",
+                  active ? "text-cobalt" : "text-muted",
                 )}
               >
-                {format.dateTime(d, { day: "2-digit" })}
+                {String(idx + 1).padStart(2, "0")}
               </span>
-
-              <span className="flex min-w-0 flex-col gap-0.5">
-                <span
-                  className={cn(
-                    "truncate font-serif text-sm font-medium leading-tight sm:text-lg",
-                    active ? "text-ndop" : "text-ink/75",
-                  )}
-                >
-                  {t(`days.${day.code}.title`)}
-                </span>
-                <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-muted sm:block">
-                  {format.dateTime(d, { month: "short" })} · {format.dateTime(d, { hour: "2-digit", minute: "2-digit" })}
-                </span>
-              </span>
+              <span
+                className={cn(
+                  "block rounded-full transition-all duration-300",
+                  active
+                    ? "h-3 w-3 bg-cobalt ring-4 ring-cobalt/20"
+                    : passed
+                      ? "h-2.5 w-2.5 bg-ink"
+                      : "h-2.5 w-2.5 bg-paper ring-2 ring-ink/30",
+                )}
+              />
             </button>
           );
         })}
       </div>
 
-      {/* 2. Photo à gauche | Informations à droite */}
-      <div className="grid md:grid-cols-[310px_1fr] lg:grid-cols-[340px_1fr]">
-        <div
-          key={`img-${activeDay.code}`}
-          className="relative aspect-[16/10] bg-ndop animate-rise md:aspect-auto md:min-h-[340px]"
-        >
-          <Image
-            src={dayImage[activeDay.code]}
-            alt={t(`days.${activeDay.code}.title`)}
-            fill
-            priority
-            sizes="(max-width: 768px) 100vw, 340px"
-            className="object-cover object-top"
-          />
-        </div>
+      {/* ─── Timeline verticale pointillée (desktop — identique à /histoire) ─── */}
+      <nav
+        aria-label={t("title")}
+        className="relative hidden flex-col justify-between gap-10 py-3 md:flex lg:gap-12"
+      >
+        <span
+          aria-hidden
+          className="pointer-events-none absolute bottom-6 left-[7.5px] top-6 border-l border-dashed border-ink/25"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute left-[7px] top-6 w-[2px] rounded-full bg-cobalt transition-all duration-500 ease-soft"
+          style={{ height: `calc((100% - 3rem) * ${progressPct / 100})` }}
+        />
 
-        <article
-          key={activeDay.code}
-          role="tabpanel"
-          className="flex flex-col justify-between gap-6 p-6 animate-rise sm:p-8"
-        >
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center justify-between gap-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                {format.dateTime(date, { day: "2-digit", month: "long", year: "numeric" })} ·{" "}
-                {format.dateTime(date, { hour: "2-digit", minute: "2-digit" })}
-              </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">
-                {tCommon("day", { number: activeDay.id })}
-              </span>
-            </div>
-
-            <h2 className="title-display text-3xl text-ndop sm:text-4xl">
-              {t(`days.${activeDay.code}.title`)}
-            </h2>
-
-            <p className="max-w-lg text-sm leading-relaxed text-zinc">
-              {t(`days.${activeDay.code}.description`)}
-            </p>
-
-            <dl className="mt-2 divide-y divide-line border-y border-line text-sm">
-              <div className="flex items-baseline justify-between gap-4 py-2.5">
-                <dt className="label-mono">{t("dress")}</dt>
-                <dd className="text-right font-medium text-ink">{t(`days.${activeDay.code}.dress`)}</dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-4 py-2.5">
-                <dt className="label-mono">{t("venue")}</dt>
-                <dd className="text-right font-medium text-ink">{tCommon("toBeConfirmed")}</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        {days.map((day, idx) => {
+          const active = idx === index;
+          const passed = idx < index;
+          return (
             <button
+              key={day.id}
               type="button"
-              onClick={() =>
-                downloadIcs(
-                  activeDay,
-                  t(`days.${activeDay.code}.title`),
-                  t(`days.${activeDay.code}.description`),
-                  tCommon("toBeConfirmed"),
-                )
-              }
-              className="text-xs font-medium text-zinc underline decoration-line underline-offset-4 transition-colors hover:text-ndop hover:decoration-ndop"
+              onClick={() => setIndex(idx)}
+              aria-current={active ? "step" : undefined}
+              className="group relative z-10 flex cursor-pointer items-center gap-4 text-left focus-visible:outline-offset-4"
             >
-              {t("addToCalendar")}
-            </button>
+              <span className="relative flex h-4 w-4 shrink-0 items-center justify-center">
+                <span
+                  className={cn(
+                    "block rounded-full transition-all duration-300 ease-soft",
+                    active
+                      ? "h-3.5 w-3.5 bg-cobalt ring-4 ring-cobalt/20"
+                      : passed
+                        ? "h-2.5 w-2.5 bg-ink group-hover:scale-125"
+                        : "h-2.5 w-2.5 bg-paper ring-2 ring-ink/30 group-hover:scale-125 group-hover:ring-cobalt",
+                  )}
+                />
+              </span>
 
-            <SceneLink
-              href="/rsvp"
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-ndop px-4 text-xs font-medium text-white transition-colors hover:bg-cobalt"
+              <span
+                className={cn(
+                  "flex flex-col leading-tight transition-all duration-300 ease-soft",
+                  active ? "opacity-100" : "opacity-55 group-hover:opacity-100",
+                )}
+              >
+                <span
+                  className={cn(
+                    "font-bold leading-none tracking-[-0.04em] tabular-nums transition-colors",
+                    active ? "text-3xl text-cobalt lg:text-[2.15rem]" : "text-lg text-muted lg:text-xl",
+                  )}
+                >
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span
+                  className={cn(
+                    "mt-1 text-[10px] font-medium uppercase tracking-[0.09em]",
+                    active ? "text-ink" : "text-muted",
+                  )}
+                >
+                  {t(`days.${day.code}.title`)}
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* ─── Droite : éventail panoramique des 3 cartes (image à gauche, infos à droite) ─── */}
+      <div className="relative mx-auto flex h-[470px] w-full max-w-4xl items-center justify-center overflow-hidden sm:h-[312px] sm:overflow-visible">
+        {days.map((day, idx) => {
+          const slot = slotOf(idx);
+          const isActive = slot === 0;
+          const date = new Date(day.startsAt);
+          const title = t(`days.${day.code}.title`);
+          const description = t(`days.${day.code}.description`);
+
+          const fanTransform = isActive
+            ? "translate(-50%, -50%) translateX(0px) scale(1)"
+            : slot === -1
+              ? "translate(-50%, -50%) translateX(-170px) scale(0.84)"
+              : "translate(-50%, -50%) translateX(170px) scale(0.84)";
+
+          return (
+            <article
+              key={day.id}
+              onClick={() => {
+                if (!isActive) setIndex(idx);
+              }}
+              aria-hidden={!isActive}
+              style={{
+                transform: fanTransform,
+                zIndex: isActive ? 20 : 10,
+                opacity: isActive ? 1 : 0.78,
+              }}
+              className={cn(
+                "absolute left-1/2 top-1/2 flex w-[300px] flex-col overflow-hidden rounded-3xl bg-paper ring-1 ring-ink/8 transition-all duration-500 ease-soft sm:min-h-[280px] sm:w-[480px] sm:flex-row",
+                isActive
+                  ? "shadow-[0_24px_56px_-18px_rgba(17,19,24,0.24)]"
+                  : "cursor-pointer shadow-[0_14px_32px_-16px_rgba(17,19,24,0.18)] hover:!opacity-95",
+              )}
             >
-              <span>{tCommon("confirmPresence")}</span>
-              <span aria-hidden>→</span>
-            </SceneLink>
-          </div>
-        </article>
+              {/* Image à gauche (au-dessus sur très petit écran) */}
+              <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-ecru sm:aspect-auto sm:min-h-[280px] sm:w-44 sm:self-stretch">
+                <Image
+                  src={dayImage[day.code]}
+                  alt={title}
+                  fill
+                  priority={isActive}
+                  sizes="(max-width: 640px) 300px, 190px"
+                  className={cn(
+                    "object-cover object-center transition-all duration-500 ease-soft",
+                    !isActive && "grayscale-[20%]",
+                  )}
+                />
+              </div>
+
+              {/* Contenu à droite */}
+              <div className="flex min-w-0 flex-1 flex-col gap-3 p-5 text-left">
+                <div className="flex flex-col gap-0.5">
+                  <h2 className="text-lg font-bold tracking-[-0.025em] text-ink sm:text-xl">
+                    {title}
+                  </h2>
+                  <p className="text-[11px] font-medium text-muted">
+                    {city} · {tCommon("toBeConfirmed")}
+                  </p>
+                </div>
+
+                <p className="line-clamp-3 text-xs leading-relaxed text-zinc">
+                  {description}
+                </p>
+
+                {/* Bandeau 3 colonnes façon fiche voyage (valeurs cobalt) */}
+                <dl className="grid grid-cols-3 gap-2 border-y border-line py-2.5">
+                  <div className="flex flex-col gap-0.5">
+                    <dt className="text-[10px] font-medium text-muted">
+                      {tCommon("day", { number: day.id })}
+                    </dt>
+                    <dd className="text-xs font-semibold tabular-nums text-cobalt">
+                      {format.dateTime(date, { day: "2-digit", month: "short" })}
+                    </dd>
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    <dt className="text-[10px] font-medium text-muted">{t("time")}</dt>
+                    <dd className="text-xs font-semibold tabular-nums text-cobalt">
+                      {format.dateTime(date, { hour: "2-digit", minute: "2-digit" })}
+                    </dd>
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    <dt className="text-[10px] font-medium text-muted">{t("venue")}</dt>
+                    <dd className="truncate text-xs font-semibold text-cobalt">
+                      {city}
+                    </dd>
+                  </div>
+                </dl>
+
+                {/* Tenue + actions */}
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-[10px] font-medium text-muted">{t("dress")}</span>
+                  <span className="truncate text-xs font-medium text-ink">
+                    {t(`days.${day.code}.dress`)}
+                  </span>
+                </div>
+
+                <div className="mt-auto pt-1">
+                  <SceneLink
+                    href="/rsvp"
+                    tabIndex={isActive ? 0 : -1}
+                    onClick={(event) => event.stopPropagation()}
+                    className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-cobalt px-5 text-xs font-semibold text-paper shadow-[0_8px_20px_-6px_rgba(39,85,230,0.45)] transition-colors hover:bg-ink"
+                  >
+                    <span>{tCommon("confirmPresence")}</span>
+                    <span aria-hidden>→</span>
+                  </SceneLink>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </div>
   );

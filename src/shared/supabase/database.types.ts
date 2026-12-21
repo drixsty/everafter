@@ -2,6 +2,8 @@
  * Types de la base, alignés sur supabase/migrations.
  * À régénérer après chaque migration : `npm run db:types`.
  */
+import type { SavedGameAnswers } from "@/features/games/domain/game-answers";
+
 export type GuestStatus = "pending" | "approved" | "declined";
 export type StaffRole = "admin" | "security";
 export type ScanOutcome = "ok" | "duplicate" | "unknown" | "revoked" | "wrong_day";
@@ -25,6 +27,7 @@ export interface Database {
           needs_visa_letter: boolean;
           dietary: string | null;
           message: string | null;
+          game_answers: SavedGameAnswers | null;
           status: GuestStatus;
           created_at: Timestamp;
           reviewed_at: Timestamp | null;
@@ -133,6 +136,7 @@ export interface Database {
           p_dietary: string | null;
           p_message: string | null;
           p_days: number[];
+          p_game_answers?: SavedGameAnswers | null;
         };
         Returns: string;
       };

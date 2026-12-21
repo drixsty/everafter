@@ -17,6 +17,7 @@ export const createSupabaseRsvpWriter = (supabase: ServerSupabase): RsvpWriter =
       p_dietary: input.dietary || null,
       p_message: input.message || null,
       p_days: input.days,
+      p_game_answers: input.gameAnswers ?? null,
     });
     if (error) throw new Error(error.message);
   },

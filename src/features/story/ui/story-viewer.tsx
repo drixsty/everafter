@@ -16,10 +16,8 @@ const chapterImage: Record<ChapterKey, string> = {
 };
 
 /**
- * Timeline droite pointillée mobile-first (sans questions) :
- * — Segment actif animé sur la droite horizontale.
- * — Swipe tactile sur mobile, flèches clavier ← / → sur ordinateur.
- * — Triptyque photo (N&B gauche | couleur centre | N&B droite).
+ * Timeline verticale pointillée à gauche (horizontale compacte sur mobile)
+ * + récit et triptyque photo directement sur le fond, sans cadre blanc.
  */
 export function StoryViewer() {
   const t = useTranslations("story");
@@ -34,8 +32,12 @@ export function StoryViewer() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "ArrowLeft") setIndex((i) => (i - 1 + total) % total);
-      if (event.key === "ArrowRight") setIndex((i) => (i + 1) % total);
+      if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        setIndex((i) => (i - 1 + total) % total);
+      }
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+        setIndex((i) => (i + 1) % total);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -56,179 +58,217 @@ export function StoryViewer() {
 
   return (
     <div
-      className="flex w-full flex-col items-center gap-5 sm:gap-7"
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
+      className="grid w-full items-center gap-6 md:grid-cols-[176px_1fr] md:gap-8 lg:grid-cols-[204px_1fr] lg:gap-12"
     >
-      {/* ─── Ligne horizontale droite pointillée avec progression active ─── */}
-      <div className="relative w-full max-w-4xl pt-12 sm:pt-14">
-        <div className="relative mx-4 flex items-center justify-between sm:mx-10">
-          {/* Droite pointillée de fond */}
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 border-t border-dashed border-ink/30"
-          />
-          {/* Segment parcouru */}
-          <span
-            aria-hidden
-            className="pointer-events-none absolute left-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-ndop transition-all duration-500 ease-soft"
-            style={{ width: `${progressPct}%` }}
-          />
-
-          {chapterKeys.map((key, idx) => {
-            const active = idx === index;
-            const passed = idx < index;
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setIndex(idx)}
-                aria-current={active ? "step" : undefined}
-                className="group relative z-10 flex min-h-11 min-w-11 cursor-pointer items-center justify-center focus-visible:outline-offset-4"
+      {/* ─── Timeline horizontale compacte (mobile uniquement) ─── */}
+      <div className="relative mx-3 flex items-center justify-between pt-8 md:hidden">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-[21px] border-t border-dashed border-ink/25"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute bottom-[20px] left-0 h-[2px] rounded-full bg-cobalt transition-all duration-500 ease-soft"
+          style={{ width: `${progressPct}%` }}
+        />
+        {chapterKeys.map((key, idx) => {
+          const active = idx === index;
+          const passed = idx < index;
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setIndex(idx)}
+              aria-current={active ? "step" : undefined}
+              className="relative z-10 flex min-h-11 min-w-11 cursor-pointer items-center justify-center"
+            >
+              <span
+                className={cn(
+                  "absolute bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-bold tabular-nums transition-colors",
+                  active ? "text-cobalt" : "text-muted",
+                )}
               >
-                <span
-                  className={cn(
-                    "absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center whitespace-nowrap transition-all duration-300 ease-soft",
-                    active ? "scale-100" : "scale-90 opacity-60 group-hover:opacity-100",
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "font-serif leading-none transition-colors",
-                      active ? "text-4xl font-medium text-gold sm:text-5xl" : "text-xl text-muted sm:text-3xl",
-                    )}
-                  >
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <span
-                    className={cn(
-                      "mt-1 font-mono text-[8px] uppercase tracking-[0.12em] sm:text-[10px]",
-                      active ? "font-medium text-ndop" : "text-muted",
-                    )}
-                  >
-                    {t(`chapters.${key}.short`)}
-                  </span>
-                </span>
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+              <span
+                className={cn(
+                  "block rounded-full transition-all duration-300",
+                  active
+                    ? "h-3 w-3 bg-cobalt ring-4 ring-cobalt/20"
+                    : passed
+                      ? "h-2.5 w-2.5 bg-ink"
+                      : "h-2.5 w-2.5 bg-paper ring-2 ring-ink/30",
+                )}
+              />
+            </button>
+          );
+        })}
+      </div>
 
+      {/* ─── Timeline verticale pointillée (desktop) ─── */}
+      <nav
+        aria-label={t("chaptersLabel")}
+        className="relative hidden flex-col justify-between gap-8 py-3 md:flex lg:gap-9"
+      >
+        {/* Droite verticale pointillée centrée sur les points (dot center: 8px) */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute bottom-6 left-[7.5px] top-6 border-l border-dashed border-ink/25"
+        />
+        {/* Segment actif vertical */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute left-[7px] top-6 w-[2px] rounded-full bg-cobalt transition-all duration-500 ease-soft"
+          style={{ height: `calc((100% - 3rem) * ${progressPct / 100})` }}
+        />
+
+        {chapterKeys.map((key, idx) => {
+          const active = idx === index;
+          const passed = idx < index;
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setIndex(idx)}
+              aria-current={active ? "step" : undefined}
+              className="group relative z-10 flex cursor-pointer items-center gap-4 text-left focus-visible:outline-offset-4"
+            >
+              <span className="relative flex h-4 w-4 shrink-0 items-center justify-center">
                 <span
                   className={cn(
                     "block rounded-full transition-all duration-300 ease-soft",
                     active
-                      ? "h-3.5 w-3.5 bg-ndop ring-4 ring-gold/30"
+                      ? "h-3.5 w-3.5 bg-cobalt ring-4 ring-cobalt/20"
                       : passed
-                        ? "h-2.5 w-2.5 bg-ndop"
-                        : "h-2.5 w-2.5 bg-paper ring-2 ring-ink/40 group-hover:scale-125 group-hover:ring-ndop",
+                        ? "h-2.5 w-2.5 bg-ink group-hover:scale-125"
+                        : "h-2.5 w-2.5 bg-paper ring-2 ring-ink/30 group-hover:scale-125 group-hover:ring-cobalt",
                   )}
                 />
+              </span>
 
-                {active ? (
-                  <span
-                    aria-hidden
-                    className="absolute left-1/2 top-8 h-5 w-px -translate-x-1/2 bg-gold/60"
-                  />
-                ) : null}
-              </button>
-            );
-          })}
-        </div>
+              <span
+                className={cn(
+                  "flex flex-col leading-tight transition-all duration-300 ease-soft",
+                  active ? "opacity-100" : "opacity-55 group-hover:opacity-100",
+                )}
+              >
+                <span
+                  className={cn(
+                    "font-bold leading-none tracking-[-0.04em] tabular-nums transition-colors",
+                    active ? "text-3xl text-cobalt lg:text-[2.15rem]" : "text-lg text-muted lg:text-xl",
+                  )}
+                >
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span
+                  className={cn(
+                    "mt-1 text-[10px] font-medium uppercase tracking-[0.09em]",
+                    active ? "text-ink" : "text-muted",
+                  )}
+                >
+                  {t(`chapters.${key}.short`)}
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </nav>
 
-        {/* Récit centré */}
+      {/* ─── Droite : récit compact + triptyque photo entier (visages cadrés) ─── */}
+      <div className="flex min-w-0 flex-col gap-5 sm:gap-6">
         <article
           key={current}
-          className="mx-auto mt-5 flex max-w-xl flex-col items-center gap-2 px-4 text-center animate-rise sm:mt-6"
+          className="flex flex-col items-center gap-2 text-center animate-rise md:items-start md:text-left"
         >
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-            {t(`chapters.${current}.date`)}
-          </span>
-          <h2 className="title-display text-3xl text-gold sm:text-4xl">
-            {t(`chapters.${current}.title`)}
-          </h2>
-          <p className="text-[14px] leading-relaxed text-zinc sm:text-[15px]">
+          <p className="max-w-2xl text-sm leading-relaxed text-zinc sm:text-[15px]">
             {t(`chapters.${current}.body`)}
           </p>
-          <blockquote className="font-serif text-lg italic text-ndop">
+
+          <blockquote className="text-sm font-medium italic text-cobalt sm:text-[15px]">
             « {t(`chapters.${current}.quote`)} »
           </blockquote>
         </article>
-      </div>
 
-      {/* ─── Triptyque photo tactile widescreen ─── */}
-      <div className="grid w-full max-w-6xl items-end gap-4 px-2 sm:grid-cols-[1fr_1.75fr_1fr] sm:gap-6 lg:gap-8">
-        <button
-          type="button"
-          onClick={() => setIndex(prevIdx)}
-          aria-label={t(`chapters.${chapterKeys[prevIdx]}.title`)}
-          className="group soft-shadow relative hidden h-[min(28dvh,200px)] overflow-hidden rounded-2xl bg-ecru sm:block lg:h-[min(30dvh,228px)]"
-        >
-          <Image
-            src={chapterImage[chapterKeys[prevIdx]]}
-            alt={t(`chapters.${chapterKeys[prevIdx]}.title`)}
-            fill
-            sizes="25vw"
-            className="object-cover object-top grayscale transition-all duration-500 ease-soft group-hover:scale-[1.04] group-hover:grayscale-0"
-          />
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/10 to-transparent transition-opacity group-hover:opacity-60" />
-          <span className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-ink/70 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-            <span>← {String(prevIdx + 1).padStart(2, "0")}</span>
-            <span className="hidden lg:inline">{t(`chapters.${chapterKeys[prevIdx]}.short`)}</span>
-          </span>
-        </button>
-
-        <div
-          key={`photo-${current}`}
-          className="card-shadow relative h-[min(38dvh,284px)] min-h-[208px] overflow-hidden rounded-2xl bg-ndop animate-unfold lg:h-[min(42dvh,336px)]"
-        >
-          <Image
-            src={chapterImage[current]}
-            alt={t(`chapters.${current}.title`)}
-            fill
-            priority
-            sizes="(max-width: 640px) 95vw, 50vw"
-            className="object-cover object-top"
-          />
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-midnight/35 via-transparent to-transparent" />
-          <div className="absolute inset-x-0 bottom-3 flex items-center justify-between px-3 sm:hidden">
-            <button
-              type="button"
-              onClick={() => setIndex(prevIdx)}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-paper/92 text-sm text-ndop shadow-md active:scale-95"
-              aria-label={t("prev")}
-            >
-              ←
-            </button>
-            <span className="rounded-full bg-ink/60 px-3 py-1 font-mono text-[10px] text-white backdrop-blur-sm">
-              {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+        {/* Triptyque photo calibré pour rester entièrement visible sans scroll */}
+        <div className="grid w-full items-end gap-3 sm:grid-cols-[1fr_1.8fr_1fr] sm:gap-4 lg:gap-5">
+          <button
+            type="button"
+            onClick={() => setIndex(prevIdx)}
+            aria-label={t(`chapters.${chapterKeys[prevIdx]}.title`)}
+            className="group soft-shadow relative hidden h-[min(25dvh,184px)] cursor-pointer overflow-hidden rounded-[18px] bg-ecru sm:block lg:h-[min(27dvh,200px)]"
+          >
+            <Image
+              src={chapterImage[chapterKeys[prevIdx]]}
+              alt={t(`chapters.${chapterKeys[prevIdx]}.title`)}
+              fill
+              sizes="22vw"
+              className="object-cover object-center grayscale transition-all duration-500 ease-soft group-hover:scale-[1.04] group-hover:grayscale-0"
+            />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-midnight/55 via-midnight/10 to-transparent transition-opacity group-hover:opacity-60" />
+            <span className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 rounded-full bg-ink/75 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.08em] text-paper backdrop-blur-sm">
+              <span>← {String(prevIdx + 1).padStart(2, "0")}</span>
+              <span className="hidden xl:inline">{t(`chapters.${chapterKeys[prevIdx]}.short`)}</span>
             </span>
-            <button
-              type="button"
-              onClick={() => setIndex(nextIdx)}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-paper/92 text-sm text-ndop shadow-md active:scale-95"
-              aria-label={t("next")}
-            >
-              →
-            </button>
-          </div>
-        </div>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => setIndex(nextIdx)}
-          aria-label={t(`chapters.${chapterKeys[nextIdx]}.title`)}
-          className="group soft-shadow relative hidden h-[min(28dvh,200px)] overflow-hidden rounded-2xl bg-ecru sm:block lg:h-[min(30dvh,228px)]"
-        >
-          <Image
-            src={chapterImage[chapterKeys[nextIdx]]}
-            alt={t(`chapters.${chapterKeys[nextIdx]}.title`)}
-            fill
-            sizes="25vw"
-            className="object-cover object-top grayscale transition-all duration-500 ease-soft group-hover:scale-[1.04] group-hover:grayscale-0"
-          />
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/10 to-transparent transition-opacity group-hover:opacity-60" />
-          <span className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full bg-ink/70 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-            <span className="hidden lg:inline">{t(`chapters.${chapterKeys[nextIdx]}.short`)}</span>
-            <span>{String(nextIdx + 1).padStart(2, "0")} →</span>
-          </span>
-        </button>
+          <div
+            key={`photo-${current}`}
+            className="card-shadow relative h-[min(36dvh,276px)] min-h-[210px] overflow-hidden rounded-[20px] bg-ink animate-unfold lg:h-[min(38dvh,296px)]"
+          >
+            <Image
+              src={chapterImage[current]}
+              alt={t(`chapters.${current}.title`)}
+              fill
+              priority
+              sizes="(max-width: 640px) 95vw, 45vw"
+              className="object-cover object-[50%_58%]"
+            />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-midnight/30 via-transparent to-transparent" />
+            <div className="absolute inset-x-0 bottom-3 flex items-center justify-between px-3 sm:hidden">
+              <button
+                type="button"
+                onClick={() => setIndex(prevIdx)}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-paper/92 text-sm text-ink shadow-md active:scale-95"
+                aria-label={t("prev")}
+              >
+                ←
+              </button>
+              <span className="rounded-full bg-ink/70 px-3 py-1 text-[10px] font-medium text-paper backdrop-blur-sm">
+                {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                onClick={() => setIndex(nextIdx)}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-paper/92 text-sm text-ink shadow-md active:scale-95"
+                aria-label={t("next")}
+              >
+                →
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIndex(nextIdx)}
+            aria-label={t(`chapters.${chapterKeys[nextIdx]}.title`)}
+            className="group soft-shadow relative hidden h-[min(25dvh,184px)] cursor-pointer overflow-hidden rounded-[18px] bg-ecru sm:block lg:h-[min(27dvh,200px)]"
+          >
+            <Image
+              src={chapterImage[chapterKeys[nextIdx]]}
+              alt={t(`chapters.${chapterKeys[nextIdx]}.title`)}
+              fill
+              sizes="22vw"
+              className="object-cover object-center grayscale transition-all duration-500 ease-soft group-hover:scale-[1.04] group-hover:grayscale-0"
+            />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-midnight/55 via-midnight/10 to-transparent transition-opacity group-hover:opacity-60" />
+            <span className="absolute bottom-2.5 right-2.5 flex items-center gap-1.5 rounded-full bg-ink/75 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.08em] text-paper backdrop-blur-sm">
+              <span className="hidden xl:inline">{t(`chapters.${chapterKeys[nextIdx]}.short`)}</span>
+              <span>{String(nextIdx + 1).padStart(2, "0")} →</span>
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   );

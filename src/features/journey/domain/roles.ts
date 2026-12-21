@@ -1,10 +1,10 @@
 import type { SceneKey } from "./scenes";
 
 /**
- * Les 5 cartes interactives de l'accueil ouvrent chacune un chapitre unique
- * et fixent l'ordre des chapitres suivants.
+ * Les 4 cartes interactives de l'accueil ouvrent chacune un chapitre unique
+ * et fixent l'ordre des chapitres suivants. RSVP s'ouvre en sidebar via son bouton dédié.
  */
-export const roleIds = ["story", "schedule", "album", "infos", "rsvp"] as const;
+export const roleIds = ["story", "schedule", "album", "infos"] as const;
 export type RoleId = (typeof roleIds)[number];
 
 export interface Role {
@@ -14,14 +14,13 @@ export interface Role {
 }
 
 export const roles: readonly Role[] = [
-  { id: "story", path: ["histoire", "programme", "album", "infos", "jeux", "rsvp"] },
-  { id: "schedule", path: ["programme", "infos", "rsvp", "histoire", "album", "jeux"] },
-  { id: "album", path: ["album", "histoire", "programme", "jeux", "infos", "rsvp"] },
-  { id: "infos", path: ["infos", "programme", "rsvp", "histoire", "album", "jeux"] },
-  { id: "rsvp", path: ["rsvp", "programme", "infos", "histoire", "album", "jeux"] },
+  { id: "story", path: ["histoire", "programme", "album", "infos", "jeux"] },
+  { id: "schedule", path: ["programme", "infos", "histoire", "album", "jeux"] },
+  { id: "album", path: ["album", "histoire", "programme", "jeux", "infos"] },
+  { id: "infos", path: ["infos", "programme", "histoire", "album", "jeux"] },
 ];
 
-export const defaultPath: readonly SceneKey[] = ["histoire", "programme", "album", "infos", "jeux", "rsvp"];
+export const defaultPath: readonly SceneKey[] = ["histoire", "programme", "album", "infos", "jeux"];
 
 export const isRoleId = (value: unknown): value is RoleId =>
   typeof value === "string" && (roleIds as readonly string[]).includes(value);

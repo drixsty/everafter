@@ -1,3 +1,4 @@
+import type { SavedGameAnswers } from "@/features/games/domain/game-answers";
 import type { GuestStatus } from "@/shared/supabase/database.types";
 
 export interface Guest {
@@ -10,6 +11,7 @@ export interface Guest {
   readonly needsVisaLetter: boolean;
   readonly dietary: string | null;
   readonly message: string | null;
+  readonly gameAnswers: SavedGameAnswers | null;
   readonly status: GuestStatus;
   readonly days: readonly number[];
   readonly createdAt: string;

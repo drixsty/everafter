@@ -1,14 +1,28 @@
 "use server";
 
+import { parseGameAnswers } from "@/features/games/domain/game-answers";
 import { isSupabaseConfigured } from "@/shared/supabase/env";
 import { createSupabaseServerClient } from "@/shared/supabase/server";
 import { submitRsvp } from "../application/submit-rsvp";
 import type { RsvpFieldErrors } from "../domain/rsvp";
 import { createSupabaseRsvpWriter } from "../infrastructure/supabase-rsvp-writer";
 
+export interface RsvpSummary {
+  readonly firstName: string;
+  readonly lastName: string;
+  readonly partySize: number;
+  readonly days: readonly number[];
+  readonly phone: string;
+  readonly needsVisaLetter: boolean;
+  readonly hasQuiz: boolean;
+  readonly quizScore?: number;
+  readonly quizTotal?: number;
+  readonly whoCount: number;
+}
+
 export type RsvpFormState =
   | { readonly status: "idle" }
-  | { readonly status: "success" }
+  | { readonly status: "success"; readonly summary: RsvpSummary }
   | {
       readonly status: "invalid";
       readonly fieldErrors: RsvpFieldErrors;
@@ -43,6 +57,7 @@ const fromFormData = (form: FormData) => ({
   dietary: form.get("dietary") ?? undefined,
   message: form.get("message") ?? undefined,
   locale: form.get("locale"),
+  gameAnswers: parseGameAnswers(form.get("gameAnswers")),
 });
 
 /** Point d'entrée : FormData → cas d'usage → état du formulaire. */
@@ -50,11 +65,30 @@ export async function submitRsvpAction(previous: RsvpFormState, form: FormData):
   if (!isSupabaseConfigured()) return { status: "error", reason: "unavailable" };
 
   const supabase = await createSupabaseServerClient();
-  const outcome = await submitRsvp(createSupabaseRsvpWriter(supabase))(fromFormData(form));
+  const payload = fromFormData(form);
+  const outcome = await submitRsvp(createSupabaseRsvpWriter(supabase))(payload);
 
   if ("status" in outcome) {
     const attempt = previous.status === "invalid" ? previous.attempt + 1 : 1;
     return { ...outcome, values: toDraft(form), attempt };
   }
-  return outcome.ok ? { status: "success" } : { status: "error", reason: "server" };
+  if (!outcome.ok) return { status: "error", reason: "server" };
+
+  const gameAnswers = payload.gameAnswers;
+  const whoCount = Object.values(gameAnswers?.whoIsWho ?? {}).filter(Boolean).length;
+  return {
+    status: "success",
+    summary: {
+      firstName: String(payload.firstName ?? "").trim(),
+      lastName: String(payload.lastName ?? "").trim(),
+      partySize: Number(payload.partySize ?? 1),
+      days: payload.days.map(Number).filter((d) => d >= 1 && d <= 3).sort((a, b) => a - b),
+      phone: String(payload.phone ?? "").trim(),
+      needsVisaLetter: Boolean(payload.needsVisaLetter),
+      hasQuiz: Boolean(gameAnswers?.quiz),
+      quizScore: gameAnswers?.quiz?.score,
+      quizTotal: gameAnswers?.quiz?.total,
+      whoCount,
+    },
+  };
 }

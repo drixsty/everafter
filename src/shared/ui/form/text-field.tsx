@@ -20,8 +20,8 @@ export function TextField({ name, label, error, className, ...rest }: TextFieldP
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         className={cn(
-          "min-h-10 rounded-md border bg-paper px-3.5 text-sm text-ink outline-none transition-colors focus:border-ink",
-          error ? "border-terre" : "border-line hover:border-ink/35",
+          "min-h-11 rounded-xl border bg-paper px-4 text-sm text-ink outline-none transition-colors focus:border-cobalt focus:ring-2 focus:ring-cobalt/12",
+          error ? "border-terre" : "border-line hover:border-ink/25",
         )}
         {...rest}
       />

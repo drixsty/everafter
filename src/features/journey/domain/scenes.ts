@@ -1,8 +1,8 @@
 /**
- * Architecture du site : 6 chapitres essentiels et équilibrés.
- * Voyage et Traditions sont regroupés proprement à l'intérieur d'Infos.
+ * Architecture du site : 5 chapitres essentiels et équilibrés.
+ * Voyage et Traditions sont regroupés dans Infos ; RSVP s'ouvre en sidebar partagée.
  */
-export const sceneKeys = ["histoire", "programme", "album", "infos", "jeux", "rsvp"] as const;
+export const sceneKeys = ["histoire", "programme", "album", "infos", "jeux"] as const;
 export type SceneKey = (typeof sceneKeys)[number];
 
 export type SceneColor = "gold" | "ndop" | "cobalt" | "slate" | "stone" | "sage";
@@ -24,7 +24,6 @@ export const scenes: readonly Scene[] = [
   { key: "album", number: 3, href: "/album", color: "cobalt", sticker: "plane", runtime: 120 },
   { key: "infos", number: 4, href: "/infos", color: "slate", sticker: "gift", runtime: 210 },
   { key: "jeux", number: 5, href: "/jeux", color: "stone", sticker: "dice", runtime: 240 },
-  { key: "rsvp", number: 6, href: "/rsvp", color: "sage", sticker: "envelope", runtime: 120 },
 ];
 
 export const sceneOf = (key: SceneKey): Scene => {

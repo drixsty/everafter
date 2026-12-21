@@ -1,43 +1,43 @@
 @import "tailwindcss";
 
 /*
- * Everafter — direction artistique contemporaine
- * Albâtre minéral (#F5F4F1), vert forêt obsidienne (#152822),
- * terre cuite ambrée (#B86F4C), émeraude botanique (#1F6B52) et argile (#A63A33).
+ * Everafter — direction artistique épurée (référence Blobs)
+ * Blanc galerie (#F9FAFB), encre obsidienne (#111318), bleu cobalt (#2755E6),
+ * terre cuite (#C76D45), sauge douce (#4B8A60) et gris ardoise (#555C68).
  */
 @theme {
   /* Surfaces */
-  --color-cream: #f5f4f1;
+  --color-cream: #f9fafb;
   --color-paper: #ffffff;
-  --color-ecru: #eceae4;
-  --color-grid: #e2dfd7;
-  --color-line: #e3e0d8;
-  --color-snow: #f5f4f1;
-  --color-midnight: #0e1915;
+  --color-ecru: #f1f3f6;
+  --color-grid: #e5e8ee;
+  --color-line: #e8ecf1;
+  --color-snow: #f9fafb;
+  --color-midnight: #0f1116;
 
   /* Encres à fort contraste (WCAG AA/AAA) */
-  --color-ink: #121514;
-  --color-graphite: #232826;
-  --color-zinc: #454c49;
-  --color-muted: #68706c;
+  --color-ink: #111318;
+  --color-graphite: #232730;
+  --color-zinc: #555c68;
+  --color-muted: #7b8492;
 
-  /* Couleurs signatures */
-  --color-ndop: #152822;
-  --color-cobalt: #213f35;
-  --color-ndop-soft: #cad8d1;
-  --color-gold: #b86f4c;
-  --color-champagne: #f0e2d8;
-  --color-slate-accent: #2c473e;
-  --color-bronze: #8f4f32;
-  --color-stone: #575f5b;
-  --color-sage: #1f6b52;
-  --color-terre: #a63a33;
+  /* Palette signature */
+  --color-ndop: #111318;
+  --color-cobalt: #2755e6;
+  --color-ndop-soft: #e5ecfc;
+  --color-gold: #c76d45;
+  --color-champagne: #f7ece6;
+  --color-slate-accent: #4c8ef7;
+  --color-bronze: #9e4f2c;
+  --color-stone: #555c68;
+  --color-sage: #4b8a60;
+  --color-terre: #c04438;
 
-  /* Typographie */
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  /* Typographie Neo-Grotesk unifiée */
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Inter", system-ui, -apple-system, sans-serif;
   --font-signature: "Antonio", "Arial Narrow", sans-serif;
 
   /* Courbes tactiles */
@@ -129,22 +129,22 @@
     overflow-x: clip;
   }
   ::selection {
-    @apply bg-ndop text-paper;
+    @apply bg-cobalt text-paper;
   }
   :focus-visible {
-    @apply rounded-md outline-2 outline-offset-2 outline-gold;
+    @apply rounded-lg outline-2 outline-offset-2 outline-cobalt;
   }
 }
 
 @layer components {
   .label-mono {
-    @apply font-mono text-[10px] uppercase tracking-[0.16em] text-muted;
+    @apply font-mono text-[10px] uppercase tracking-[0.14em] text-muted;
   }
   .title-display {
-    @apply font-display font-medium tracking-[-0.02em] leading-[1.03];
+    @apply font-display font-bold tracking-[-0.04em] leading-[1.03];
   }
   .title-section {
-    @apply font-sans font-semibold tracking-[-0.02em] leading-[1.15];
+    @apply font-sans font-semibold tracking-[-0.03em] leading-[1.15];
   }
   .signature {
     @apply font-signature font-bold uppercase tracking-[0.04em];
@@ -156,34 +156,34 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
-  /* Table lumineuse minérale pour le dossier d'accueil */
+  /* Surface studio claire lumineuse pour l'accueil */
   .linen-surface {
-    background-color: #f4f3ef;
+    background-color: #f9fafb;
     background-image:
-      radial-gradient(ellipse 80% 58% at 50% 42%, #ffffff 0%, transparent 72%),
-      radial-gradient(ellipse 62% 52% at 88% 88%, rgba(184, 111, 76, 0.13) 0%, transparent 62%),
-      radial-gradient(ellipse 58% 52% at 12% 14%, rgba(21, 40, 34, 0.09) 0%, transparent 62%);
+      radial-gradient(ellipse 80% 56% at 50% 40%, #ffffff 0%, transparent 72%),
+      radial-gradient(ellipse 52% 48% at 85% 86%, rgba(76, 142, 247, 0.08) 0%, transparent 62%),
+      radial-gradient(ellipse 50% 48% at 14% 16%, rgba(199, 109, 69, 0.07) 0%, transparent 62%);
   }
-  /* Ombres matérielles multicouches */
+  /* Ombres aériennes douces */
   .soft-shadow {
     box-shadow:
-      0 1px 2px rgb(18 21 20 / 0.04),
-      0 8px 24px -10px rgb(18 21 20 / 0.09),
-      0 22px 44px -22px rgb(21 40 34 / 0.13);
+      0 1px 2px rgb(17 19 24 / 0.03),
+      0 8px 24px -10px rgb(17 19 24 / 0.07),
+      0 20px 44px -22px rgb(39 85 230 / 0.06);
   }
   .card-shadow {
     box-shadow:
-      0 2px 6px rgb(18 21 20 / 0.07),
-      0 16px 34px -12px rgb(21 40 34 / 0.24),
-      0 32px 60px -26px rgb(18 21 20 / 0.28);
+      0 2px 6px rgb(17 19 24 / 0.05),
+      0 16px 34px -14px rgb(17 19 24 / 0.14),
+      0 30px 56px -24px rgb(39 85 230 / 0.1);
   }
   .folio-shadow {
     box-shadow:
-      0 1px 0 rgb(255 255 255 / 0.2) inset,
-      0 -1px 0 rgb(0 0 0 / 0.25) inset,
-      0 6px 14px rgb(18 21 20 / 0.15),
-      0 28px 54px -16px rgb(21 40 34 / 0.44),
-      0 52px 92px -30px rgb(18 21 20 / 0.38);
+      0 1px 0 rgb(255 255 255 / 0.18) inset,
+      0 -1px 0 rgb(0 0 0 / 0.22) inset,
+      0 8px 18px rgb(17 19 24 / 0.1),
+      0 28px 54px -18px rgb(17 19 24 / 0.28),
+      0 48px 80px -30px rgb(39 85 230 / 0.18);
   }
 }
 
@@ -196,46 +196,77 @@
   }
 }
 
-/* ─── Transitions fluides entre chapitres (React <ViewTransition>). ─── */
+/* ─── Transitions fluides entre accueil et chapitres (React <ViewTransition>). ─── */
 ::view-transition-old(.scene-forward) {
-  animation: 190ms var(--ease-soft) both scene-out;
+  animation: 240ms var(--ease-soft) both scene-out;
 }
 ::view-transition-new(.scene-forward) {
-  animation: 390ms var(--ease-soft) 60ms both scene-in;
+  animation: 340ms var(--ease-soft) both scene-in;
 }
 ::view-transition-old(.scene-back) {
-  animation: 190ms var(--ease-soft) both scene-out-back;
+  animation: 240ms var(--ease-soft) both scene-out-back;
 }
 ::view-transition-new(.scene-back) {
-  animation: 390ms var(--ease-soft) 60ms both scene-in-back;
+  animation: 340ms var(--ease-soft) both scene-in-back;
 }
-::view-transition-group(.morph) {
-  animation-duration: 460ms;
-  animation-timing-function: var(--ease-soft);
+::view-transition-old(.home-exit) {
+  animation: 260ms var(--ease-soft) both home-fade-out;
+}
+::view-transition-new(.home-enter) {
+  animation: 320ms var(--ease-soft) both home-fade-in;
+}
+::view-transition-group(scene-header) {
+  animation: none;
+  z-index: 40;
+}
+::view-transition-old(scene-header),
+::view-transition-new(scene-header) {
+  animation: none;
+}
+
+@keyframes home-fade-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+@keyframes home-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 @keyframes scene-out {
   to {
     opacity: 0;
-    transform: translateX(-22px);
+    transform: translateX(-16px);
   }
 }
 @keyframes scene-in {
   from {
     opacity: 0;
-    transform: translateX(26px);
+    transform: translateX(18px);
   }
 }
 @keyframes scene-out-back {
   to {
     opacity: 0;
-    transform: translateX(22px);
+    transform: translateX(16px);
   }
 }
 @keyframes scene-in-back {
   from {
     opacity: 0;
-    transform: translateX(-26px);
+    transform: translateX(-18px);
   }
 }
 

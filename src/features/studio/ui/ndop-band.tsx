@@ -11,7 +11,7 @@ const DIAMONDS = 22;
 /** Bandeau géométrique compact inspiré du tissu ndop. */
 export function NdopBand({ className, clue }: NdopBandProps) {
   return (
-    <div className={cn("flex items-center justify-between gap-2 overflow-hidden rounded-xl bg-ndop px-4 py-3 sm:px-5 sm:py-3.5", className)}>
+    <div className={cn("flex items-center justify-between gap-2 overflow-hidden rounded-2xl bg-ink px-4 py-3.5 sm:px-5", className)}>
       {Array.from({ length: DIAMONDS }, (_, index) =>
         index === 13 && clue ? (
           <span key={index} className="shrink-0">{clue}</span>

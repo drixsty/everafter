@@ -40,29 +40,24 @@ export function ClueReveal({ id, letter, onClose }: ClueRevealProps) {
       onClick={onClose}
     >
       <div
-        className="card-shadow w-full max-w-sm overflow-hidden rounded-2xl bg-paper ring-1 ring-ink/10 animate-unfold"
+        className="card-shadow w-full max-w-sm overflow-hidden rounded-[24px] bg-paper ring-1 ring-ink/8 animate-unfold"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex flex-col items-center gap-4 bg-ndop px-6 py-7 text-center text-paper">
-          <span className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-champagne/90">
-            <span aria-hidden className="h-px w-5 bg-gold/60" />
+        <div className="flex flex-col items-center gap-4 bg-ink px-6 py-7 text-center text-paper">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-paper/85">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-slate-accent" />
             <span>{t("found")}</span>
-            <span aria-hidden className="h-px w-5 bg-gold/60" />
           </span>
 
-          <div className="relative flex h-20 w-20 items-center justify-center">
-            <span
-              aria-hidden
-              className="absolute inset-1.5 rotate-45 rounded-[3px] bg-white/10 ring-1 ring-gold/70"
-            />
-            <span className="relative font-serif text-4xl font-medium text-champagne">
+          <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-cobalt text-paper shadow-sm">
+            <span className="text-4xl font-bold tracking-[-0.04em]">
               {letter}
             </span>
           </div>
         </div>
 
         <div className="flex flex-col items-center gap-3 px-6 py-6 text-center sm:px-7">
-          <h2 id={`clue-${id}-title`} className="title-display text-3xl text-ndop">
+          <h2 id={`clue-${id}-title`} className="title-display text-3xl text-ink">
             {t(`items.${id}.title`)}
           </h2>
           <p className="max-w-xs text-sm leading-relaxed text-zinc">
@@ -72,7 +67,7 @@ export function ClueReveal({ id, letter, onClose }: ClueRevealProps) {
             type="button"
             onClick={onClose}
             autoFocus
-            className="mt-3 inline-flex min-h-10 w-full items-center justify-center rounded-md bg-ndop px-5 text-[13px] font-medium text-paper transition-colors hover:bg-cobalt"
+            className="mt-3 inline-flex min-h-10 w-full cursor-pointer items-center justify-center rounded-full bg-ink px-5 text-[13px] font-medium text-paper transition-colors hover:bg-cobalt"
           >
             {tNav("close")}
           </button>
