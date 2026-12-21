@@ -8,7 +8,7 @@ describe("chasse aux indices", () => {
     expect(markFound(markFound([], "home"), "home")).toEqual(["home"]);
   });
 
-  it("est complète quand les huit indices sont trouvés", () => {
+  it("est complète quand les 8 indices sont trouvés", () => {
     const all = clueCatalog.reduce<readonly ClueId[]>((found, clue) => markFound(found, clue.id), []);
     expect(isComplete(all, clueCatalog)).toBe(true);
     expect(isComplete(["home"], clueCatalog)).toBe(false);

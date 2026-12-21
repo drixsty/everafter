@@ -5,7 +5,7 @@
 1. **Informer** sans ambiguïté : dates, lieux, tenues, démarches de voyage.
 2. **Accueillir** chaque invité selon sa situation (étranger, famille, Douala, curieux, pressé, infos pratiques).
 3. **Structurer** avec retenue : un récit clair en 6 chapitres numérotés, avec une signature discrète.
-4. **Proposer** trois activités sobrement intégrées : huit losanges ndop, quiz culturel et memory.
+4. **Proposer** trois activités sobrement intégrées : 8 losanges ndop, quiz culturel et memory.
 
 ## La voix
 
