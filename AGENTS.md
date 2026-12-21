@@ -30,7 +30,7 @@ Lis ce fichier en entier avant de toucher au code. Il donne le contexte, les rè
 3. **Ne rien inventer** sur le mariage (lieux, horaires, prix, hôtels) : laisser « À confirmer » et le signaler.
 4. **Sécurité** : écritures publiques uniquement via les fonctions SQL `security definer` ; RLS sur toutes les tables ; Server Actions qui valident (zod) et appellent `requireAccess()`. Jamais de clé `service_role` dans le code.
 5. **Accessibilité** : clavier, focus visible (`:focus-visible`), `prefers-reduced-motion`, contrastes AA/AAA, `aria-haspopup="dialog"` / `role="dialog"`. Toute animation doit dégrader proprement.
-6. **Avant de rendre** : `npm run typecheck`, `npm run lint`, `npm test` et `npm run build` doivent passer (et `npm run test:db` hors bug de chemin Windows ci-dessous).
+6. **Avant de rendre** : `npm run typecheck`, `npm run lint`, `npm test`, `npm run test:db` et `npm run build` doivent passer.
 
 ## Directives produit / UI actées (ne pas revenir en arrière)
 
@@ -55,7 +55,7 @@ Lis ce fichier en entier avant de toucher au code. Il donne le contexte, les rè
 - `src/shared/lib/cn.ts` utilise `clsx` seul (sans `tailwind-merge`) : ne pas passer de classes Tailwind concurrentes via `className`.
 - `next/image` en `fill` dans un conteneur flex exige une hauteur garantie (`aspect-[...]` + `shrink-0`) pour éviter l'avertissement `height of 0`.
 - Le quiz est lu au build (`"use cache"`) : après modification du YAML, relancer le serveur ou rebuild. Un YAML invalide fait échouer le build avec un message précis.
-- `npm run test:db` échoue actuellement sous Windows à cause d'une double lettre de lecteur (`C:\C:\...`) dans `supabase/tests/migration.test.mjs`.
+- `npm run test:db` exécute désormais les 3 migrations sur PGlite sous Windows (`fileURLToPath`).
 - `public/media/save-the-date.mp4` pèse ~89,72 Mo (avertissement GitHub > 50 Mo ; à compresser vers 5–15 Mo et pivoter nativement avant la mise en ligne). `save-the-date.jpg` a été supprimé (pas de `poster` sur `<video>`).
 
 ## Où modifier quoi
@@ -89,7 +89,7 @@ Lis ce fichier en entier avant de toucher au code. Il donne le contexte, les rè
 npm install
 cp .env.example .env.local     # renseigner Supabase
 npm run dev                    # http://localhost:3000 (fr) et /en
-npm run typecheck && npm run lint && npm test && npm run build
+npm run typecheck && npm run lint && npm test && npm run test:db && npm run build
 ```
 
 <!-- BEGIN:nextjs-agent-rules -->

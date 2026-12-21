@@ -1,11 +1,13 @@
-// Test de la migration sur un Postgres embarqué (PGlite), avec des stubs Supabase.
+// Test de toutes les migrations sur Postgres embarqué (PGlite), avec stubs Supabase.
 // npm run test:db
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const db = new PGlite({ extensions: { pgcrypto } });
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 
 // Stubs Supabase : schéma auth, rôles, schéma extensions.
 await db.exec(`
@@ -18,9 +20,11 @@ await db.exec(`
   grant usage on schema public, auth, extensions to anon, authenticated;
   grant execute on function auth.uid() to anon, authenticated;
 `);
-await db.exec(readFileSync(`${root}/migrations/20261220000000_init.sql`, "utf8"));
+await db.exec(readFileSync(join(root, "migrations", "20261220000000_init.sql"), "utf8"));
+await db.exec(readFileSync(join(root, "migrations", "20261220010000_album.sql"), "utf8"));
+await db.exec(readFileSync(join(root, "migrations", "20261221000000_rsvp_game_answers.sql"), "utf8"));
 await db.exec(`grant select, insert, update, delete on all tables in schema public to anon, authenticated;`);
-await db.exec(readFileSync(`${root}/seed.sql`, "utf8"));
+await db.exec(readFileSync(join(root, "seed.sql"), "utf8"));
 
 const ADMIN = "11111111-1111-1111-1111-111111111111";
 const GUARD = "22222222-2222-2222-2222-222222222222";
@@ -34,14 +38,24 @@ const as = async (role, sub, sql, params = []) => {
 const check = (label, cond) => { console.log(cond ? "✓" : "✗", label); if (!cond) process.exitCode = 1; };
 const fails = async (fn) => { try { await fn(); return false; } catch (e) { return e.message; } };
 
-// 1. RSVP anonyme
+// 1. RSVP anonyme + réponses aux jeux (migration 20261221000000)
+const gamePayload = JSON.stringify({ quiz: { score: 6, total: 7 }, whoIsWho: { firstMove: "first" } });
 const [{ submit_rsvp: guestId }] = await as("anon", null,
-  `select public.submit_rsvp('Marie','Test','+237699000000','marie@example.com','fr',2,true,null,'Hâte !', array[2,3])`);
-check("un invité anonyme peut répondre", !!guestId);
+  `select public.submit_rsvp('Marie','Test','+237699000000','marie@example.com','fr',2,true,null,'Hâte !', array[2,3], $1::jsonb)`,
+  [gamePayload]);
+check("un invité anonyme peut répondre avec réponses aux jeux", !!guestId);
 check("RLS : un anonyme ne lit aucun invité", (await as("anon", null, "select * from public.guests")).length === 0);
 check("RLS : la sécurité ne lit pas les invités", (await as("authenticated", GUARD, "select * from public.guests")).length === 0);
 check("l'admin lit les invités", (await as("authenticated", ADMIN, "select * from public.guests")).length === 3);
-check("réponse en attente par défaut", (await as("authenticated", ADMIN, `select status from public.guests where id = $1`, [guestId]))[0].status === "pending");
+const [guestRow] = await as("authenticated", ADMIN, `select status, game_answers from public.guests where id = $1`, [guestId]);
+check("réponse en attente par défaut", guestRow.status === "pending");
+check("réponses aux jeux enregistrées en jsonb", guestRow.game_answers?.quiz?.score === 6 && guestRow.game_answers?.whoIsWho?.firstMove === "first");
+
+// 1b. RSVP sans jeux (ou JSON non-objet ignoré)
+const [{ submit_rsvp: guestNoGameId }] = await as("anon", null,
+  `select public.submit_rsvp('Paul','Demo','+237699000002',null,'fr',1,false,null,null, array[1], '[1,2]'::jsonb)`);
+const [noGameRow] = await as("authenticated", ADMIN, `select game_answers from public.guests where id = $1`, [guestNoGameId]);
+check("game_answers non-objet ramené à null", noGameRow.game_answers === null);
 
 // 2. Invitation refusée tant que non validée
 check("pas d'invitation avant validation",
@@ -82,3 +96,18 @@ const [{ h: h2 }] = (await db.query(`select encode(extensions.digest($1, 'sha256
 check("ancienne invitation scannée : annulée", (await as("authenticated", GUARD, `select * from public.redeem_invitation($1, 3)`, [h]))[0].outcome === "revoked");
 check("nouvelle invitation : accès accordé", (await as("authenticated", GUARD, `select * from public.redeem_invitation($1, 3)`, [h2]))[0].outcome === "ok");
 check("staff_role() renvoie le rôle", (await as("authenticated", GUARD, `select public.staff_role() as r`))[0].r === "security");
+
+// 7. Album participatif (migration 20261220010000)
+check("album : chemin invalide refusé",
+  String(await fails(() => as("anon", null, `select public.submit_album_photo('../hack.jpg', 'x', 'y', 'guests')`))).includes("invalid_storage_path"));
+const [{ submit_album_photo: photoId }] = await as("anon", null,
+  `select public.submit_album_photo('guests/demo-1.jpg', 'Souvenir', 'Awa', 'guests')`);
+check("album : un invité peut déposer une photo", !!photoId);
+check("album : masquée par défaut côté public", (await as("anon", null, `select * from public.list_public_album_photos()`)).length === 0);
+check("album : la sécurité ne modère pas", (await as("authenticated", GUARD, `select * from public.album_photos`)).length === 0);
+check("album : l'admin voit la photo en attente", (await as("authenticated", ADMIN, `select * from public.album_photos`)).length === 1);
+await as("authenticated", ADMIN, `update public.album_photos set visible = true where id = $1`, [photoId]);
+const pubPhotos = await as("anon", null, `select * from public.list_public_album_photos()`);
+check("album : visible côté public après validation admin", pubPhotos.length === 1 && pubPhotos[0].title === "Souvenir");
+await as("authenticated", ADMIN, `delete from public.album_photos where id = $1`, [photoId]);
+check("album : suppression admin OK", (await as("authenticated", ADMIN, `select * from public.album_photos`)).length === 0);

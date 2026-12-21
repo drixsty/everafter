@@ -38,8 +38,8 @@ Les variables `NEXT_PUBLIC_*` doivent être présentes **au moment du build**.
 | --- | --- |
 | `npm run dev` / `build` / `start` | Next.js |
 | `npm run typecheck` · `npm run lint` | TypeScript, ESLint |
-| `npm test` | Tests unitaires du domaine (Vitest — 8 fichiers / 38 tests) |
-| `npm run test:db` | Migrations exécutées sur Postgres embarqué (PGlite) — *bug de chemin Windows connu dans `supabase/tests/migration.test.mjs`* |
+| `npm test` | Tests unitaires, applicatifs, UI/UX et parité i18n (Vitest — 25 fichiers / 104 tests) |
+| `npm run test:db` | 3 migrations exécutées sur Postgres embarqué (PGlite — 31 vérifications RLS, rôles, album, jeux, invitations, scans) |
 | `npm run db:start` · `db:reset` · `db:types` | Supabase local (CLI) |
 
 ## Supabase
