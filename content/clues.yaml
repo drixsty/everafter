@@ -1,0 +1,94 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Chasse aux 8 losanges — Everafter
+#
+# Modifier le mot secret, le message final (`reward`) ou les textes des 8
+# indices ci-dessous. Chaque `letterIndex` indique la position de la lettre
+# dans le mot secret (0 = première lettre) et doit être unique.
+# Les mots secrets français et anglais doivent avoir autant de lettres que
+# d'indices configurés.
+# Les `id` correspondent aux emplacements des losanges sur le site :
+# home, programme, voyage, traditions, jeux, infos, rsvp, credits.
+# Le fichier est validé au build : une erreur bloque la mise en ligne.
+# ─────────────────────────────────────────────────────────────────────────────
+version: 1
+
+secretWord:
+  fr: ENSEMBLE
+  en: TOGETHER
+
+reward:
+  fr: Le message des mariés apparaîtra ici.
+  en: The couple's message will appear here.
+
+clues:
+  - id: home
+    letterIndex: 3
+    fr:
+      title: La rencontre
+      story: Toutes les belles histoires commencent par un regard.
+    en:
+      title: How we met
+      story: Every beautiful story begins with a glance.
+
+  - id: programme
+    letterIndex: 0
+    fr:
+      title: Trois jours
+      story: "La dot, la mairie, l'église : trois temps pour une même promesse."
+    en:
+      title: Three days
+      story: "The dowry, city hall and church: three moments for one promise."
+
+  - id: voyage
+    letterIndex: 6
+    fr:
+      title: La traversée
+      story: Merci à tous ceux qui traverseront des océans pour être là.
+    en:
+      title: The journey
+      story: Thank you to everyone crossing oceans to be with us.
+
+  - id: traditions
+    letterIndex: 1
+    fr:
+      title: Le losange
+      story: Symbole discret du ndop, le tissu indigo et blanc des Bamiléké.
+    en:
+      title: The diamond
+      story: A quiet symbol of ndop, the indigo and white cloth of the Bamileke.
+
+  - id: jeux
+    letterIndex: 7
+    fr:
+      title: La curiosité
+      story: Les détails cachés rendent la fête encore plus belle.
+    en:
+      title: Curiosity
+      story: Hidden details make the celebration even sweeter.
+
+  - id: infos
+    letterIndex: 4
+    fr:
+      title: L'attention
+      story: Les petites attentions font les plus grands souvenirs.
+    en:
+      title: Thoughtfulness
+      story: Little gestures make the warmest memories.
+
+  - id: rsvp
+    letterIndex: 2
+    fr:
+      title: Votre réponse
+      story: Un oui qui compte autant que le nôtre.
+    en:
+      title: Your reply
+      story: A yes that means as much as ours.
+
+  - id: credits
+    letterIndex: 5
+    fr:
+      title: Jusqu'au bout
+      story: Merci d'avoir lu ces pages jusqu'à la dernière ligne.
+    en:
+      title: All the way
+      story: Thank you for reading all the way to the very last line.

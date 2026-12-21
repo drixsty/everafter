@@ -59,7 +59,7 @@ export default function InvitationPage({ params }: InvitationPageProps) {
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 65% 55% at 18% 20%, rgba(39,85,230,0.18), transparent 65%), radial-gradient(ellipse 55% 45% at 86% 84%, rgba(199,109,69,0.12), transparent 65%)",
+            "radial-gradient(ellipse 65% 55% at 18% 20%, rgba(15,61,58,0.18), transparent 65%), radial-gradient(ellipse 55% 45% at 86% 84%, rgba(245,218,191,0.12), transparent 65%)",
         }}
       />
       <div className="relative z-10 flex w-full justify-center">

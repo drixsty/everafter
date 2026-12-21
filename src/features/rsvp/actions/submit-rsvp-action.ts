@@ -1,6 +1,7 @@
 "use server";
 
 import { parseGameAnswers } from "@/features/games/domain/game-answers";
+import { yamlWhoIsWhoSource } from "@/features/games/who-is-who/infrastructure/yaml-who-is-who-source";
 import { isSupabaseConfigured } from "@/shared/supabase/env";
 import { createSupabaseServerClient } from "@/shared/supabase/server";
 import { submitRsvp } from "../application/submit-rsvp";
@@ -46,7 +47,7 @@ const toDraft = (form: FormData): RsvpDraft => ({
   needsVisaLetter: form.get("needsVisaLetter") === "on",
 });
 
-const fromFormData = (form: FormData) => ({
+const fromFormData = (form: FormData, allowedWhoIds?: readonly string[]) => ({
   firstName: form.get("firstName"),
   lastName: form.get("lastName"),
   phone: form.get("phone"),
@@ -57,16 +58,20 @@ const fromFormData = (form: FormData) => ({
   dietary: form.get("dietary") ?? undefined,
   message: form.get("message") ?? undefined,
   locale: form.get("locale"),
-  gameAnswers: parseGameAnswers(form.get("gameAnswers")),
+  gameAnswers: parseGameAnswers(form.get("gameAnswers"), allowedWhoIds),
 });
 
 /** Point d'entrée : FormData → cas d'usage → état du formulaire. */
 export async function submitRsvpAction(previous: RsvpFormState, form: FormData): Promise<RsvpFormState> {
   if (!isSupabaseConfigured()) return { status: "error", reason: "unavailable" };
 
+  const locale = form.get("locale") === "en" ? "en" : "fr";
+  const whoConfig = await yamlWhoIsWhoSource.load(locale);
+  const allowedWhoIds = whoConfig.questions.map((question) => question.id);
+
   const supabase = await createSupabaseServerClient();
-  const payload = fromFormData(form);
-  const outcome = await submitRsvp(createSupabaseRsvpWriter(supabase))(payload);
+  const payload = fromFormData(form, allowedWhoIds);
+  const outcome = await submitRsvp(createSupabaseRsvpWriter(supabase), allowedWhoIds)(payload);
 
   if ("status" in outcome) {
     const attempt = previous.status === "invalid" ? previous.attempt + 1 : 1;

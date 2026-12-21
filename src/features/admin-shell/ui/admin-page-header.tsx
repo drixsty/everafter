@@ -1,5 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
-import { couple } from "@/config/wedding";
+import { useWedding } from "@/features/wedding/ui/wedding-provider";
 
 interface AdminPageHeaderProps {
   readonly index: string;
@@ -7,8 +9,9 @@ interface AdminPageHeaderProps {
   readonly aside?: ReactNode;
 }
 
-/** En-tête éditorial des écrans d'administration, signé Lonside Studio. */
+/** En-tête éditorial des écrans d'administration, signé studio. */
 export function AdminPageHeader({ index, title, aside }: AdminPageHeaderProps) {
+  const { couple } = useWedding();
   return (
     <div className="flex flex-col gap-4 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between">
       <div className="flex flex-col gap-2">

@@ -35,7 +35,7 @@ export function NextScene({ current }: { readonly current: SceneKey }) {
           </SceneLink>
           <SceneLink
             href="/rsvp"
-            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-cobalt px-4 text-xs font-semibold text-paper shadow-[0_8px_20px_-6px_rgba(39,85,230,0.5)] transition-colors hover:bg-ink sm:flex-initial sm:px-5"
+            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-cobalt px-4 text-xs font-semibold text-paper shadow-[0_8px_20px_-6px_rgba(15,61,58,0.5)] transition-colors hover:bg-ink sm:flex-initial sm:px-5"
           >
             <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-paper/90" />
             <span className="whitespace-nowrap">{tCommon("confirmPresence")}</span>

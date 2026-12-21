@@ -90,7 +90,7 @@ export function RoleCard({ role, order, open, onHoverScene }: RoleCardProps) {
           "md:hover:z-20 md:hover:-translate-y-1.5 md:hover:rotate-0",
         )}
       >
-        <article className="relative flex w-full flex-col gap-2.5 overflow-hidden rounded-[24px] bg-paper/94 p-3 pt-4 shadow-[0_14px_34px_-16px_rgba(17,19,24,0.22)] ring-1 ring-ink/8 backdrop-blur-md transition-all duration-300 group-hover:bg-paper group-hover:shadow-[0_24px_46px_-18px_rgba(17,19,24,0.3)] group-hover:ring-cobalt/30">
+        <article className="relative flex w-full flex-col gap-2.5 overflow-hidden rounded-[24px] bg-paper/94 p-3 pt-4 shadow-[0_14px_34px_-16px_rgba(15,61,58,0.22)] ring-1 ring-ink/8 backdrop-blur-md transition-all duration-300 group-hover:bg-paper group-hover:shadow-[0_24px_46px_-18px_rgba(15,61,58,0.3)] group-hover:ring-cobalt/30">
           {/* Encoche du badge en haut au centre */}
           <span
             aria-hidden

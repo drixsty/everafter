@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, useState, type PointerEvent } from "react";
 import { useTranslations } from "next-intl";
-import { city, couple, saveTheDate, weddingStartsAt } from "@/config/wedding";
+import { useWedding } from "@/features/wedding/ui/wedding-provider";
 import { roles } from "@/features/journey/domain/roles";
 import { type SceneKey } from "@/features/journey/domain/scenes";
 import { sceneImage } from "@/features/journey/ui/scene-color";
@@ -21,6 +21,7 @@ import { RoleCard } from "./role-card";
 export function FolderDeck() {
   const t = useTranslations("home");
   const tCommon = useTranslations("common");
+  const { couple, city, startsAt, monthBadge, saveTheDateVideo } = useWedding();
   const [open, setOpen] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
   const [hoveredScene, setHoveredScene] = useState<SceneKey | null>(null);
@@ -81,7 +82,7 @@ export function FolderDeck() {
         className="pointer-events-none absolute inset-0 overflow-hidden bg-midnight"
       >
         <video
-          src={saveTheDate.src}
+          src={saveTheDateVideo}
           autoPlay
           muted
           loop
@@ -167,7 +168,7 @@ export function FolderDeck() {
               aria-hidden
               className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-gold/70 to-transparent"
             />
-            <span className="relative z-10 flex h-20 w-20 items-center justify-center rounded-full border border-white/25 bg-cobalt text-paper shadow-[0_12px_28px_rgba(39,85,230,0.42),inset_0_1px_1px_rgba(255,255,255,0.35)] transition-transform duration-500 ease-soft group-hover:scale-105 sm:h-24 sm:w-24 lg:h-28 lg:w-28">
+            <span className="relative z-10 flex h-20 w-20 items-center justify-center rounded-full border border-white/25 bg-cobalt text-paper shadow-[0_12px_28px_rgba(15,61,58,0.42),inset_0_1px_1px_rgba(255,255,255,0.35)] transition-transform duration-500 ease-soft group-hover:scale-105 sm:h-24 sm:w-24 lg:h-28 lg:w-28">
               <span className="text-xl font-bold tracking-[-0.02em] sm:text-2xl lg:text-3xl">
                 {couple.initials}
               </span>
@@ -198,7 +199,7 @@ export function FolderDeck() {
           <div className="flex flex-col items-center gap-1 md:items-start">
             <span className="inline-flex items-center gap-2 rounded-full bg-paper/85 px-3 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-zinc shadow-sm ring-1 ring-ink/8 backdrop-blur-md">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-cobalt" />
-              <span>{city} · 04.2027</span>
+              <span>{city} · {monthBadge}</span>
             </span>
 
             <h1 className="title-display flex flex-wrap items-center justify-center gap-x-2 text-3xl leading-[0.98] sm:text-4xl md:justify-start lg:text-[3rem]">
@@ -209,7 +210,7 @@ export function FolderDeck() {
             </h1>
           </div>
 
-          <Countdown target={weddingStartsAt} tone="light" className="md:max-w-[372px] lg:max-w-[408px]" />
+          <Countdown target={startsAt} tone="light" className="md:max-w-[372px] lg:max-w-[408px]" />
         </div>
 
         {/* Fil tendu courbe dégradé + 4 cartes badges alignées exactement sur la courbe (desktop) */}
@@ -222,10 +223,10 @@ export function FolderDeck() {
           >
             <defs>
               <linearGradient id="home-wire-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#111318" stopOpacity="0" />
-                <stop offset="10%" stopColor="#111318" stopOpacity="0.28" />
-                <stop offset="90%" stopColor="#111318" stopOpacity="0.28" />
-                <stop offset="100%" stopColor="#111318" stopOpacity="0" />
+                <stop offset="0%" stopColor="#0f3d3a" stopOpacity="0" />
+                <stop offset="10%" stopColor="#0f3d3a" stopOpacity="0.28" />
+                <stop offset="90%" stopColor="#0f3d3a" stopOpacity="0.28" />
+                <stop offset="100%" stopColor="#0f3d3a" stopOpacity="0" />
               </linearGradient>
             </defs>
             <path d="M0 4 Q600 32 1200 4" fill="none" stroke="url(#home-wire-gradient)" strokeWidth="1.35" />
@@ -300,7 +301,7 @@ export function FolderDeck() {
             <SceneLink
               href="/rsvp"
               tabIndex={open ? 0 : -1}
-              className="group inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-cobalt px-6 text-xs font-semibold text-paper shadow-[0_10px_28px_-8px_rgba(39,85,230,0.65)] transition-colors hover:bg-ink active:scale-[0.98]"
+              className="group inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-cobalt px-6 text-xs font-semibold text-paper shadow-[0_10px_28px_-8px_rgba(15,61,58,0.65)] transition-colors hover:bg-ink active:scale-[0.98]"
             >
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-paper/90" />
               <span>{tCommon("confirmPresence")}</span>

@@ -63,7 +63,7 @@ export function QuizGame({ questions, shuffleQuestions = false, clue }: QuizGame
           <div className="mt-2 flex flex-wrap items-center justify-center gap-2.5">
             <SceneLink
               href="/rsvp"
-              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-cobalt px-6 text-xs font-semibold text-paper shadow-[0_8px_20px_-6px_rgba(39,85,230,0.45)] transition-colors hover:bg-ink"
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-cobalt px-6 text-xs font-semibold text-paper shadow-[0_8px_20px_-6px_rgba(15,61,58,0.45)] transition-colors hover:bg-ink"
             >
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-paper/90" />
               <span>{t("saveToRsvp")}</span>

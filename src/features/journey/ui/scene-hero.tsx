@@ -19,7 +19,7 @@ export async function SceneHero({ sceneKey, title, lead, aside }: SceneHeroProps
 
   return (
     <header className="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
-      <span className="inline-flex items-center gap-2 rounded-full bg-paper px-3.5 py-1 text-[11px] font-medium text-zinc shadow-[0_1px_2px_rgba(17,19,24,0.05)] ring-1 ring-ink/8">
+      <span className="inline-flex items-center gap-2 rounded-full bg-paper px-3.5 py-1 text-[11px] font-medium text-zinc shadow-[0_1px_2px_rgba(15,61,58,0.05)] ring-1 ring-ink/8">
         <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-cobalt" />
         <span>
           {t("scene", { number })} / {total} · {formatTimecode(scene.runtime)}

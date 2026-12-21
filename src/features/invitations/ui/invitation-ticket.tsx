@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { invitationTemplate, type TemplateZone } from "@/config/invitation-template";
-import { couple } from "@/config/wedding";
+import { yamlWeddingSource } from "@/features/wedding/infrastructure/yaml-wedding-source";
+import { initLocale } from "@/i18n/init-page";
 import { Ligne } from "@/shared/ui/ligne";
 import type { InvitationView } from "../domain/invitation";
 
@@ -18,7 +19,11 @@ const QrImage = ({ svg }: { readonly svg: string }) => (
 );
 
 export async function InvitationTicket({ view, dayLabel, qrSvg }: InvitationTicketProps) {
-  const t = await getTranslations("invitation");
+  const locale = await initLocale();
+  const [t, wedding] = await Promise.all([
+    getTranslations("invitation"),
+    yamlWeddingSource.load(locale),
+  ]);
   const seat = view.tableLabel ? `${t("table")} ${view.tableLabel} · ${t("seat")} ${view.seatNumber}` : t("free");
   const { background, aspectRatio, zones } = invitationTemplate;
 
@@ -54,7 +59,7 @@ export async function InvitationTicket({ view, dayLabel, qrSvg }: InvitationTick
           <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-cobalt" />
           <span>{t("title")}</span>
         </span>
-        <span className="text-sm font-bold tracking-[-0.02em] text-ink">{couple.initials}</span>
+        <span className="text-sm font-bold tracking-[-0.02em] text-ink">{wedding.couple.initials}</span>
       </div>
 
       <div className="flex flex-col gap-1">

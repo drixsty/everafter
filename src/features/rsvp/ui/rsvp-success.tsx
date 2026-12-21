@@ -1,26 +1,28 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { weddingDays } from "@/config/wedding";
+import { useWedding } from "@/features/wedding/ui/wedding-provider";
 import { whoPromptIds } from "@/features/games/who-is-who/domain/who-is-who";
 import type { RsvpSummary } from "../actions/submit-rsvp-action";
 
 interface RsvpSuccessProps {
   readonly summary: RsvpSummary;
   readonly onClose?: () => void;
+  readonly whoTotal?: number;
 }
 
 /** Confirmation visuelle rassurante avec récapitulatif de la demande enregistrée. */
-export function RsvpSuccess({ summary, onClose }: RsvpSuccessProps) {
+export function RsvpSuccess({ summary, onClose, whoTotal = whoPromptIds.length }: RsvpSuccessProps) {
   const t = useTranslations("rsvp.success");
   const tDays = useTranslations("wedding.days");
   const tGames = useTranslations("rsvp.gamesSummary");
   const tNav = useTranslations("nav");
+  const { days: weddingDays } = useWedding();
 
   const dayLabels = summary.days
-    .map((dayId) => weddingDays.find((day) => day.id === dayId)?.code)
-    .filter((code): code is NonNullable<typeof code> => Boolean(code))
-    .map((code) => tDays(code));
+    .map((dayId) => weddingDays.find((day) => day.id === dayId))
+    .filter((day): day is NonNullable<typeof day> => Boolean(day))
+    .map((day) => day.label || tDays(day.code));
 
   return (
     <div
@@ -105,7 +107,7 @@ export function RsvpSuccess({ summary, onClose }: RsvpSuccessProps) {
             {summary.whoCount > 0 ? (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-paper px-3 py-1 text-[11px] font-medium text-ink ring-1 ring-ink/8">
                 <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-gold" />
-                {tGames("whoIsWho", { count: summary.whoCount, total: whoPromptIds.length })}
+                {tGames("whoIsWho", { count: summary.whoCount, total: whoTotal })}
               </span>
             ) : null}
           </div>

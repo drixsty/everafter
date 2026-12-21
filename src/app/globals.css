@@ -2,7 +2,7 @@
 
 /*
  * Everafter — direction artistique épurée (référence Blobs)
- * Blanc galerie (#F9FAFB), encre obsidienne (#111318), bleu cobalt (#2755E6),
+ * Blanc galerie (#F9FAFB), encre obsidienne (#111318), vert forêt (#0F3D3A),
  * terre cuite (#C76D45), sauge douce (#4B8A60) et gris ardoise (#555C68).
  */
 @theme {
@@ -23,11 +23,11 @@
 
   /* Palette signature */
   --color-ndop: #111318;
-  --color-cobalt: #2755e6;
-  --color-ndop-soft: #e5ecfc;
+  --color-cobalt: #0f3d3a;
+  --color-ndop-soft: #e3eceb;
   --color-gold: #c76d45;
-  --color-champagne: #f7ece6;
-  --color-slate-accent: #4c8ef7;
+  --color-champagne: #f3e3ca;
+  --color-slate-accent: #2c6e69;
   --color-bronze: #9e4f2c;
   --color-stone: #555c68;
   --color-sage: #4b8a60;
@@ -161,7 +161,7 @@
     background-color: #f9fafb;
     background-image:
       radial-gradient(ellipse 80% 56% at 50% 40%, #ffffff 0%, transparent 72%),
-      radial-gradient(ellipse 52% 48% at 85% 86%, rgba(76, 142, 247, 0.08) 0%, transparent 62%),
+      radial-gradient(ellipse 52% 48% at 85% 86%, rgba(15, 61, 58, 0.08) 0%, transparent 62%),
       radial-gradient(ellipse 50% 48% at 14% 16%, rgba(199, 109, 69, 0.07) 0%, transparent 62%);
   }
   /* Ombres aériennes douces */
@@ -169,13 +169,13 @@
     box-shadow:
       0 1px 2px rgb(17 19 24 / 0.03),
       0 8px 24px -10px rgb(17 19 24 / 0.07),
-      0 20px 44px -22px rgb(39 85 230 / 0.06);
+      0 20px 44px -22px rgb(15 61 58 / 0.06);
   }
   .card-shadow {
     box-shadow:
       0 2px 6px rgb(17 19 24 / 0.05),
       0 16px 34px -14px rgb(17 19 24 / 0.14),
-      0 30px 56px -24px rgb(39 85 230 / 0.1);
+      0 30px 56px -24px rgb(15 61 58 / 0.1);
   }
   .folio-shadow {
     box-shadow:
@@ -183,7 +183,7 @@
       0 -1px 0 rgb(0 0 0 / 0.22) inset,
       0 8px 18px rgb(17 19 24 / 0.1),
       0 28px 54px -18px rgb(17 19 24 / 0.28),
-      0 48px 80px -30px rgb(39 85 230 / 0.18);
+      0 48px 80px -30px rgb(15 61 58 / 0.18);
   }
 }
 

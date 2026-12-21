@@ -1,5 +1,5 @@
 import { fail, ok, type Result } from "@/shared/lib/result";
-import { rsvpSchema, toFieldErrors, type RsvpFieldErrors } from "../domain/rsvp";
+import { createRsvpSchema, toFieldErrors, type RsvpFieldErrors } from "../domain/rsvp";
 import type { RsvpWriter } from "../ports/rsvp-writer";
 
 export type SubmitRsvpOutcome =
@@ -8,9 +8,9 @@ export type SubmitRsvpOutcome =
 
 /** Cas d'usage : valider puis enregistrer une réponse, en attente de validation. */
 export const submitRsvp =
-  (writer: RsvpWriter) =>
+  (writer: RsvpWriter, allowedWhoIds?: readonly string[]) =>
   async (raw: unknown): Promise<SubmitRsvpOutcome> => {
-    const parsed = rsvpSchema.safeParse(raw);
+    const parsed = createRsvpSchema(allowedWhoIds).safeParse(raw);
     if (!parsed.success) return { status: "invalid", fieldErrors: toFieldErrors(parsed.error) };
 
     try {

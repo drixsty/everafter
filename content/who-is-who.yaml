@@ -1,0 +1,58 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Jeu « Qui des deux ? » — Everafter
+#
+# Ajouter une question : copier un bloc, changer `id` (unique : lettres,
+# chiffres et tirets), puis écrire l'énoncé en français et en anglais.
+# Le fichier est validé au build : une erreur bloque la mise en ligne.
+# ─────────────────────────────────────────────────────────────────────────────
+version: 1
+shuffle: false   # true : les questions sont présentées dans un ordre aléatoire
+
+questions:
+  - id: firstMove
+    fr:
+      prompt: Qui a fait le premier pas ?
+    en:
+      prompt: Who made the first move?
+
+  - id: cooksBest
+    fr:
+      prompt: Qui cuisine le mieux ?
+    en:
+      prompt: Who is the better cook?
+
+  - id: dancesBest
+    fr:
+      prompt: Qui danse le mieux sur la piste ?
+    en:
+      prompt: Who dances best on the floor?
+
+  - id: runsLate
+    fr:
+      prompt: Qui est le plus souvent en retard ?
+    en:
+      prompt: Who is most often running late?
+
+  - id: plansTrips
+    fr:
+      prompt: Qui organise les voyages ?
+    en:
+      prompt: Who plans the trips?
+
+  - id: criesFirst
+    fr:
+      prompt: Qui va verser la première larme ?
+    en:
+      prompt: Who will shed the first tear?
+
+  - id: spendsMost
+    fr:
+      prompt: Qui craque le plus vite en boutique ?
+    en:
+      prompt: Who shops the fastest?
+
+  - id: keepsCalm
+    fr:
+      prompt: Qui garde son sang-froid en toute situation ?
+    en:
+      prompt: Who stays calm in any situation?

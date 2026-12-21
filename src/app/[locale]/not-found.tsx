@@ -12,7 +12,7 @@ export default function NotFound() {
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 60% 50% at 15% 22%, rgba(39,85,230,0.16), transparent 65%)",
+            "radial-gradient(ellipse 60% 50% at 15% 22%, rgba(15,61,58,0.16), transparent 65%)",
         }}
       />
       <div className="relative z-10 flex max-w-xl flex-col gap-5">

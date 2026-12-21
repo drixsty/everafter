@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { weddingDays } from "@/config/wedding";
+import { useWedding } from "@/features/wedding/ui/wedding-provider";
 import { cn } from "@/shared/lib/cn";
 import { Button } from "@/shared/ui/button";
 import { createPassChecker } from "../application/pass-checker";
@@ -18,6 +18,7 @@ import { useOnline } from "./use-online";
 export function ScannerPanel() {
   const t = useTranslations("scan");
   const tDays = useTranslations("wedding.days");
+  const { days: weddingDays } = useWedding();
   const online = useOnline();
   const [dayId, setDayId] = useState<number>(weddingDays[0].id);
   const [camera, setCamera] = useState(false);
@@ -77,7 +78,7 @@ export function ScannerPanel() {
           >
             {weddingDays.map((day) => (
               <option key={day.id} value={day.id}>
-                {tDays(day.code)}
+                {day.label || tDays(day.code)}
               </option>
             ))}
           </select>

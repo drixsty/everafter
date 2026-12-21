@@ -24,6 +24,11 @@ export const saveTheDate = {
   poster: "/media/save-the-date.jpg",
 } as const;
 
+export const studio = {
+  name: "Lonside Studio",
+  url: "https://www.lonside.com",
+} as const;
+
 export const rsvpDeadline = "2027-03-15";
 
 export const weddingDays: readonly WeddingDay[] = [

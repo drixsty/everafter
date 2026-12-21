@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/shared/lib/cn";
 import type { ClueId } from "../domain/clue";
-import { clueCatalog } from "../domain/clue-catalog";
 import { letterFor } from "../domain/clue-progress";
 import { useClues } from "./clue-provider";
 import { ClueReveal } from "./clue-reveal";
@@ -19,13 +18,13 @@ interface HiddenClueProps {
 /** Losange ndop clairement repérable et cliquable pour révéler une lettre. */
 export function HiddenClue({ id, tone = "light", className }: HiddenClueProps) {
   const t = useTranslations("games.clues");
-  const { found, reveal } = useClues();
+  const { found, catalog, secretWord, reveal } = useClues();
   const [open, setOpen] = useState(false);
-  const clue = clueCatalog.find((item) => item.id === id);
+  const clue = catalog.find((item) => item.id === id);
   if (!clue) return null;
 
   const isFound = found.includes(id);
-  const letter = letterFor(clue, t("secretWord"));
+  const letter = letterFor(clue, secretWord ?? t("secretWord"));
   const label = isFound ? t("found") : t("locked");
 
   const handleClick = () => {

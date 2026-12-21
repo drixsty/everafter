@@ -32,6 +32,28 @@ describe("submitRsvp", () => {
     );
   });
 
+  it("accepte des identifiants « Qui des deux ? » personnalisés fournis par le YAML", async () => {
+    const submit = vi.fn().mockResolvedValue(undefined);
+    const allowedWhoIds = ["morning-person", "chef-2027"];
+    const payload = {
+      ...validPayload,
+      gameAnswers: { whoIsWho: { "morning-person": "both", "chef-2027": "second" } },
+    };
+
+    const okResult = await submitRsvp({ submit }, allowedWhoIds)(payload);
+    expect(okResult).toEqual({ ok: true, value: null });
+    expect(submit).toHaveBeenCalledWith(
+      expect.objectContaining({ gameAnswers: payload.gameAnswers }),
+    );
+
+    const rejected = await submitRsvp({ submit }, allowedWhoIds)({
+      ...validPayload,
+      gameAnswers: { whoIsWho: { unknownId: "first" } },
+    });
+    expect(rejected).toMatchObject({ status: "invalid" });
+    expect(submit).toHaveBeenCalledOnce();
+  });
+
   it("retourne les erreurs de champ sans appeler le writer", async () => {
     const submit = vi.fn();
     const result = await submitRsvp({ submit })({ ...validPayload, firstName: "", days: [] });

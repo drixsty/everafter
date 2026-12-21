@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { cn } from "@/shared/lib/cn";
-import { clueCatalog } from "../domain/clue-catalog";
+import type { ClueId } from "../domain/clue";
 import { letterFor } from "../domain/clue-progress";
 import { useClues } from "./clue-provider";
 import { SecretWordForm } from "./secret-word-form";
@@ -11,12 +11,15 @@ import { SecretWordForm } from "./secret-word-form";
 export function ClueBoard() {
   const t = useTranslations("games.clues");
   const tNav = useTranslations("nav");
-  const { found, complete, reset } = useClues();
-  const secret = t("secretWord");
-  const total = clueCatalog.length;
+  const { found, catalog, items, secretWord, complete, reset } = useClues();
+  const secret = secretWord ?? t("secretWord");
+  const total = catalog.length;
+
+  const titleOf = (id: ClueId) =>
+    items?.find((item) => item.id === id)?.title ?? t(`items.${id}.title`);
 
   const placeOf = (id: string) => {
-    if (id === "credits") return t("items.credits.title");
+    if (id === "credits") return titleOf("credits");
     if (id === "home") return tNav("histoire");
     if (id === "voyage") return `${tNav("infos")} · ${tNav("voyage")}`;
     if (id === "traditions") return `${tNav("infos")} · ${tNav("traditions")}`;
@@ -34,7 +37,7 @@ export function ClueBoard() {
 
       <div className="flex min-h-[180px] flex-col justify-center gap-5 sm:min-h-[220px] sm:gap-6">
         <ol className="grid grid-cols-4 gap-2 sm:gap-2.5 lg:grid-cols-8">
-          {clueCatalog.map((clue, index) => {
+          {catalog.map((clue, index) => {
             const isFound = found.includes(clue.id);
             return (
               <li
@@ -53,7 +56,7 @@ export function ClueBoard() {
                   {isFound ? letterFor(clue, secret) : "◇"}
                 </span>
                 <span className={cn("truncate text-[9px] font-medium leading-tight", isFound ? "text-paper/85" : "text-muted")}>
-                  {isFound ? t(`items.${clue.id}.title`) : placeOf(clue.id)}
+                  {isFound ? titleOf(clue.id) : placeOf(clue.id)}
                 </span>
               </li>
             );

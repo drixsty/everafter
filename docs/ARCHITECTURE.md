@@ -9,7 +9,7 @@
 | Style | Tailwind CSS 4 | Tokens dans `src/app/globals.css` (`@theme`), pas de fichier de config Tailwind ; `cn.ts` utilise `clsx` seul |
 | Données | Supabase (Postgres, Auth, RLS, Storage) | Écritures sensibles via fonctions SQL `security definer` |
 | i18n | next-intl 4 | `fr` (défaut, sans préfixe) et `en` (`/en`) |
-| Validation | zod 4 | Formulaires, Server Actions, réponses aux jeux, `content/quiz.yaml` |
+| Validation | zod 4 | Formulaires, Server Actions, réponses aux jeux, `content/*.yaml` |
 | Contenu éditable | YAML (`content/`) | Quiz ; lu au build, mis en cache (`"use cache"`) |
 | Transitions | React 19.3 `<ViewTransition>` | Transition dédiée accueil (`home-exit`/`home-enter`) et glissement entre chapitres (`scene-forward`/`scene-back`) |
 | Tests | Vitest (domaine) + PGlite (SQL) | `npm test` (8 fichiers / 38 tests), `npm run test:db` |
@@ -17,7 +17,10 @@
 ## Arborescence
 
 ```
+content/wedding.yaml         mariés, ville, dates, lieux, tenues, lien studio (fr/en), validés au build
 content/quiz.yaml            questions du quiz (fr/en), validées au build
+content/who-is-who.yaml      questions « Qui des deux ? » (fr/en), validées au build
+content/clues.yaml           mot secret, récompense et 8 indices (fr/en), validés au build
 public/media/                vidéo save-the-date.mp4 + visuels de cartes (save-the-date.jpg supprimé)
 supabase/
   migrations/
@@ -50,13 +53,13 @@ src/
 | `journey` | Navigation 5 chapitres, profils (4 cartes d'accueil), menu hover React, transition `SceneLink` (`href="/rsvp"` → `<button>` ouvrant le tiroir) | `domain/scenes.ts`, `domain/roles.ts`, `ui/scene.tsx`, `ui/scene-menu.tsx`, `ui/scene-link.tsx` |
 | `home` | Accueil : vidéo continue (`absolute inset-0`), dossier translucide scellé, 4 cartes badges suspendues sur fil dégradé | `ui/folder-deck.tsx`, `ui/role-card.tsx` |
 | `story` | Récit des mariés : timeline verticale pointillée + triptyque photo | `ui/story-viewer.tsx` |
-| `wedding` | Jours, compte à rebours timeline minimaliste, programme en éventail de 3 cartes horizontales | `domain/countdown.ts`, `ui/countdown.tsx`, `ui/programme-viewer.tsx` |
+| `wedding` | Configuration YAML du mariage (`couple`, `dates`, `lieux`, `studio`), compte à rebours, programme en éventail | `domain/wedding-schema.ts`, `infrastructure/yaml-wedding-source.ts`, `ui/wedding-provider.tsx`, `ui/programme-viewer.tsx` |
 | `album` | Galerie 4 dossiers thématiques + sidebar flottante multi-photos (`max-w-xl`, jusqu'à 10 fichiers) + modération admin | `domain/album-photo.ts`, `actions/album-actions.ts`, `ui/photo-album.tsx`, `ui/guest-upload-form.tsx` |
 | `infos` | Onglets en pilules (*Pratique & FAQ* accordéon CSS fluide, *Voyage*, *Traditions*) | `ui/infos-tabs.tsx` |
-| `clues` | Chasse aux 8 losanges ndop (modale portalisée via `createPortal`) et mot secret | `domain/clue-catalog.ts`, `ui/hidden-clue.tsx`, `ui/clue-reveal.tsx` |
+| `clues` | Chasse aux 8 losanges ndop pilotée par `content/clues.yaml` (modale portalisée via `createPortal`) et mot secret | `domain/clues-schema.ts`, `infrastructure/yaml-clues-source.ts`, `ui/hidden-clue.tsx`, `ui/clue-reveal.tsx` |
 | `games` | Persistance locale partagée des réponses aux jeux (`everafter.gameAnswers` + événement `everafter:games-updated`) | `domain/game-answers.ts`, `infrastructure/local-game-storage.ts`, `ui/games-tabs.tsx` |
 | `games/quiz` | Quiz piloté par `content/quiz.yaml` (démarre direct Q1, sauvegarde le score pour le RSVP) | `domain/quiz-schema.ts`, `infrastructure/yaml-quiz-source.ts`, `ui/quiz-game.tsx` |
-| `games/who-is-who` | Jeu « Qui des deux ? » (Peter / Cindy / Les deux) — remplace l'ancien memory ndop | `domain/who-is-who.ts`, `ui/who-is-who-game.tsx` |
+| `games/who-is-who` | Jeu « Qui des deux ? » piloté par `content/who-is-who.yaml` (Peter / Cindy / Les deux) — remplace l'ancien memory ndop | `domain/who-is-who-schema.ts`, `infrastructure/yaml-who-is-who-source.ts`, `ui/who-is-who-game.tsx` |
 | `rsvp` | Sidebar flottante partagée (`max-w-3xl`), formulaire (avec réponses aux jeux jointes optionnelles), validation zod, confirmation visuelle avec reçu | `domain/rsvp.ts`, `actions/submit-rsvp-action.ts`, `ui/rsvp-drawer.tsx`, `ui/rsvp-form.tsx`, `ui/rsvp-success.tsx` |
 | `guests` | Validation des réponses (admin) + affichage du score quiz et des pronostics « Qui des deux ? » | `ports/guest-directory.ts`, `ui/guest-list.tsx` |
 | `seating` | Plan de table (jour 3 uniquement) | `domain/seating.ts` |
@@ -81,7 +84,7 @@ Règle de dépendance : `ui → actions/application → domain ← infrastructur
 ### SOLID, concrètement
 
 - **S** : un fichier = une responsabilité. Ex. `seating.ts` (règle), `assign-seat.ts` (orchestration), `supabase-seating-repository.ts` (écriture), `assign-seat-form.tsx` (saisie).
-- **O** : extension par registres sans modifier le code consommateur (`scenes`, `roles`, `clueCatalog`, `whoPromptIds`, `content/quiz.yaml`).
+- **O** : extension par registres sans modifier le code consommateur (`scenes`, `roles`, `content/clues.yaml`, `content/who-is-who.yaml`, `content/quiz.yaml`).
 - **L** : toute implémentation d'un port est substituable (ex. `memoryStore` dans les tests du scan).
 - **I** : ports étroits (`RsvpWriter`, `SeatingReader`/`SeatingWriter`, `InvitationIssuer`/`InvitationCatalog`/`InvitationLookup`).
 - **D** : injection des dépendances (`submitRsvp(writer)`, `createPassChecker(...)`, `ClueProvider storage`, `JourneyProvider storage`).
@@ -138,7 +141,8 @@ Le QR code encode l'URL `/invitation/<jeton>` ; le jeton (24 octets aléatoires)
 - **Un chapitre** : clé dans `sceneKeys`, entrée dans `scenes`, page sous `(site)/`, textes `nav.<clé>` + `journey.taglines.<clé>`, l'ajouter aux `path` de `roles.ts` (le test le vérifie).
 - **Une carte d'accueil** : `roleIds` + `roles` (scène de départ unique), textes `journey.roles.<id>`, ajuster `hangingStyles` dans `role-card.tsx` et le nombre de colonnes dans `folder-deck.tsx`.
 - **Une question de quiz** : `content/quiz.yaml` (voir l'en-tête du fichier).
-- **Une question « Qui des deux ? »** : `whoPromptIds` dans `games/who-is-who/domain/who-is-who.ts` + traductions `games.whoIsWho.prompts.<id>`.
+- **Une question « Qui des deux ? »** : `content/who-is-who.yaml` (voir l'en-tête du fichier).
+- **Un indice ou le mot secret des losanges** : `content/clues.yaml` (voir l'en-tête du fichier).
 - **Une langue** : `i18n/routing.ts`, `messages/<code>.json`, bloc `<code>:` dans chaque question YAML et dans `quiz-schema.ts`.
 
 ## Commandes

@@ -2,10 +2,10 @@
 
 import { useActionState, useId, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { weddingDays } from "@/config/wedding";
+import { useWedding } from "@/features/wedding/ui/wedding-provider";
 import { countSavedWhoAnswers, hasGameAnswers } from "@/features/games/domain/game-answers";
 import { useGameAnswers } from "@/features/games/ui/use-game-answers";
-import { whoPromptIds } from "@/features/games/who-is-who/domain/who-is-who";
+import { whoPromptIds as defaultWhoPromptIds } from "@/features/games/who-is-who/domain/who-is-who";
 import { Button } from "@/shared/ui/button";
 import { CheckField } from "@/shared/ui/form/check-field";
 import { TextAreaField } from "@/shared/ui/form/text-area-field";
@@ -16,16 +16,25 @@ import { RsvpSuccess } from "./rsvp-success";
 
 const initialState: RsvpFormState = { status: "idle" };
 
-export function RsvpForm({ onClose }: { readonly onClose?: () => void } = {}) {
+export function RsvpForm({
+  onClose,
+  whoPromptIds = defaultWhoPromptIds,
+}: {
+  readonly onClose?: () => void;
+  readonly whoPromptIds?: readonly string[];
+} = {}) {
   const t = useTranslations("rsvp");
   const tDays = useTranslations("wedding.days");
+  const { days: weddingDays } = useWedding();
   const locale = useLocale();
   const idPrefix = useId();
   const [state, formAction, pending] = useActionState(submitRsvpAction, initialState);
-  const gameAnswers = useGameAnswers();
+  const gameAnswers = useGameAnswers(undefined, whoPromptIds);
   const [attachGames, setAttachGames] = useState(true);
 
-  if (state.status === "success") return <RsvpSuccess summary={state.summary} onClose={onClose} />;
+  if (state.status === "success") {
+    return <RsvpSuccess summary={state.summary} onClose={onClose} whoTotal={whoPromptIds.length} />;
+  }
 
   const invalid = state.status === "invalid" ? state : null;
   const errors: RsvpFieldErrors = invalid?.fieldErrors ?? {};
@@ -55,7 +64,7 @@ export function RsvpForm({ onClose }: { readonly onClose?: () => void } = {}) {
               name="days"
               value={day.id}
               defaultChecked={invalid?.values.days.includes(String(day.id))}
-              label={tDays(day.code)}
+              label={day.label || tDays(day.code)}
             />
           ))}
         </div>

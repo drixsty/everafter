@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { couple } from "@/config/wedding";
+import { useWedding } from "@/features/wedding/ui/wedding-provider";
 import { ClueCounter } from "@/features/clues/ui/clue-counter";
 import { usePathname } from "@/i18n/navigation";
 import { cn } from "@/shared/lib/cn";
@@ -21,6 +21,7 @@ const isActive = (pathname: string, scene: Scene) => pathname === scene.href;
 export function SceneMenu() {
   const t = useTranslations("nav");
   const tCommon = useTranslations("common");
+  const { couple } = useWedding();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -174,7 +175,7 @@ export function SceneMenu() {
             <SceneLink
               href="/rsvp"
               onClick={() => setExpanded(false)}
-              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-cobalt px-4 text-xs font-semibold text-paper shadow-[0_8px_20px_-6px_rgba(39,85,230,0.55)] transition-colors hover:bg-ink"
+              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-cobalt px-4 text-xs font-semibold text-paper shadow-[0_8px_20px_-6px_rgba(15,61,58,0.55)] transition-colors hover:bg-ink"
             >
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-paper/90" />
               <span>{tCommon("confirmPresence")}</span>

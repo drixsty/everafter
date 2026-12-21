@@ -1,0 +1,96 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Configuration générale du mariage — Everafter
+#
+# Modifier ici les prénoms des mariés, la ville, les dates, l'échéance RSVP,
+# les lieux, adresses, tenues et horaires de chaque journée, ainsi que le nom
+# et le lien du studio signature.
+# Passer `confirmed: true` sur une journée dès que le lieu et l'horaire sont
+# définitifs pour retirer la mention « À confirmer ».
+# Le fichier est validé au build : une erreur bloque la mise en ligne.
+# ─────────────────────────────────────────────────────────────────────────────
+version: 1
+
+couple:
+  first: Peter
+  second: Cindy
+  initials: P·C
+
+location:
+  city: Douala
+  timezone: Africa/Douala
+
+dates:
+  startsAt: "2027-04-15T10:00:00+01:00"
+  rsvpDeadline: "2027-03-15"
+  monthBadge: "04.2027"
+
+media:
+  saveTheDateVideo: /media/save-the-date.mp4
+
+studio:
+  name: Lonside Studio
+  url: https://www.lonside.com
+
+days:
+  - id: 1
+    code: dot
+    startsAt: "2027-04-15T10:00:00+01:00"
+    hasSeating: false
+    confirmed: false
+    image: /media/cards/traditions.jpg
+    fr:
+      label: La dot
+      title: La dot
+      description: Mariage coutumier réunissant nos deux familles pour sceller l'union selon les usages bamiléké.
+      venue: Douala
+      address: ""
+      dress: Tenue traditionnelle (ndop ou toghu)
+    en:
+      label: Dowry
+      title: The dowry ceremony
+      description: Customary wedding bringing both families together to seal the union according to Bamileke tradition.
+      venue: Douala
+      address: ""
+      dress: Traditional attire (ndop or toghu)
+
+  - id: 2
+    code: mairie
+    startsAt: "2027-04-16T11:00:00+01:00"
+    hasSeating: false
+    confirmed: false
+    image: /media/cards/programme.jpg
+    fr:
+      label: Mairie
+      title: Le mariage civil
+      description: Cérémonie officielle à la mairie de Douala, en comité restreint.
+      venue: Douala
+      address: ""
+      dress: Tenue de ville élégante
+    en:
+      label: City hall
+      title: The civil wedding
+      description: Official ceremony at Douala city hall, with intimate seating.
+      venue: Douala
+      address: ""
+      dress: Smart attire
+
+  - id: 3
+    code: eglise-soiree
+    startsAt: "2027-04-17T14:00:00+01:00"
+    hasSeating: true
+    confirmed: false
+    image: /media/cards/rsvp.jpg
+    fr:
+      label: Église et soirée
+      title: L'église et la réception
+      description: Cérémonie religieuse suivie de la soirée. Votre table sera indiquée sur votre invitation nominative.
+      venue: Douala
+      address: ""
+      dress: Tenue de soirée
+    en:
+      label: Church and party
+      title: Church and reception
+      description: Religious ceremony followed by the evening reception. Your table appears on your personal invitation.
+      venue: Douala
+      address: ""
+      dress: Evening wear

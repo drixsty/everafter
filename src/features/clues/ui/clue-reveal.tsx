@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import type { ClueId } from "../domain/clue";
+import { useClues } from "./clue-provider";
 
 interface ClueRevealProps {
   readonly id: ClueId;
@@ -15,6 +16,10 @@ interface ClueRevealProps {
 export function ClueReveal({ id, letter, onClose }: ClueRevealProps) {
   const t = useTranslations("games.clues");
   const tNav = useTranslations("nav");
+  const { items } = useClues();
+  const item = items?.find((entry) => entry.id === id);
+  const title = item?.title ?? t(`items.${id}.title`);
+  const story = item?.story ?? t(`items.${id}.story`);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -58,10 +63,10 @@ export function ClueReveal({ id, letter, onClose }: ClueRevealProps) {
 
         <div className="flex flex-col items-center gap-3 px-6 py-6 text-center sm:px-7">
           <h2 id={`clue-${id}-title`} className="title-display text-3xl text-ink">
-            {t(`items.${id}.title`)}
+            {title}
           </h2>
           <p className="max-w-xs text-sm leading-relaxed text-zinc">
-            {t(`items.${id}.story`)}
+            {story}
           </p>
           <button
             type="button"

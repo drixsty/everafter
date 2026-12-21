@@ -57,7 +57,7 @@ export function Countdown({ target, tone = "light", className }: CountdownProps)
   return (
     <div
       className={cn(
-        "flex w-[min(92vw,420px)] flex-col gap-2.5 rounded-[24px] px-5 py-3 shadow-[0_12px_32px_-16px_rgba(17,19,24,0.18)] backdrop-blur-xl md:w-full",
+        "flex w-[min(92vw,420px)] flex-col gap-2.5 rounded-[24px] px-5 py-3 shadow-[0_12px_32px_-16px_rgba(15,61,58,0.18)] backdrop-blur-xl md:w-full",
         isDark
           ? "bg-white/14 text-paper ring-1 ring-white/20"
           : "bg-paper/82 text-ink ring-1 ring-ink/8",

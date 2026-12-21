@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { couple } from "@/config/wedding";
+import { useWedding } from "@/features/wedding/ui/wedding-provider";
 import { SceneLink } from "@/features/journey/ui/scene-link";
 import { cn } from "@/shared/lib/cn";
+import { shuffle } from "@/shared/lib/shuffle";
 import { clearWhoAnswers, loadGameAnswers, saveWhoAnswers } from "../../infrastructure/local-game-storage";
 import {
   answerWho,
@@ -14,33 +15,58 @@ import {
   previousWho,
   whoPromptIds,
   type WhoChoice,
-  type WhoPromptId,
+  type WhoPrompt,
 } from "../domain/who-is-who";
 
 const choiceOrder: readonly WhoChoice[] = ["first", "both", "second"];
 
+interface WhoIsWhoGameProps {
+  readonly prompts?: readonly WhoPrompt[];
+  readonly shuffleQuestions?: boolean;
+}
+
 /** Jeu interactif « Qui des deux ? » (Peter / Cindy / Les deux) avec récapitulatif copiable. */
-export function WhoIsWhoGame() {
+export function WhoIsWhoGame({ prompts, shuffleQuestions = false }: WhoIsWhoGameProps = {}) {
   const t = useTranslations("games.whoIsWho");
+  const { couple } = useWedding();
+  const fallbackPrompts = useMemo<readonly WhoPrompt[]>(
+    () => whoPromptIds.map((id) => ({ id, prompt: t(`prompts.${id}`) })),
+    [t],
+  );
+  const sourcePrompts = prompts ?? fallbackPrompts;
+  const [deck, setDeck] = useState<readonly WhoPrompt[]>(sourcePrompts);
   const [state, setState] = useState(createWhoState);
   const [copied, setCopied] = useState(false);
 
-  const total = whoPromptIds.length;
-  const currentId = whoPromptIds[state.index];
-  const currentAnswer = state.answers[currentId];
+  const promptIds = useMemo(() => deck.map((item) => item.id), [deck]);
+  const promptMap = useMemo(
+    () => Object.fromEntries(deck.map((item) => [item.id, item.prompt])) as Record<string, string>,
+    [deck],
+  );
+  const total = deck.length;
+  const safeIndex = Math.min(state.index, Math.max(0, total - 1));
+  const current = deck[safeIndex];
+  const currentAnswer = current ? state.answers[current.id] : undefined;
 
   useEffect(() => {
-    const saved = loadGameAnswers()?.whoIsWho;
+    // Mélange côté navigateur uniquement, pour garder un rendu serveur stable.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setDeck(shuffleQuestions ? shuffle(sourcePrompts) : sourcePrompts);
+  }, [sourcePrompts, shuffleQuestions]);
+
+  useEffect(() => {
+    const ids = sourcePrompts.map((item) => item.id);
+    const saved = loadGameAnswers(ids)?.whoIsWho;
     if (!saved) return;
-    const answeredCount = whoPromptIds.filter((id) => saved[id] !== undefined).length;
+    const answeredCount = ids.filter((id) => saved[id] !== undefined).length;
     if (answeredCount === 0) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setState({
       answers: saved,
-      index: answeredCount >= total ? total - 1 : answeredCount,
-      finished: answeredCount >= total,
+      index: answeredCount >= ids.length ? Math.max(0, ids.length - 1) : answeredCount,
+      finished: answeredCount >= ids.length,
     });
-  }, [total]);
+  }, [sourcePrompts]);
 
   const choiceLabel = (choice: WhoChoice): string => {
     if (choice === "first") return couple.first;
@@ -49,14 +75,10 @@ export function WhoIsWhoGame() {
   };
 
   const handleCopy = async () => {
-    const prompts = Object.fromEntries(
-      whoPromptIds.map((id) => [id, t(`prompts.${id}`)]),
-    ) as Record<WhoPromptId, string>;
-
     const text = buildWhoSummary(
       {
         heading: t("shareHeading", { first: couple.first, second: couple.second }),
-        prompts,
+        prompts: promptMap,
         choices: {
           first: couple.first,
           second: couple.second,
@@ -64,6 +86,7 @@ export function WhoIsWhoGame() {
         },
       },
       state.answers,
+      promptIds,
     );
 
     try {
@@ -77,14 +100,15 @@ export function WhoIsWhoGame() {
 
   const handleRestart = () => {
     setCopied(false);
-    clearWhoAnswers();
+    clearWhoAnswers(promptIds);
     setState(createWhoState());
   };
 
   const handlePick = (choice: WhoChoice) => {
+    if (!current) return;
     setState((prev) => {
-      const next = answerWho(prev, currentId, choice);
-      saveWhoAnswers(next.answers);
+      const next = answerWho(prev, current.id, choice, total);
+      saveWhoAnswers(next.answers, promptIds);
       return next;
     });
   };
@@ -95,10 +119,10 @@ export function WhoIsWhoGame() {
       <div className="flex shrink-0 items-center gap-3">
         {!state.finished ? (
           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-            {t("progress", { current: state.index + 1, total })}
+            {t("progress", { current: safeIndex + 1, total })}
           </span>
         ) : null}
-        {!state.finished && state.index > 0 ? (
+        {!state.finished && safeIndex > 0 ? (
           <button
             type="button"
             onClick={() => setState((prev) => previousWho(prev))}
@@ -111,8 +135,10 @@ export function WhoIsWhoGame() {
     </div>
   );
 
+  if (!current) return null;
+
   if (state.finished) {
-    const counts = countWhoChoices(state.answers);
+    const counts = countWhoChoices(state.answers, promptIds);
     const pct = (value: number) => (counts.total > 0 ? `${(value / counts.total) * 100}%` : "0%");
 
     return (
@@ -141,12 +167,12 @@ export function WhoIsWhoGame() {
           </div>
 
           <dl className="mx-auto w-full max-w-xl divide-y divide-line border-y border-line">
-            {whoPromptIds.map((id) => {
-              const pick = state.answers[id];
+            {deck.map((item) => {
+              const pick = state.answers[item.id];
               if (!pick) return null;
               return (
-                <div key={id} className="flex items-center justify-between gap-4 py-2.5">
-                  <dt className="text-xs text-zinc sm:text-sm">{t(`prompts.${id}`)}</dt>
+                <div key={item.id} className="flex items-center justify-between gap-4 py-2.5">
+                  <dt className="text-xs text-zinc sm:text-sm">{item.prompt}</dt>
                   <dd className="shrink-0 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-ndop">
                     {choiceLabel(pick)}
                   </dd>
@@ -158,7 +184,7 @@ export function WhoIsWhoGame() {
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             <SceneLink
               href="/rsvp"
-              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-cobalt px-6 text-xs font-semibold text-paper shadow-[0_8px_20px_-6px_rgba(39,85,230,0.45)] transition-colors hover:bg-ink"
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-cobalt px-6 text-xs font-semibold text-paper shadow-[0_8px_20px_-6px_rgba(15,61,58,0.45)] transition-colors hover:bg-ink"
             >
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-paper/90" />
               <span>{t("saveToRsvp")}</span>
@@ -187,9 +213,9 @@ export function WhoIsWhoGame() {
   return (
     <div className="flex flex-col gap-6">
       {header}
-      <div key={currentId} className="flex min-h-[220px] flex-col items-center justify-center gap-6 text-center animate-rise">
+      <div key={current.id} className="flex min-h-[220px] flex-col items-center justify-center gap-6 text-center animate-rise">
         <h3 className="title-display mx-auto max-w-xl text-2xl text-ndop sm:text-3xl">
-          {t(`prompts.${currentId}`)}
+          {current.prompt}
         </h3>
 
         <div className="mx-auto grid w-full max-w-lg grid-cols-3 gap-2">

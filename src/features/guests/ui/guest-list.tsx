@@ -1,15 +1,41 @@
 import { useTranslations } from "next-intl";
-import { couple, weddingDays } from "@/config/wedding";
+import { couple as defaultCouple, weddingDays as defaultWeddingDays } from "@/config/wedding";
 import { countSavedWhoAnswers } from "@/features/games/domain/game-answers";
-import { whoPromptIds, type WhoChoice } from "@/features/games/who-is-who/domain/who-is-who";
+import {
+  whoPromptIds,
+  type WhoChoice,
+  type WhoPrompt,
+  type WhoPromptId,
+} from "@/features/games/who-is-who/domain/who-is-who";
+import type { LocalizedWeddingDay } from "@/features/wedding/domain/wedding-schema";
 import { fullName, type Guest } from "../domain/guest";
 import { ReviewButtons } from "./review-buttons";
 import { StatusBadge } from "./status-badge";
 
-export function GuestList({ guests }: { readonly guests: readonly Guest[] }) {
+const isDefaultWhoPromptId = (id: string): id is WhoPromptId =>
+  (whoPromptIds as readonly string[]).includes(id);
+
+export function GuestList({
+  guests,
+  whoPrompts,
+  couple = defaultCouple,
+  days,
+}: {
+  readonly guests: readonly Guest[];
+  readonly whoPrompts?: readonly WhoPrompt[];
+  readonly couple?: { readonly first: string; readonly second: string };
+  readonly days?: readonly LocalizedWeddingDay[];
+}) {
   const t = useTranslations("admin.rsvp");
   const tDays = useTranslations("wedding.days");
   const tWho = useTranslations("games.whoIsWho");
+
+  const promptLabel = (id: string): string => {
+    const fromYaml = whoPrompts?.find((item) => item.id === id)?.prompt;
+    if (fromYaml) return fromYaml;
+    if (isDefaultWhoPromptId(id)) return tWho(`prompts.${id}`);
+    return id;
+  };
 
   const choiceLabel = (choice: WhoChoice): string => {
     if (choice === "first") return couple.first;
@@ -57,7 +83,9 @@ export function GuestList({ guests }: { readonly guests: readonly Guest[] }) {
                 {guest.partySize} ·{" "}
                 {guest.days
                   .map((dayId) => {
-                    const code = weddingDays.find((d) => d.id === dayId)?.code;
+                    const customDay = days?.find((d) => d.id === dayId);
+                    if (customDay?.label) return customDay.label;
+                    const code = defaultWeddingDays.find((d) => d.id === dayId)?.code;
                     return code ? tDays(code) : null;
                   })
                   .filter(Boolean)
@@ -77,16 +105,24 @@ export function GuestList({ guests }: { readonly guests: readonly Guest[] }) {
                     {t("whoIsWhoCount", { count: whoCount })}
                   </summary>
                   <dl className="mt-2 divide-y divide-line rounded-2xl bg-ecru/70 px-4 py-1 text-xs">
-                    {whoPromptIds.map((id) => {
-                      const pick = guest.gameAnswers?.whoIsWho?.[id];
-                      if (!pick) return null;
-                      return (
-                        <div key={id} className="flex items-center justify-between gap-4 py-1.5">
-                          <dt className="text-zinc">{tWho(`prompts.${id}`)}</dt>
-                          <dd className="shrink-0 font-semibold text-ink">{choiceLabel(pick)}</dd>
-                        </div>
+                    {(() => {
+                      const baseIds: readonly string[] = whoPrompts
+                        ? whoPrompts.map((item) => item.id)
+                        : whoPromptIds;
+                      const extraIds = Object.keys(guest.gameAnswers.whoIsWho).filter(
+                        (key) => !baseIds.includes(key),
                       );
-                    })}
+                      return [...baseIds, ...extraIds].map((id) => {
+                        const pick = guest.gameAnswers?.whoIsWho?.[id];
+                        if (!pick) return null;
+                        return (
+                          <div key={id} className="flex items-center justify-between gap-4 py-1.5">
+                            <dt className="text-zinc">{promptLabel(id)}</dt>
+                            <dd className="shrink-0 font-semibold text-ink">{choiceLabel(pick)}</dd>
+                          </div>
+                        );
+                      });
+                    })()}
                   </dl>
                 </details>
               ) : null}

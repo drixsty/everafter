@@ -3,10 +3,11 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type TouchEvent } from "react";
 import { useFormatter, useTranslations } from "next-intl";
-import { city } from "@/config/wedding";
 import { SceneLink } from "@/features/journey/ui/scene-link";
 import { cn } from "@/shared/lib/cn";
 import type { WeddingDay } from "../domain/wedding-day";
+import type { LocalizedWeddingDay } from "../domain/wedding-schema";
+import { useWedding } from "./wedding-provider";
 
 const dayImage: Record<WeddingDay["code"], string> = {
   dot: "/media/cards/traditions.jpg",
@@ -14,14 +15,22 @@ const dayImage: Record<WeddingDay["code"], string> = {
   "eglise-soiree": "/media/cards/rsvp.jpg",
 };
 
+const isLocalizedDay = (day: WeddingDay | LocalizedWeddingDay): day is LocalizedWeddingDay =>
+  "venue" in day && "title" in day;
+
 /**
  * Programme :
  * — Gauche : même timeline verticale pointillée que /histoire (horizontale sur mobile).
  * — Droite : éventail panoramique des 3 cartes verticales superposées (comme la référence).
  */
-export function ProgrammeViewer({ days }: { readonly days: readonly WeddingDay[] }) {
+export function ProgrammeViewer({
+  days,
+}: {
+  readonly days: readonly (WeddingDay | LocalizedWeddingDay)[];
+}) {
   const t = useTranslations("programme");
   const tCommon = useTranslations("common");
+  const { city } = useWedding();
   const format = useFormatter();
   const [index, setIndex] = useState(1 < days.length ? 1 : 0);
   const touchStartX = useRef<number | null>(null);
@@ -172,7 +181,7 @@ export function ProgrammeViewer({ days }: { readonly days: readonly WeddingDay[]
                     active ? "text-ink" : "text-muted",
                   )}
                 >
-                  {t(`days.${day.code}.title`)}
+                  {(isLocalizedDay(day) && day.title) || t(`days.${day.code}.title`)}
                 </span>
               </span>
             </button>
@@ -190,8 +199,13 @@ export function ProgrammeViewer({ days }: { readonly days: readonly WeddingDay[]
           const slot = slotOf(idx);
           const isActive = slot === 0;
           const date = new Date(day.startsAt);
-          const title = t(`days.${day.code}.title`);
-          const description = t(`days.${day.code}.description`);
+          const title = (isLocalizedDay(day) && day.title) || t(`days.${day.code}.title`);
+          const description = (isLocalizedDay(day) && day.description) || t(`days.${day.code}.description`);
+          const venue = (isLocalizedDay(day) && day.venue) || city;
+          const address = isLocalizedDay(day) ? day.address : "";
+          const dress = (isLocalizedDay(day) && day.dress) || t(`days.${day.code}.dress`);
+          const confirmed = isLocalizedDay(day) ? day.confirmed : false;
+          const imageSrc = (isLocalizedDay(day) && day.image) || dayImage[day.code];
 
           const fanTransform = isActive
             ? "translate(-50%, -50%) translateX(0px) scale(1)"
@@ -213,14 +227,14 @@ export function ProgrammeViewer({ days }: { readonly days: readonly WeddingDay[]
               className={cn(
                 "absolute left-1/2 top-1/2 flex w-[min(74vw,290px)] flex-col overflow-hidden rounded-[24px] bg-paper ring-1 ring-ink/8 transition-all duration-500 ease-soft sm:min-h-[280px] sm:w-[480px] sm:flex-row",
                 isActive
-                  ? "opacity-100 shadow-[0_24px_56px_-18px_rgba(17,19,24,0.24)]"
-                  : "cursor-pointer opacity-65 shadow-[0_14px_32px_-16px_rgba(17,19,24,0.18)] hover:opacity-95 sm:opacity-[0.78]",
+                  ? "opacity-100 shadow-[0_24px_56px_-18px_rgba(15,61,58,0.24)]"
+                  : "cursor-pointer opacity-65 shadow-[0_14px_32px_-16px_rgba(15,61,58,0.18)] hover:opacity-95 sm:opacity-[0.78]",
               )}
             >
               {/* Image à gauche (bandeau compact au-dessus sur mobile) */}
               <div className="relative aspect-[16/8.5] w-full shrink-0 overflow-hidden bg-ecru sm:aspect-auto sm:min-h-[280px] sm:w-44 sm:self-stretch">
                 <Image
-                  src={dayImage[day.code]}
+                  src={imageSrc}
                   alt={title}
                   fill
                   priority={isActive}
@@ -239,7 +253,8 @@ export function ProgrammeViewer({ days }: { readonly days: readonly WeddingDay[]
                     {title}
                   </h2>
                   <p className="text-[11px] font-medium text-muted">
-                    {city} · {tCommon("toBeConfirmed")}
+                    {address ? `${venue} · ${address}` : venue}
+                    {confirmed ? "" : ` · ${tCommon("toBeConfirmed")}`}
                   </p>
                 </div>
 
@@ -266,7 +281,7 @@ export function ProgrammeViewer({ days }: { readonly days: readonly WeddingDay[]
                   <div className="flex flex-col gap-0.5">
                     <dt className="text-[10px] font-medium text-muted">{t("venue")}</dt>
                     <dd className="truncate text-xs font-semibold text-cobalt">
-                      {city}
+                      {venue}
                     </dd>
                   </div>
                 </dl>
@@ -275,7 +290,7 @@ export function ProgrammeViewer({ days }: { readonly days: readonly WeddingDay[]
                 <div className="flex flex-col gap-0.5">
                   <span className="text-[10px] font-medium text-muted">{t("dress")}</span>
                   <span className="truncate text-xs font-medium text-ink">
-                    {t(`days.${day.code}.dress`)}
+                    {dress}
                   </span>
                 </div>
 
@@ -284,7 +299,7 @@ export function ProgrammeViewer({ days }: { readonly days: readonly WeddingDay[]
                     href="/rsvp"
                     tabIndex={isActive ? 0 : -1}
                     onClick={(event) => event.stopPropagation()}
-                    className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-cobalt px-5 text-xs font-semibold text-paper shadow-[0_8px_20px_-6px_rgba(39,85,230,0.45)] transition-colors hover:bg-ink"
+                    className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-cobalt px-5 text-xs font-semibold text-paper shadow-[0_8px_20px_-6px_rgba(15,61,58,0.45)] transition-colors hover:bg-ink"
                   >
                     <span>{tCommon("confirmPresence")}</span>
                     <span aria-hidden>→</span>

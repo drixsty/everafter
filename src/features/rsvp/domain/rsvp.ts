@@ -1,27 +1,34 @@
 import { z } from "zod";
-import { gameAnswersSchema } from "@/features/games/domain/game-answers";
+import { createGameAnswersSchema } from "@/features/games/domain/game-answers";
 
 /** Codes d'erreur = clés de traduction sous rsvp.errors. */
 export type RsvpErrorCode = "required" | "email" | "phone" | "days" | "partySize";
 
 const required = z.string().trim().min(1, { error: "required" });
 
-export const rsvpSchema = z.object({
-  firstName: required.max(80),
-  lastName: required.max(80),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^\+?[0-9 ()-]{6,30}$/, { error: "phone" }),
-  email: z.union([z.literal(""), z.email({ error: "email" })]).optional(),
-  partySize: z.coerce.number({ error: "partySize" }).int().min(1, { error: "partySize" }).max(10, { error: "partySize" }),
-  days: z.array(z.coerce.number().int().min(1).max(3)).min(1, { error: "days" }),
-  needsVisaLetter: z.boolean(),
-  dietary: z.string().trim().max(300).optional(),
-  message: z.string().trim().max(1000).optional(),
-  locale: z.enum(["fr", "en"]),
-  gameAnswers: gameAnswersSchema.nullable().optional(),
-});
+export const createRsvpSchema = (allowedWhoIds?: readonly string[]) =>
+  z.object({
+    firstName: required.max(80),
+    lastName: required.max(80),
+    phone: z
+      .string()
+      .trim()
+      .regex(/^\+?[0-9 ()-]{6,30}$/, { error: "phone" }),
+    email: z.union([z.literal(""), z.email({ error: "email" })]).optional(),
+    partySize: z.coerce
+      .number({ error: "partySize" })
+      .int()
+      .min(1, { error: "partySize" })
+      .max(10, { error: "partySize" }),
+    days: z.array(z.coerce.number().int().min(1).max(3)).min(1, { error: "days" }),
+    needsVisaLetter: z.boolean(),
+    dietary: z.string().trim().max(300).optional(),
+    message: z.string().trim().max(1000).optional(),
+    locale: z.enum(["fr", "en"]),
+    gameAnswers: createGameAnswersSchema(allowedWhoIds).nullable().optional(),
+  });
+
+export const rsvpSchema = createRsvpSchema();
 
 export type RsvpInput = z.infer<typeof rsvpSchema>;
 

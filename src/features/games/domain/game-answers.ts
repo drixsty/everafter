@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { whoPromptIds, type WhoAnswers, type WhoChoice, type WhoPromptId } from "../who-is-who/domain/who-is-who";
+import { whoPromptIds, type WhoAnswers, type WhoChoice } from "../who-is-who/domain/who-is-who";
 
 /** Réponses aux jeux jointes optionnellement au RSVP. */
 export interface SavedQuizResult {
@@ -13,7 +13,6 @@ export interface SavedGameAnswers {
 }
 
 const whoChoiceSchema = z.enum(["first", "second", "both"] satisfies readonly WhoChoice[]);
-const whoPromptSchema = z.enum(whoPromptIds);
 
 const quizResultSchema = z
   .object({
@@ -22,13 +21,27 @@ const quizResultSchema = z
   })
   .refine((value) => value.score <= value.total, { error: "invalid_quiz_score" });
 
-export const gameAnswersSchema = z.object({
-  quiz: quizResultSchema.optional(),
-  whoIsWho: z.partialRecord(whoPromptSchema, whoChoiceSchema).optional(),
-});
+/**
+ * Construit le schéma de validation des réponses aux jeux.
+ * Par défaut il s'appuie sur `whoPromptIds`, mais peut recevoir les identifiants
+ * dynamiques lus dans `content/who-is-who.yaml`.
+ */
+export function createGameAnswersSchema(allowedWhoIds?: readonly string[]) {
+  const ids = allowedWhoIds && allowedWhoIds.length > 0 ? allowedWhoIds : whoPromptIds;
+  const promptKeySchema = z.enum(ids as [string, ...string[]]);
+  return z.object({
+    quiz: quizResultSchema.optional(),
+    whoIsWho: z.partialRecord(promptKeySchema, whoChoiceSchema).optional(),
+  });
+}
+
+export const gameAnswersSchema = createGameAnswersSchema();
 
 /** Nettoie et valide une valeur JSON (string ou objet) provenant du navigateur ou de la base. */
-export function parseGameAnswers(raw: unknown): SavedGameAnswers | null {
+export function parseGameAnswers(
+  raw: unknown,
+  allowedWhoIds?: readonly string[],
+): SavedGameAnswers | null {
   if (raw === null || raw === undefined || raw === "") return null;
 
   let candidate: unknown = raw;
@@ -40,11 +53,12 @@ export function parseGameAnswers(raw: unknown): SavedGameAnswers | null {
     }
   }
 
-  const parsed = gameAnswersSchema.safeParse(candidate);
+  const schema = allowedWhoIds ? createGameAnswersSchema(allowedWhoIds) : gameAnswersSchema;
+  const parsed = schema.safeParse(candidate);
   if (!parsed.success) return null;
 
   const whoEntries = Object.entries(parsed.data.whoIsWho ?? {}).filter(
-    (entry): entry is [WhoPromptId, WhoChoice] => entry[1] !== undefined,
+    (entry): entry is [string, WhoChoice] => entry[1] !== undefined,
   );
   const cleaned: SavedGameAnswers = {
     ...(parsed.data.quiz ? { quiz: parsed.data.quiz } : {}),

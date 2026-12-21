@@ -15,12 +15,29 @@ describe("game-answers domain", () => {
     expect(countSavedWhoAnswers(parsed)).toBe(3);
   });
 
+  it("accepte des identifiants personnalisés issus de who-is-who.yaml et rejette les autres", () => {
+    const customIds = ["morning-person", "firstKiss"];
+    const parsed = parseGameAnswers(
+      JSON.stringify({ whoIsWho: { "morning-person": "first", firstKiss: "both" } }),
+      customIds,
+    );
+    expect(parsed).toEqual({
+      whoIsWho: { "morning-person": "first", firstKiss: "both" },
+    });
+    expect(countSavedWhoAnswers(parsed)).toBe(2);
+
+    // Un identifiant hors de la liste YAML est rejeté
+    expect(parseGameAnswers({ whoIsWho: { firstMove: "first" } }, customIds)).toBeNull();
+  });
+
   it("rejette les valeurs incohérentes ou vides", () => {
     expect(parseGameAnswers(null)).toBeNull();
     expect(parseGameAnswers("")).toBeNull();
     expect(parseGameAnswers("{json invalide")).toBeNull();
     expect(parseGameAnswers({ quiz: { score: 10, total: 5 } })).toBeNull();
+    expect(parseGameAnswers({ quiz: { score: -1, total: 5 } })).toBeNull();
     expect(parseGameAnswers({ whoIsWho: { fakePrompt: "first" } })).toBeNull();
+    expect(parseGameAnswers({ whoIsWho: { firstMove: "invalid" } })).toBeNull();
     expect(parseGameAnswers({ whoIsWho: {} })).toBeNull();
     expect(hasGameAnswers(null)).toBe(false);
     expect(countSavedWhoAnswers(null)).toBe(0);

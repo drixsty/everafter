@@ -17,7 +17,10 @@ Next.js 16 (App Router, Cache Components, View Transitions) · TypeScript strict
 
 ## Contenus éditables sans coder
 
+- `content/wedding.yaml` : prénoms, initiales, ville, dates, lieux, tenues, échéance RSVP, vidéo, nom et lien du studio (fr/en), validés au build.
 - `content/quiz.yaml` : questions du quiz des traditions (fr/en), validées au build.
+- `content/who-is-who.yaml` : questions du jeu « Qui des deux ? » (fr/en), validées au build.
+- `content/clues.yaml` : mot secret, message de récompense et textes des 8 losanges (fr/en), validés au build.
 - `src/config/wedding.ts` : prénoms (`Peter & Cindy`), dates, échéance RSVP, vidéo.
 - `src/messages/fr.json` / `en.json` : tous les textes (clés identiques dans les deux langues).
 - `public/media/save-the-date.mp4` : vidéo de fond de l'accueil (en boucle, pivotée à `-rotate-90` tant que le fichier source reste vertical ; à compresser vers 5–15 Mo avant mise en ligne).

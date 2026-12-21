@@ -4,17 +4,19 @@ import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Ligne } from "@/shared/ui/ligne";
 import { matchesSecret } from "../domain/clue-progress";
+import { useClues } from "./clue-provider";
 
 type Verdict = "idle" | "right" | "wrong";
 
 export function SecretWordForm() {
   const t = useTranslations("games.clues");
+  const { secretWord, reward } = useClues();
   const [attempt, setAttempt] = useState("");
   const [verdict, setVerdict] = useState<Verdict>("idle");
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
-    setVerdict(matchesSecret(attempt, t("secretWord")) ? "right" : "wrong");
+    setVerdict(matchesSecret(attempt, secretWord ?? t("secretWord")) ? "right" : "wrong");
   };
 
   if (verdict === "right") {
@@ -24,7 +26,7 @@ export function SecretWordForm() {
           {t("secretRight")}
         </span>
         <Ligne tone="snow" className="opacity-30" />
-        <p className="title-display text-2xl text-paper sm:text-3xl">{t("reward")}</p>
+        <p className="title-display text-2xl text-paper sm:text-3xl">{reward ?? t("reward")}</p>
       </div>
     );
   }

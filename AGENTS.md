@@ -9,7 +9,7 @@ Lis ce fichier en entier avant de toucher au code. Il donne le contexte, les rè
 - **Invités** : Douala, reste du Cameroun, diaspora (France, Europe). Site bilingue **fr** (défaut) / **en**.
 - **Concept** : le site s'ouvre comme un **dossier scellé** sur la vidéo save the date en boucle (`public/media/save-the-date.mp4`, retournée à `-rotate-90`). À l'ouverture, les prénoms `Peter & Cindy`, la timeline du compte à rebours vers la date du mariage et **4 cartes suspendues** (`Notre histoire`, `Programme`, `Album photo`, `Infos`) mènent vers **5 chapitres** : `01 Histoire`, `02 Programme`, `03 Album`, `04 Infos`, `05 Jeux`. (*Voyage* et *Traditions* sont regroupés dans *Infos*.)
 - **RSVP** : **plus de page `/rsvp`**. Le RSVP est une **sidebar flottante partagée** (`RsvpDrawerProvider`, `max-w-3xl`, `rounded-[28px]`) ouverte depuis n'importe quel `<SceneLink href="/rsvp">` (rendu en `<button type="button">`). Il enregistre la demande avec confirmation visuelle récapitulative (`RsvpSuccess`) et permet d'y joindre automatiquement les réponses aux jeux.
-- **Jeux** : 8 losanges cachés (mot secret `ENSEMBLE` / `TOGETHER`), quiz piloté par `content/quiz.yaml`, et **« Qui des deux ? »** (remplace l'ancien memory ndop). Les scores du quiz et les pronostics « Qui des deux ? » sont persistés en `localStorage` et attachables au RSVP (`guests.game_answers`).
+- **Jeux** : 8 losanges cachés (mot secret `ENSEMBLE` / `TOGETHER`, pilotés par `content/clues.yaml`), quiz piloté par `content/quiz.yaml`, et **« Qui des deux ? »** (piloté par `content/who-is-who.yaml`, remplace l'ancien memory ndop). Les scores du quiz et les pronostics « Qui des deux ? » sont persistés en `localStorage` et attachables au RSVP (`guests.game_answers`).
 - **Album participatif** : 4 dossiers thématiques (`Le couple`, `Traditions`, `Détails`, `Invités`), vide par défaut jusqu'à modération admin, avec sidebar flottante multi-photos (`max-w-xl`, jusqu'à 10 fichiers simultanés).
 - **Back-office** : RSVP validés par l'admin (avec affichage des réponses aux jeux), modération de l'album, plan de table, invitations nominatives avec QR code (modèle fourni par le client), espace sécurité qui scanne les QR (aussi hors ligne).
 - **Marque** : le site a sa propre identité **Blobs** (blanc galerie, encre obsidienne, bleu cobalt, terracotta, sauge, typo **Inter**) ; **Lonside Studio n'apparaît qu'en signature** dans le générique (`Credits`). Voir `docs/DESIGN.md`.
@@ -26,7 +26,7 @@ Lis ce fichier en entier avant de toucher au code. Il donne le contexte, les rè
 ## Règles non négociables
 
 1. **Architecture par feature** (`src/features/<f>/{domain,ports,application,infrastructure,actions,ui}`). Le domaine est pur et testé. Petits fichiers, une responsabilité chacun.
-2. **Aucun texte en dur** dans les composants : tout passe par `src/messages/{fr,en}.json` (mêmes clés dans les deux) ou `content/quiz.yaml`. Les données du mariage sont dans `src/config/wedding.ts`.
+2. **Aucun texte en dur** dans les composants : tout passe par `src/messages/{fr,en}.json` (mêmes clés dans les deux) ou `content/*.yaml` (`wedding.yaml`, `quiz.yaml`, `who-is-who.yaml`, `clues.yaml`). `src/config/wedding.ts` sert uniquement de valeurs de repli pour les tests unitaires.
 3. **Ne rien inventer** sur le mariage (lieux, horaires, prix, hôtels) : laisser « À confirmer » et le signaler.
 4. **Sécurité** : écritures publiques uniquement via les fonctions SQL `security definer` ; RLS sur toutes les tables ; Server Actions qui valident (zod) et appellent `requireAccess()`. Jamais de clé `service_role` dans le code.
 5. **Accessibilité** : clavier, focus visible (`:focus-visible`), `prefers-reduced-motion`, contrastes AA/AAA, `aria-haspopup="dialog"` / `role="dialog"`. Toute animation doit dégrader proprement.
@@ -62,14 +62,14 @@ Lis ce fichier en entier avant de toucher au code. Il donne le contexte, les rè
 
 | Je veux changer… | Fichier |
 | --- | --- |
-| Prénoms, initiales, dates, échéance RSVP, vidéo | `src/config/wedding.ts` |
+| Prénoms, initiales, ville, dates, lieux, tenues, échéance RSVP, vidéo, lien studio | `content/wedding.yaml` |
 | Textes du site | `src/messages/fr.json`, `src/messages/en.json` |
 | Questions du quiz | `content/quiz.yaml` |
-| Questions « Qui des deux ? » | `src/features/games/who-is-who/domain/who-is-who.ts` + `src/messages/{fr,en}.json` |
+| Questions « Qui des deux ? » | `content/who-is-who.yaml` |
 | Chapitres (ordre, couleur, sticker, durée) | `src/features/journey/domain/scenes.ts` |
 | Cartes de l'accueil et parcours | `src/features/journey/domain/roles.ts` |
 | Sidebar RSVP partagée & confirmation | `src/features/rsvp/ui/{rsvp-drawer,rsvp-form,rsvp-success}.tsx` |
-| Indices et lettres | `src/features/clues/domain/clue-catalog.ts` |
+| Indices et lettres | `content/clues.yaml` |
 | Modèle d'invitation (zones du texte et du QR) | `src/config/invitation-template.ts` + `public/invitation/` |
 | Vidéo save the date | `public/media/save-the-date.mp4` |
 | Couleurs, polices, animations, transitions | `src/app/globals.css` |

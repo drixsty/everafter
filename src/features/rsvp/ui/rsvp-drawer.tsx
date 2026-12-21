@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { useFormatter, useTranslations } from "next-intl";
-import { rsvpDeadline } from "@/config/wedding";
+import { useWedding } from "@/features/wedding/ui/wedding-provider";
 import { HiddenClue } from "@/features/clues/ui/hidden-clue";
 import { RsvpForm } from "./rsvp-form";
 
@@ -33,9 +33,16 @@ export function useRsvpDrawer(): RsvpDrawerContextValue {
 /**
  * Tiroir RSVP partagé sur tout le site, au même design flottant que la sidebar de dépôt photo.
  */
-export function RsvpDrawerProvider({ children }: { readonly children: ReactNode }) {
+export function RsvpDrawerProvider({
+  children,
+  whoPromptIds,
+}: {
+  readonly children: ReactNode;
+  readonly whoPromptIds?: readonly string[];
+}) {
   const t = useTranslations("rsvp");
   const tNav = useTranslations("nav");
+  const { rsvpDeadline } = useWedding();
   const format = useFormatter();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -109,7 +116,7 @@ export function RsvpDrawerProvider({ children }: { readonly children: ReactNode 
 
             {/* Corps défilable du formulaire RSVP */}
             <div className="flex-1 overflow-y-auto px-6 py-5 sm:px-7">
-              <RsvpForm onClose={close} />
+              <RsvpForm onClose={close} whoPromptIds={whoPromptIds} />
             </div>
           </aside>
         </div>

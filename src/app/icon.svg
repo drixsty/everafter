@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="P·C">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#175752" />
+      <stop offset="55%" stop-color="#0F3D3A" />
+      <stop offset="100%" stop-color="#0A2927" />
+    </linearGradient>
+    <radialGradient id="glow" cx="32" cy="18" r="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F3E3CA" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#F3E3CA" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Fond vert forêt signature -->
+  <rect width="64" height="64" rx="15" fill="url(#bg)" />
+  <rect width="64" height="64" rx="15" fill="url(#glow)" />
+
+  <!-- Cadre intérieur fin champagne -->
+  <rect x="3.5" y="3.5" width="57" height="57" rx="12" fill="none" stroke="#F3E3CA" stroke-opacity="0.22" stroke-width="1.2" />
+
+  <!-- Losange ndop discret en arrière-plan -->
+  <path d="M32 9 L55 32 L32 55 L9 32 Z" fill="none" stroke="#F3E3CA" stroke-opacity="0.34" stroke-width="1.35" stroke-linejoin="round" />
+  <path d="M32 14.5 L49.5 32 L32 49.5 L14.5 32 Z" fill="none" stroke="#F3E3CA" stroke-opacity="0.14" stroke-width="1" stroke-linejoin="round" />
+
+  <!-- Point cardinal haut/bas inspiré du motif ndop -->
+  <circle cx="32" cy="9" r="1.6" fill="#C76D45" />
+  <circle cx="32" cy="55" r="1.6" fill="#C76D45" />
+
+  <!-- Monogramme géométrique P ◆ C (tracés vectoriels purs) -->
+  <!-- P -->
+  <path
+    d="M15.5 40.5 L15.5 23.5 L22.2 23.5 C25.7 23.5 27.9 25.5 27.9 28.9 C27.9 32.3 25.7 34.4 22.2 34.4 L18.8 34.4 L18.8 40.5 Z M18.8 31.4 L21.9 31.4 C23.6 31.4 24.6 30.4 24.6 28.9 C24.6 27.4 23.6 26.5 21.9 26.5 L18.8 26.5 Z"
+    fill="#F3E3CA"
+  />
+
+  <!-- Losange séparateur terre cuite -->
+  <path d="M32 29.1 L34.9 32 L32 34.9 L29.1 32 Z" fill="#C76D45" />
+
+  <!-- C -->
+  <path
+    d="M48.5 36.2 C47.3 39.0 44.8 40.8 41.6 40.8 C37.2 40.8 34.4 37.5 34.4 32.0 C34.4 26.5 37.2 23.2 41.6 23.2 C44.8 23.2 47.3 25.0 48.5 27.8 L45.3 29.0 C44.6 27.2 43.4 26.2 41.6 26.2 C39.1 26.2 37.8 28.2 37.8 32.0 C37.8 35.8 39.1 37.8 41.6 37.8 C43.4 37.8 44.6 36.8 45.3 35.0 Z"
+    fill="#F3E3CA"
+  />
+</svg>

@@ -14,7 +14,12 @@ export const whoPromptIds = [
 
 export type WhoPromptId = (typeof whoPromptIds)[number];
 export type WhoChoice = "first" | "second" | "both";
-export type WhoAnswers = Partial<Record<WhoPromptId, WhoChoice>>;
+export type WhoAnswers = Partial<Record<string, WhoChoice>>;
+
+export interface WhoPrompt {
+  readonly id: string;
+  readonly prompt: string;
+}
 
 export interface WhoState {
   readonly index: number;
@@ -33,9 +38,14 @@ export function createWhoState(): WhoState {
   return { index: 0, answers: {}, finished: false };
 }
 
-export function answerWho(state: WhoState, promptId: WhoPromptId, choice: WhoChoice): WhoState {
+export function answerWho(
+  state: WhoState,
+  promptId: string,
+  choice: WhoChoice,
+  total: number = whoPromptIds.length,
+): WhoState {
   const answers: WhoAnswers = { ...state.answers, [promptId]: choice };
-  const isLast = state.index >= whoPromptIds.length - 1;
+  const isLast = state.index >= Math.max(1, total) - 1;
   return {
     answers,
     index: isLast ? state.index : state.index + 1,
@@ -48,12 +58,15 @@ export function previousWho(state: WhoState): WhoState {
   return { ...state, index: state.index - 1, finished: false };
 }
 
-export function countWhoChoices(answers: WhoAnswers): WhoCounts {
+export function countWhoChoices(
+  answers: WhoAnswers,
+  promptIds: readonly string[] = whoPromptIds,
+): WhoCounts {
   let first = 0;
   let second = 0;
   let both = 0;
 
-  for (const id of whoPromptIds) {
+  for (const id of promptIds) {
     const choice = answers[id];
     if (choice === "first") first += 1;
     else if (choice === "second") second += 1;
@@ -65,14 +78,18 @@ export function countWhoChoices(answers: WhoAnswers): WhoCounts {
 
 export interface WhoSummaryLabels {
   readonly heading: string;
-  readonly prompts: Record<WhoPromptId, string>;
+  readonly prompts: Readonly<Record<string, string>>;
   readonly choices: Record<WhoChoice, string>;
 }
 
-export function buildWhoSummary(labels: WhoSummaryLabels, answers: WhoAnswers): string {
-  const lines = whoPromptIds
+export function buildWhoSummary(
+  labels: WhoSummaryLabels,
+  answers: WhoAnswers,
+  promptIds: readonly string[] = whoPromptIds,
+): string {
+  const lines = promptIds
     .filter((id) => answers[id] !== undefined)
-    .map((id) => `• ${labels.prompts[id]} → ${labels.choices[answers[id]!]}`);
+    .map((id) => `• ${labels.prompts[id] ?? id} → ${labels.choices[answers[id]!]}`);
 
   return [labels.heading, "", ...lines].join("\n");
 }
